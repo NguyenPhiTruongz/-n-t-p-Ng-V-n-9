@@ -810,10 +810,11 @@
 
         <div class="filter-bar">
           <div class="filter-chips" id="subject-filter-chips">
-            <button class="chip active" data-sub="all" onclick="QuizManager.filterSubject('all')"><span>✨</span> <span>Tất cả môn</span><span class="chip-count">0</span></button>
+            <button class="chip active" data-sub="all" onclick="QuizManager.filterSubject('all')"><span>✨</span> <span>Tất cả môn</span><span class="chip-count">5</span></button>
+            <button class="chip" data-sub="Công Nghệ 9" onclick="QuizManager.filterSubject('Công Nghệ 9')"><span>⚡</span> <span>Công Nghệ 9</span><span class="chip-count">1</span></button>
+            <button class="chip" data-sub="Khoa Học Tự Nhiên 9" onclick="QuizManager.filterSubject('Khoa Học Tự Nhiên 9')"><span>🔬</span> <span>KHTN 9</span><span class="chip-count">2</span></button>
+            <button class="chip" data-sub="Lịch Sử & Địa Lí 9" onclick="QuizManager.filterSubject('Lịch Sử & Địa Lí 9')"><span>🌏</span> <span>LS&ĐL 9</span><span class="chip-count">2</span></button>
             <button class="chip" data-sub="Ngữ Văn 9" onclick="QuizManager.filterSubject('Ngữ Văn 9')"><span>📚</span> <span>Ngữ Văn 9</span><span class="chip-count">0</span></button>
-            <button class="chip" data-sub="Khoa Học Tự Nhiên 9" onclick="QuizManager.filterSubject('Khoa Học Tự Nhiên 9')"><span>🔬</span> <span>KHTN 9</span><span class="chip-count">0</span></button>
-            <button class="chip" data-sub="Lịch Sử & Địa Lí 9" onclick="QuizManager.filterSubject('Lịch Sử & Địa Lí 9')"><span>🌏</span> <span>LS&ĐL 9</span><span class="chip-count">0</span></button>
             <button class="chip" data-sub="Tin Học 9" onclick="QuizManager.filterSubject('Tin Học 9')"><span>💻</span> <span>Tin Học 9</span><span class="chip-count">0</span></button>
           </div>
           <div style="min-width:220px;">
@@ -1063,6 +1064,11 @@
 
         <div class="filter-chips lb-chips-bar" style="margin-bottom:24px; overflow-x:auto; flex-wrap:nowrap; padding-bottom:8px; -webkit-overflow-scrolling:touch;">
           <button class="chip lb-filter-chip active" onclick="LeaderboardManager.filter('all')">Tất cả đề</button>
+          <button class="chip lb-filter-chip" onclick="LeaderboardManager.filter('cn-9-ck1-mang-dien')">1. Công Nghệ 9 (30 câu)</button>
+          <button class="chip lb-filter-chip" onclick="LeaderboardManager.filter('khtn-9-ck1-trac-nghiem')">2. KHTN 9 Trắc Nghiệm (30 câu)</button>
+          <button class="chip lb-filter-chip" onclick="LeaderboardManager.filter('khtn-9-ck1-dung-sai-tra-loi-ngan')">3. KHTN 9 Đúng/Sai & Ngắn (13 câu)</button>
+          <button class="chip lb-filter-chip" onclick="LeaderboardManager.filter('lsdl-9-ck1-trac-nghiem')">4. LS&ĐL 9 Trắc Nghiệm (24 câu)</button>
+          <button class="chip lb-filter-chip" onclick="LeaderboardManager.filter('lsdl-9-ck1-dung-sai')">5. LS&ĐL 9 Đúng – Sai (24 ý)</button>
         </div>
 
         <div id="leaderboard-podium" class="podium-grid"></div>
@@ -1076,10 +1082,11 @@
           <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:24px;">Lật thẻ bằng chạm hoặc phím Space. Đánh giá trí nhớ theo Leitner 3 hộp.</p>
 
           <div class="filter-chips" id="fc-subject-filter-chips" style="justify-content:center; margin-bottom:16px;">
-            <button class="chip active" data-sub="all" onclick="FlashcardManager.filterSubject('all')">Tất cả (0)</button>
+            <button class="chip active" data-sub="all" onclick="FlashcardManager.filterSubject('all')">Tất cả (30)</button>
+            <button class="chip" data-sub="Công Nghệ 9" onclick="FlashcardManager.filterSubject('Công Nghệ 9')">Công Nghệ 9 (10)</button>
+            <button class="chip" data-sub="Khoa Học Tự Nhiên 9" onclick="FlashcardManager.filterSubject('Khoa Học Tự Nhiên 9')">KHTN 9 (10)</button>
+            <button class="chip" data-sub="Lịch Sử & Địa Lí 9" onclick="FlashcardManager.filterSubject('Lịch Sử & Địa Lí 9')">LS&ĐL 9 (10)</button>
             <button class="chip" data-sub="Ngữ Văn 9" onclick="FlashcardManager.filterSubject('Ngữ Văn 9')">Ngữ Văn 9 (0)</button>
-            <button class="chip" data-sub="Khoa Học Tự Nhiên 9" onclick="FlashcardManager.filterSubject('Khoa Học Tự Nhiên 9')">KHTN 9 (0)</button>
-            <button class="chip" data-sub="Lịch Sử & Địa Lí 9" onclick="FlashcardManager.filterSubject('Lịch Sử & Địa Lí 9')">LS&ĐL 9 (0)</button>
             <button class="chip" data-sub="Tin Học 9" onclick="FlashcardManager.filterSubject('Tin Học 9')">Tin Học 9 (0)</button>
           </div>
 
@@ -1298,10 +1305,2410 @@
   <script>
     "use strict";
 
-    /* 1. DỮ LIỆU BỘ ĐỀ ÔN TẬP CUỐI KÌ (ĐÃ XÓA TOÀN BỘ ĐỀ GIỮA KÌ) */
-    const DEFAULT_QUIZZES = [];
+    /* 1. DỮ LIỆU BỘ ĐỀ ÔN TẬP CUỐI KÌ 1 (CÔNG NGHỆ 9, KHTN 9, LS&ĐL 9) */
+    const DEFAULT_QUIZZES = [
+  {
+    "id": "cn-9-ck1-mang-dien",
+    "title": "Công Nghệ 9 Cuối Kì 1 – Lắp Đặt Mạng Điện Trong Nhà (30 Câu)",
+    "subject": "Công Nghệ 9",
+    "difficulty": "Trung bình",
+    "timeLimitMinutes": 25,
+    "description": "Trọn bộ 30 câu trắc nghiệm ôn tập kiểm tra Cuối Học Kì I môn Công Nghệ 9 (Mô đun Lắp đặt mạng điện trong nhà): Thiết bị đóng cắt/bảo vệ/lấy điện, đồng hồ đo điện, sơ đồ nguyên lí & lắp đặt, quy trình tính toán chi phí và thực hành lắp đặt.",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "text": "Câu 1. Thiết bị nào sau đây có chức năng tự động cắt mạch điện khi xảy ra sự cố quá tải hoặc ngắn mạch?",
+        "options": [
+          "Công tắc điện",
+          "Aptomat",
+          "Ổ cắm điện",
+          "Phích cắm điện"
+        ],
+        "correct": 1,
+        "hints": [
+          "Đây là thiết bị vừa có chức năng đóng cắt vừa bảo vệ mạch điện.",
+          "Loại bỏ các thiết bị lấy điện như ổ cắm, phích cắm.",
+          "Thiết bị tự động ngắt khi dòng điện vượt mức cho phép là Aptomat."
+        ],
+        "explanation": "Aptomat (cầu dao tự động) tự động ngắt mạch điện khi xảy ra sự cố quá tải hoặc ngắn mạch, giúp bảo vệ mạng điện và đồ dùng điện."
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "text": "Câu 2. Thiết bị nào sau đây dùng để đóng cắt đồng thời cả dây pha và dây trung tính của mạng điện bằng thao tác đóng ngắt cần gạt thủ công?",
+        "options": [
+          "Cầu dao",
+          "Công tắc 2 cực",
+          "Ổ cắm điện",
+          "Phích cắm điện"
+        ],
+        "correct": 0,
+        "hints": [
+          "Thiết bị này đóng cắt bằng cần gạt tay trên cả hai dây.",
+          "Công tắc thường chỉ lắp trên một dây pha để điều khiển đồ dùng điện.",
+          "Đáp án là Cầu dao (loại đóng cắt thủ công cả 2 cực)."
+        ],
+        "explanation": "Cầu dao dùng để đóng cắt đồng thời cả dây pha và dây trung tính của mạch điện bằng thao tác gạt cần thủ công."
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "text": "Câu 3. Cấu tạo chung của công tắc điện gồm ba bộ phận chính nào sau đây?",
+        "options": [
+          "Cần đóng cắt, vỏ, chốt tiếp điện",
+          "Nút bật tắt, lõi sứ, các lỗ lấy điện",
+          "Nút bật tắt, vỏ, các cực nối điện",
+          "Vỏ bảo vệ, dây dẫn, cực nối đất"
+        ],
+        "correct": 2,
+        "hints": [
+          "Công tắc điện có nút để người dùng bật/tắt bằng tay.",
+          "Cần phân biệt với cấu tạo của cầu dao (có cần đóng cắt) và ổ cắm (lỗ lấy điện).",
+          "Ba bộ phận chính gồm: nút bật tắt, vỏ và các cực nối điện."
+        ],
+        "explanation": "Công tắc điện có cấu tạo chung gồm 3 bộ phận chính: nút bật tắt (nút điều khiển), vỏ cách điện và các cực nối điện."
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "text": "Câu 4. Cấu tạo chung của ổ cắm điện gồm các bộ phận chính nào sau đây?",
+        "options": [
+          "Vỏ và các cực tiếp điện",
+          "Cần đóng cắt, vỏ và chốt tiếp điện",
+          "Nút bật tắt, vỏ và cầu chì",
+          "Vỏ bảo vệ, cuộn dây và cực nối đất"
+        ],
+        "correct": 0,
+        "hints": [
+          "Ổ cắm là thiết bị lấy điện cố định trên tường hoặc bảng điện.",
+          "Nó không có nút bật tắt hay cần đóng cắt.",
+          "Cấu tạo gồm vỏ cách điện và các cực tiếp điện (lỗ tiếp xúc)."
+        ],
+        "explanation": "Ổ cắm điện có cấu tạo chung gồm vỏ bằng vật liệu cách điện và các cực tiếp điện bên trong để tiếp xúc với chốt phích cắm."
+      },
+      {
+        "id": 5,
+        "type": "single",
+        "text": "Câu 5. Nhóm thiết bị nào sau đây đều thuộc nhóm thiết bị lấy điện trong gia đình?",
+        "options": [
+          "Cầu dao, aptomat",
+          "Công tắc 2 cực, công tắc 3 cực",
+          "Cầu dao, ổ cắm điện",
+          "Ổ cắm điện, phích cắm điện"
+        ],
+        "correct": 3,
+        "hints": [
+          "Thiết bị lấy điện dùng để lấy điện từ nguồn cung cấp cho đồ dùng điện.",
+          "Cầu dao, aptomat và công tắc thuộc nhóm đóng cắt/bảo vệ.",
+          "Nhóm thiết bị lấy điện gồm ổ cắm điện và phích cắm điện."
+        ],
+        "explanation": "Ổ cắm điện và phích cắm điện là hai thiết bị thuộc nhóm thiết bị lấy điện trong mạng điện gia đình."
+      },
+      {
+        "id": 6,
+        "type": "single",
+        "text": "Câu 6. Nhóm thiết bị nào sau đây đều thuộc nhóm thiết bị đóng cắt mạch điện trong gia đình?",
+        "options": [
+          "Ổ cắm điện, phích cắm điện",
+          "Công tắc điện, phích cắm điện",
+          "Cầu dao, công tắc điện, aptomat",
+          "Aptomat, ổ cắm điện, cầu dao"
+        ],
+        "correct": 2,
+        "hints": [
+          "Loại bỏ các phương án có chứa ổ cắm điện hoặc phích cắm điện.",
+          "Thiết bị đóng cắt dùng để đóng hoặc ngắt dòng điện trong mạch.",
+          "Cả cầu dao, công tắc điện và aptomat đều thực hiện đóng cắt mạch điện."
+        ],
+        "explanation": "Cầu dao, công tắc điện và aptomat đều là các thiết bị đóng cắt (riêng aptomat còn có chức năng bảo vệ quá tải, ngắn mạch)."
+      },
+      {
+        "id": 7,
+        "type": "single",
+        "text": "Câu 7. Trên vỏ một ổ cắm điện có ghi thông số kĩ thuật 10A – 250V. Thông số này cho biết điều gì?",
+        "options": [
+          "Ổ cắm chỉ dùng được cho đồ dùng điện có công suất đúng 250W.",
+          "Dòng điện định mức của ổ cắm là 250A và điện áp định mức là 10V.",
+          "Dòng điện định mức của ổ cắm là 10A và điện áp định mức là 250V.",
+          "Ổ cắm chịu được dòng điện tối đa 250A trong 10 giây."
+        ],
+        "correct": 2,
+        "hints": [
+          "Đơn vị Ampe (A) là cường độ dòng điện, Vôn (V) là điện áp.",
+          "Đọc đúng thứ tự từng đại lượng kèm đơn vị.",
+          "10A là dòng điện định mức, 250V là điện áp định mức của ổ cắm."
+        ],
+        "explanation": "Thông số 10A – 250V cho biết dòng điện định mức của ổ cắm là 10A và điện áp định mức là 250V."
+      },
+      {
+        "id": 8,
+        "type": "single",
+        "text": "Câu 8. Trên vỏ một aptomat một cực có ghi thông số kĩ thuật 20A – 250V. Khi sử dụng aptomat này trong mạng điện gia đình, nhận định nào sau đây là đúng?",
+        "options": [
+          "Aptomat chỉ hoạt động được khi dòng điện chạy qua đúng bằng 20A.",
+          "Dòng điện định mức của aptomat là 20A, điện áp định mức là 250V; nếu dòng điện vượt quá mức cho phép, aptomat sẽ tự động cắt mạch.",
+          "Điện áp định mức của aptomat là 20V và dòng điện định mức là 250A.",
+          "Aptomat chỉ chịu được dòng điện lớn nhất là 250A trong thời gian 20 giây."
+        ],
+        "correct": 1,
+        "hints": [
+          "Chú ý đơn vị A (dòng điện) và V (điện áp).",
+          "Aptomat không chỉ chạy ở đúng 20A mà bảo vệ khi dòng điện vượt quá 20A.",
+          "Dòng định mức 20A, điện áp định mức 250V và tự động cắt khi quá mức."
+        ],
+        "explanation": "Kí hiệu 20A – 250V nghĩa là dòng điện định mức 20A và điện áp định mức 250V; khi dòng điện vượt ngưỡng cho phép (quá tải/ngắn mạch), aptomat sẽ tự động ngắt mạch."
+      },
+      {
+        "id": 9,
+        "type": "single",
+        "text": "Câu 9. Dụng cụ đo điện nào sau đây dùng để đo lượng điện năng tiêu thụ của mạng điện trong nhà?",
+        "options": [
+          "Đồng hồ vạn năng",
+          "Ampe kìm",
+          "Công tơ điện",
+          "Bút thử điện"
+        ],
+        "correct": 2,
+        "hints": [
+          "Dụng cụ này thường được ngành điện lực lắp ở đầu nguồn vào mỗi gia đình.",
+          "Ampe kìm đo dòng điện, đồng hồ vạn năng đo nhiều thông số tức thời.",
+          "Dụng cụ đo điện năng tiêu thụ là Công tơ điện."
+        ],
+        "explanation": "Công tơ điện (đồng hồ đo điện năng) dùng để đo lượng điện năng tiêu thụ của mạng điện trong gia đình theo đơn vị kWh."
+      },
+      {
+        "id": 10,
+        "type": "single",
+        "text": "Câu 10. Đơn vị đo điện năng tiêu thụ hiển thị trên mặt công tơ điện trong gia đình là gì?",
+        "options": [
+          "Vôn (V)",
+          "Ampe (A)",
+          "Ôm (Ω)",
+          "Kilôoát giờ (kWh)"
+        ],
+        "correct": 3,
+        "hints": [
+          "Vôn là đơn vị điện áp, Ampe là cường độ dòng điện, Ôm là điện trở.",
+          "Trong đời sống thường gọi 1 đơn vị trên công tơ là 1 \"số điện\".",
+          "Đơn vị điện năng tiêu thụ là Kilôoát giờ (kWh)."
+        ],
+        "explanation": "Điện năng tiêu thụ trên công tơ điện gia đình được đo và hiển thị bằng đơn vị Kilôoát giờ (kWh)."
+      },
+      {
+        "id": 11,
+        "type": "single",
+        "text": "Câu 11. Ampe kìm là dụng cụ đo điện dùng để đo đại lượng chính nào sau đây?",
+        "options": [
+          "Điện năng tiêu thụ",
+          "Cường độ dòng điện xoay chiều",
+          "Công suất của đồ dùng điện",
+          "Tần số của dòng điện"
+        ],
+        "correct": 1,
+        "hints": [
+          "Tên gọi \"Ampe\" gợi nhắc đến đơn vị của đại lượng cần đo.",
+          "Ampe là đơn vị của cường độ dòng điện.",
+          "Ampe kìm chuyên dùng để đo cường độ dòng điện xoay chiều nhanh chóng."
+        ],
+        "explanation": "Ampe kìm là dụng cụ đo dùng để đo cường độ dòng điện xoay chiều mà không cần cắt mạch điện."
+      },
+      {
+        "id": 12,
+        "type": "single",
+        "text": "Câu 12. Khi sử dụng ampe kìm để đo cường độ dòng điện xoay chiều trong dây dẫn, ta thực hiện thao tác nào sau đây?",
+        "options": [
+          "Kẹp hàm kìm ôm lấy một sợi dây dẫn có dòng điện chạy qua.",
+          "Cắt đứt dây dẫn rồi mắc nối tiếp hai que đo vào mạch.",
+          "Chạm đồng thời hai đầu que đo vào hai lỗ của ổ cắm điện.",
+          "Kẹp hàm kìm ôm lấy cả hai sợi dây pha và dây trung tính cùng lúc."
+        ],
+        "correct": 0,
+        "hints": [
+          "Nếu kẹp cả 2 dây đi và về cùng lúc, từ trường triệt tiêu nhau nên máy sẽ chỉ bằng 0.",
+          "Ưu điểm của ampe kìm là không cần cắt đứt dây dẫn.",
+          "Cần kẹp hàm kìm ôm lấy đúng một sợi dây dẫn có dòng điện chạy qua."
+        ],
+        "explanation": "Khi đo bằng ampe kìm, ta phải kẹp hàm kìm ôm quanh một sợi dây dẫn duy nhất (dây pha hoặc dây trung tính) có dòng điện chạy qua."
+      },
+      {
+        "id": 13,
+        "type": "single",
+        "text": "Câu 13. Đồng hồ vạn năng có thể đo được các thông số cơ bản nào của mạch điện?",
+        "options": [
+          "Điện áp, cường độ dòng điện, điện trở.",
+          "Điện năng tiêu thụ, công suất, tần số.",
+          "Nhiệt độ, độ ẩm, điện áp.",
+          "Chiều dài dây dẫn, tiết diện dây, điện trở."
+        ],
+        "correct": 0,
+        "hints": [
+          "Đồng hồ vạn năng còn được gọi là đồng hồ AVO (Ampe - Vôn - Ôm).",
+          "Ba chữ A - V - O tương ứng với 3 đại lượng điện cơ bản.",
+          "Đó là cường độ dòng điện (A), điện áp (V) và điện trở (Ω)."
+        ],
+        "explanation": "Đồng hồ vạn năng (AVO) đo được 3 thông số điện cơ bản là điện áp (DCV/ACV), cường độ dòng điện (DCA/ACA) và điện trở (Ω)."
+      },
+      {
+        "id": 14,
+        "type": "single",
+        "text": "Câu 14. Khi sử dụng đồng hồ vạn năng để đo điện áp xoay chiều của mạng điện trong nhà (220V), ta cần xoay núm chọn thang đo đến vị trí nào cho đúng và an toàn?",
+        "options": [
+          "Thang đo điện trở (Ω).",
+          "Thang đo điện áp một chiều (DCV) có giá trị nhỏ hơn 220V.",
+          "Thang đo cường độ dòng điện (ACA).",
+          "Thang đo điện áp xoay chiều (ACV) có giá trị lớn hơn 220V."
+        ],
+        "correct": 3,
+        "hints": [
+          "Mạng điện gia đình là dòng điện xoay chiều (AC), không phải một chiều (DC).",
+          "Giá trị thang đo phải lớn hơn giá trị cần đo (220V) để tránh hư hỏng đồng hồ.",
+          "Chọn thang đo điện áp xoay chiều (ACV) lớn hơn 220V (ví dụ 250V hoặc 750V)."
+        ],
+        "explanation": "Để đo điện áp mạng điện sinh hoạt 220V an toàn và chính xác, cần vặn núm về thang đo điện áp xoay chiều (ACV) có giới hạn đo lớn hơn 220V."
+      },
+      {
+        "id": 15,
+        "type": "single",
+        "text": "Câu 15. Khi sử dụng đồng hồ vạn năng để đo điện trở của một đoạn dây dẫn hoặc thiết bị điện, thao tác nào sau đây đảm bảo đúng kĩ thuật và an toàn?",
+        "options": [
+          "Cấp nguồn điện 220V cho thiết bị rồi chọn thang đo điện áp (ACV).",
+          "Để mạch đang có điện rồi chạm hai que đo vào hai đầu thiết bị ở thang đo Ω.",
+          "Ngắt hoàn toàn nguồn điện khỏi mạch/thiết bị, chọn thang đo điện trở (Ω) phù hợp rồi chạm hai que đo vào hai đầu vật cần đo.",
+          "Chọn thang đo cường độ dòng điện (ACA) rồi kẹp vào hai đầu thiết bị."
+        ],
+        "correct": 2,
+        "hints": [
+          "Tuyệt đối không đo điện trở khi mạch điện đang được cấp nguồn.",
+          "Phải sử dụng thang đo điện trở có kí hiệu Ω.",
+          "Ngắt nguồn điện hoàn toàn, chọn thang Ω phù hợp rồi đo hai đầu phần tử."
+        ],
+        "explanation": "Khi đo điện trở (Ω), luôn phải ngắt hoàn toàn nguồn điện khỏi thiết bị/mạch để đảm bảo an toàn cho người đo và tránh cháy hỏng đồng hồ."
+      },
+      {
+        "id": 16,
+        "type": "single",
+        "text": "Câu 16. Mạng điện trong nhà ở Việt Nam có điện áp định mức là bao nhiêu?",
+        "options": [
+          "110V",
+          "220V",
+          "380V",
+          "500V"
+        ],
+        "correct": 1,
+        "hints": [
+          "380V là điện áp dây của mạng điện 3 pha, 110V dùng ở một số nước như Nhật Bản.",
+          "Trên hầu hết đồ dùng điện gia dụng ở Việt Nam đều ghi thông số này.",
+          "Điện áp định mức của mạng điện sinh hoạt ở Việt Nam là 220V."
+        ],
+        "explanation": "Mạng điện sinh hoạt trong nhà ở Việt Nam sử dụng điện áp định mức 220V."
+      },
+      {
+        "id": 17,
+        "type": "single",
+        "text": "Câu 17. Mạng điện trong nhà ở nước ta sử dụng dòng điện xoay chiều một pha có tần số bằng bao nhiêu?",
+        "options": [
+          "50 Hz",
+          "60 Hz",
+          "110 Hz",
+          "220 Hz"
+        ],
+        "correct": 0,
+        "hints": [
+          "110 và 220 là giá trị điện áp (V), không phải tần số (Hz).",
+          "Việt Nam sử dụng lưới điện tần số chuẩn phổ biến của châu Á/châu Âu (khác mức 60 Hz ở Mỹ).",
+          "Tần số dòng điện xoay chiều ở Việt Nam là 50 Hz."
+        ],
+        "explanation": "Mạng điện trong nhà ở Việt Nam sử dụng dòng điện xoay chiều một pha có tần số 50 Hz."
+      },
+      {
+        "id": 18,
+        "type": "single",
+        "text": "Câu 18. Sơ đồ chỉ nêu lên mối liên hệ về điện giữa các phần tử trong mạch điện mà không thể hiện vị trí lắp đặt thực tế của chúng được gọi là gì?",
+        "options": [
+          "Sơ đồ nguyên lí",
+          "Sơ đồ lắp đặt",
+          "Sơ đồ khối",
+          "Bản vẽ xây dựng"
+        ],
+        "correct": 0,
+        "hints": [
+          "Sơ đồ này giúp người đọc hiểu nguyên tắc hoạt động và cách nối dây về mặt điện.",
+          "Sơ đồ lắp đặt mới thể hiện vị trí thực tế trên bảng điện và tường nhà.",
+          "Đây là định nghĩa của Sơ đồ nguyên lí."
+        ],
+        "explanation": "Sơ đồ nguyên lí chỉ biểu thị mối liên hệ về điện giữa các phần tử của mạch điện mà không thể hiện vị trí lắp đặt thực tế của chúng."
+      },
+      {
+        "id": 19,
+        "type": "single",
+        "text": "Câu 19. Sơ đồ biểu thị rõ vị trí, cách lắp đặt các phần tử của mạng điện (thiết bị điện, đồ dùng điện, dây dẫn) trong thực tế được gọi là gì?",
+        "options": [
+          "Sơ đồ nguyên lí",
+          "Sơ đồ khối",
+          "Bản vẽ kiến trúc",
+          "Sơ đồ lắp đặt"
+        ],
+        "correct": 3,
+        "hints": [
+          "Từ khóa là \"vị trí, cách lắp đặt các phần tử trong thực tế\".",
+          "Sơ đồ này được dùng trực tiếp để thi công, dự trù vật liệu.",
+          "Đáp án là Sơ đồ lắp đặt."
+        ],
+        "explanation": "Sơ đồ lắp đặt biểu thị rõ vị trí và cách bố trí, đi dây các phần tử của mạng điện trong thực tế."
+      },
+      {
+        "id": 20,
+        "type": "single",
+        "text": "Câu 20. Quy trình vẽ sơ đồ nguyên lí của mạng điện trong nhà gồm các bước theo thứ tự đúng nào sau đây?",
+        "options": [
+          "Vẽ dây dẫn nguồn → Phân tích mối liên hệ điện → Xác định nhiệm vụ thiết kế.",
+          "Xác định nhiệm vụ thiết kế → Xác định thiết bị và mối liên hệ về điện → Vẽ sơ đồ nguyên lí.",
+          "Xác định vị trí lắp đặt → Vẽ đường dây dẫn → Kiểm tra mạch điện.",
+          "Dự trù vật liệu → Lắp đặt thiết bị → Vẽ sơ đồ nguyên lí."
+        ],
+        "correct": 1,
+        "hints": [
+          "Trước hết phải biết mạch điện cần làm nhiệm vụ gì.",
+          "Sau đó mới chọn thiết bị phù hợp và phân tích cách nối chúng với nhau.",
+          "Cuối cùng mới tiến hành vẽ sơ đồ nguyên lí."
+        ],
+        "explanation": "Quy trình vẽ sơ đồ nguyên lí gồm 3 bước: (1) Xác định nhiệm vụ thiết kế → (2) Xác định thiết bị và mối liên hệ về điện → (3) Vẽ sơ đồ nguyên lí."
+      },
+      {
+        "id": 21,
+        "type": "single",
+        "text": "Câu 21. Quy trình vẽ sơ đồ lắp đặt mạng điện trong nhà gồm các bước theo thứ tự đúng nào sau đây?",
+        "options": [
+          "Vẽ đường dây dẫn → Xác định vị trí bảng điện và đồ dùng điện → Vẽ đường dây nguồn → Xác định vị trí thiết bị trên bảng điện.",
+          "Vẽ đường dây nguồn → Xác định vị trí bảng điện, đồ dùng điện → Xác định vị trí các thiết bị trên bảng điện → Vẽ đường dây dẫn nối các phần tử.",
+          "Xác định nhiệm vụ thiết kế → Lập bảng dự trù vật liệu → Vẽ đường dây nguồn → Kiểm tra mạch điện.",
+          "Lắp đặt thiết bị lên bảng điện → Vẽ đường dây nguồn → Vẽ đường dây dẫn nối các phần tử."
+        ],
+        "correct": 1,
+        "hints": [
+          "Khi vẽ sơ đồ lắp đặt, bước đầu tiên là vẽ đường dây nguồn (A, O).",
+          "Tiếp theo định vị bảng điện/đồ dùng điện rồi bố trí thiết bị lên bảng điện.",
+          "Bước cuối cùng là nối đường dây dẫn giữa các phần tử."
+        ],
+        "explanation": "Quy trình vẽ sơ đồ lắp đặt gồm 4 bước: Vẽ đường dây nguồn → Xác định vị trí bảng điện, đồ dùng điện → Xác định vị trí thiết bị trên bảng điện → Vẽ đường dây dẫn nối các phần tử."
+      },
+      {
+        "id": 22,
+        "type": "single",
+        "text": "Câu 22. Trong sơ đồ nguyên lí mạch điện chiếu sáng gồm aptomat, công tắc và bóng đèn, thứ tự mắc nối tiếp các thiết bị từ dây pha (A) về dây trung tính (O) nào sau đây đảm bảo an toàn điện?",
+        "options": [
+          "Dây pha → Bóng đèn → Công tắc → Aptomat → Dây trung tính.",
+          "Dây trung tính → Aptomat → Công tắc → Bóng đèn → Dây pha.",
+          "Dây pha → Công tắc → Bóng đèn → Aptomat → Dây trung tính.",
+          "Dây pha → Aptomat → Công tắc → Bóng đèn → Dây trung tính."
+        ],
+        "correct": 3,
+        "hints": [
+          "Aptomat bảo vệ chung phải đứng đầu mạch trên dây pha trước công tắc và đèn.",
+          "Công tắc đặt giữa aptomat và bóng đèn để ngắt nguồn pha trước khi vào đèn.",
+          "Thứ tự đúng: Dây pha → Aptomat → Công tắc → Bóng đèn → Dây trung tính."
+        ],
+        "explanation": "Thứ tự chuẩn an toàn là Dây pha (A) → Aptomat → Công tắc → Bóng đèn → Dây trung tính (O), giúp cách li hoàn toàn bóng đèn khỏi dây pha khi ngắt mạch."
+      },
+      {
+        "id": 23,
+        "type": "single",
+        "text": "Câu 23. Trong mạng điện trong nhà, vì sao các thiết bị đóng cắt và bảo vệ (aptomat, cầu chì, công tắc) phải được mắc trên dây pha (A) trước đồ dùng điện?",
+        "options": [
+          "Để tăng điện áp cung cấp cho các đồ dùng điện.",
+          "Để tiết kiệm chiều dài dây dẫn trung tính khi thi công.",
+          "Để khi ngắt thiết bị đóng cắt hoặc khi cầu chì đứt, đồ dùng điện được tách hẳn khỏi dây pha, đảm bảo an toàn khi sửa chữa, thay thế.",
+          "Để bóng đèn và ổ cắm điện hoạt động song song với nhau."
+        ],
+        "correct": 2,
+        "hints": [
+          "Dây pha là dây có điện áp cao (220V so với đất), gây nguy hiểm điện giật.",
+          "Nếu mắc công tắc trên dây trung tính, đồ dùng điện vẫn mang điện dù đã tắt.",
+          "Mắc trên dây pha giúp ngắt điện hoàn toàn vào đồ dùng điện khi sửa chữa."
+        ],
+        "explanation": "Mắc thiết bị đóng cắt và bảo vệ trên dây pha giúp khi ngắt mạch hoặc sự cố xảy ra, đồ dùng điện được cô lập hoàn toàn khỏi nguồn điện nguy hiểm, đảm bảo an toàn."
+      },
+      {
+        "id": 24,
+        "type": "single",
+        "text": "Câu 24. Trong lắp đặt mạng điện trong nhà, kìm tuốt dây điện được sử dụng để thực hiện thao tác nào sau đây?",
+        "options": [
+          "Kiểm tra sự có mặt của điện áp trên dây pha.",
+          "Tháo lắp các ốc vít trên thiết bị điện.",
+          "Đo cường độ dòng điện chạy qua mạch.",
+          "Bóc lớp vỏ cách điện của dây dẫn đúng kĩ thuật, không làm ảnh hưởng đến lõi dây."
+        ],
+        "correct": 3,
+        "hints": [
+          "Tên gọi \"tuốt dây\" mô tả trực tiếp công dụng của kìm.",
+          "Kiểm tra điện áp dùng bút thử điện; vặn vít dùng tua vít.",
+          "Kìm tuốt dây giúp bóc vỏ cách điện mà không làm đứt, sứt lõi đồng."
+        ],
+        "explanation": "Kìm tuốt dây dùng để bóc lớp vỏ cách điện ở đầu dây dẫn nhanh gọn, đúng kích thước mà không làm hỏng lõi dây bên trong."
+      },
+      {
+        "id": 25,
+        "type": "single",
+        "text": "Câu 25. Trong lắp đặt và kiểm tra mạng điện trong nhà, bút thử điện được sử dụng với công dụng chính nào sau đây?",
+        "options": [
+          "Cắt và tuốt vỏ cách điện của dây dẫn điện.",
+          "Khoan lỗ trên bảng điện và tường nhà.",
+          "Đo chính xác lượng điện năng tiêu thụ của hộ gia đình.",
+          "Kiểm tra nhanh sự có mặt của điện áp (phân biệt dây pha, dây trung tính hoặc phát hiện rò điện)."
+        ],
+        "correct": 3,
+        "hints": [
+          "Khi chạm vào dây có điện áp và chạm ngón tay vào đầu bút, đèn báo sẽ sáng.",
+          "Bút thử điện không đo được điện năng (kWh).",
+          "Dùng để kiểm tra nhanh sự có mặt của điện áp và phát hiện rò điện."
+        ],
+        "explanation": "Bút thử điện dùng để kiểm tra nhanh sự có mặt của điện áp xoay chiều, phân biệt dây pha với dây trung tính hoặc phát hiện hiện tượng rò điện."
+      },
+      {
+        "id": 26,
+        "type": "single",
+        "text": "Câu 26. Bước đầu tiên cần thực hiện trong quy trình tính toán chi phí mạng điện trong nhà là gì?",
+        "options": [
+          "Nghiên cứu sơ đồ lắp đặt mạng điện.",
+          "Lập bảng tính toán chi phí.",
+          "Tham khảo đơn giá vật liệu tại cửa hàng.",
+          "Kiểm tra, thử nghiệm hoạt động mạch điện."
+        ],
+        "correct": 0,
+        "hints": [
+          "Muốn tính được cần mua những gì và số lượng bao nhiêu, trước hết phải xem bản vẽ.",
+          "Bản vẽ dùng để thống kê thiết bị và chiều dài dây dẫn là sơ đồ lắp đặt.",
+          "Bước 1: Nghiên cứu sơ đồ lắp đặt mạng điện."
+        ],
+        "explanation": "Quy trình tính toán chi phí bắt đầu từ việc nghiên cứu sơ đồ lắp đặt mạng điện để nắm rõ chủng loại, số lượng thiết bị và chiều dài dây dẫn."
+      },
+      {
+        "id": 27,
+        "type": "single",
+        "text": "Câu 27. Sau khi nghiên cứu sơ đồ lắp đặt mạng điện, bước tiếp theo (bước thứ hai) trong quy trình tính toán chi phí mạng điện trong nhà là gì?",
+        "options": [
+          "Kiểm tra, thử nghiệm hoạt động của mạng điện.",
+          "Lắp đặt thiết bị lên bảng điện.",
+          "Lập bảng tính toán tổng chi phí.",
+          "Lập bảng kê số lượng thiết bị, vật liệu."
+        ],
+        "correct": 3,
+        "hints": [
+          "Sau khi đọc xong sơ đồ lắp đặt, ta thống kê từng loại vật tư cần dùng.",
+          "Phải có danh sách số lượng trước khi đi tìm đơn giá và tính tổng tiền.",
+          "Bước 2 là Lập bảng kê số lượng thiết bị, vật liệu."
+        ],
+        "explanation": "Sau bước nghiên cứu sơ đồ lắp đặt, bước tiếp theo là lập bảng kê chi tiết số lượng các thiết bị và vật liệu cần dùng."
+      },
+      {
+        "id": 28,
+        "type": "single",
+        "text": "Câu 28. Quy trình lắp đặt mạng điện trong nhà gồm 5 bước theo thứ tự đúng là:",
+        "options": [
+          "Vẽ sơ đồ lắp đặt → Tìm hiểu sơ đồ nguyên lí → Dự trù vật liệu, dụng cụ, thiết bị → Thực hành lắp đặt → Kiểm tra, thử nghiệm.",
+          "Tìm hiểu sơ đồ nguyên lí → Vẽ sơ đồ lắp đặt → Dự trù vật liệu, dụng cụ, thiết bị → Thực hành lắp đặt → Kiểm tra, thử nghiệm.",
+          "Dự trù vật liệu, dụng cụ, thiết bị → Tìm hiểu sơ đồ nguyên lí → Vẽ sơ đồ lắp đặt → Thực hành lắp đặt → Kiểm tra, thử nghiệm.",
+          "Tìm hiểu sơ đồ nguyên lí → Dự trù vật liệu, dụng cụ, thiết bị → Thực hành lắp đặt → Vẽ sơ đồ lắp đặt → Kiểm tra, thử nghiệm."
+        ],
+        "correct": 1,
+        "hints": [
+          "Luôn tìm hiểu sơ đồ nguyên lí trước rồi mới vẽ sơ đồ lắp đặt.",
+          "Sau khi có sơ đồ lắp đặt mới dự trù vật liệu, tiến hành lắp đặt và cuối cùng kiểm tra.",
+          "Thứ tự: Tìm hiểu sơ đồ nguyên lí → Vẽ sơ đồ lắp đặt → Dự trù → Thực hành lắp đặt → Kiểm tra, thử nghiệm."
+        ],
+        "explanation": "Quy trình 5 bước lắp đặt mạng điện trong nhà: (1) Tìm hiểu sơ đồ nguyên lí → (2) Vẽ sơ đồ lắp đặt → (3) Dự trù vật liệu, dụng cụ, thiết bị → (4) Thực hành lắp đặt → (5) Kiểm tra, thử nghiệm."
+      },
+      {
+        "id": 29,
+        "type": "single",
+        "text": "Câu 29. Để lắp đặt mạch điện đèn cầu thang (điều khiển một bóng đèn đóng cắt độc lập từ hai vị trí khác nhau), ta cần sử dụng loại công tắc nào sau đây?",
+        "options": [
+          "Hai công tắc 2 cực.",
+          "Một công tắc 2 cực và một công tắc 3 cực.",
+          "Hai công tắc 3 cực.",
+          "Một công tắc 2 cực và một ổ cắm điện."
+        ],
+        "correct": 2,
+        "hints": [
+          "Công tắc 2 cực chỉ có 1 cực động và 1 cực tĩnh nên không thể đảo chiều dòng ở 2 nơi.",
+          "Mỗi đầu cầu thang cần một công tắc chuyển mạch có 3 cực.",
+          "Mạch đèn cầu thang dùng hai công tắc 3 cực."
+        ],
+        "explanation": "Mạch điện đèn cầu thang điều khiển một đèn từ hai nơi khác nhau cần sử dụng hai công tắc 3 cực (1 cực động và 2 cực tĩnh)."
+      },
+      {
+        "id": 30,
+        "type": "single",
+        "text": "Câu 30. Trong mạch điện bảng điện cơ bản gồm 1 aptomat bảo vệ chung, 1 công tắc 2 cực điều khiển 1 bóng đèn và 1 ổ cắm điện thì ổ cắm điện được mắc như thế nào so với nhánh công tắc – bóng đèn?",
+        "options": [
+          "Mắc song song sau aptomat để ổ cắm luôn có điện độc lập với công tắc đèn.",
+          "Mắc nối tiếp sau công tắc và bóng đèn.",
+          "Mắc nối tiếp trước aptomat.",
+          "Chỉ nối vào dây trung tính mà không cần nối vào dây pha."
+        ],
+        "correct": 0,
+        "hints": [
+          "Nếu mắc nối tiếp với công tắc đèn thì tắt đèn ổ cắm cũng mất điện.",
+          "Aptomat cần bảo vệ chung cho cả nhánh đèn và nhánh ổ cắm.",
+          "Ổ cắm mắc song song sau aptomat, hoạt động độc lập với công tắc đèn."
+        ],
+        "explanation": "Ổ cắm điện được mắc song song với nhánh công tắc – bóng đèn ở phía sau aptomat để vừa được aptomat bảo vệ, vừa luôn có điện độc lập khi bật/tắt đèn."
+      }
+    ]
+  },
+  {
+    "id": "khtn-9-ck1-trac-nghiem",
+    "title": "KHTN 9 Cuối Kì 1 – Phần A: Trắc Nghiệm Nhiều Lựa Chọn (30 Câu)",
+    "subject": "Khoa Học Tự Nhiên 9",
+    "difficulty": "Trung bình",
+    "timeLimitMinutes": 25,
+    "description": "30 câu trắc nghiệm nhiều lựa chọn theo hướng dẫn ôn tập kiểm tra Học Kì I môn Khoa Học Tự Nhiên 9: Năng lượng tái tạo & hóa thạch, Động năng – Thế năng – Công – Công suất điện, Cảm ứng điện từ, Kim loại và Quang học.",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "text": "Câu 1. Đâu không là ưu điểm của các nguồn năng lượng tái tạo?",
+        "options": [
+          "Ít tác động tiêu cực đến môi trường.",
+          "Có khả năng bổ sung, tái tạo nhanh chóng.",
+          "Rẻ tiền, là dạng chất đốt quan trọng trong đời sống cũng như sản xuất.",
+          "Sẵn có trong tự nhiên để sử dụng."
+        ],
+        "correct": 2,
+        "hints": [
+          "Năng lượng tái tạo gồm Mặt Trời, gió, thủy triều... thường không phải chất đốt truyền thống.",
+          "Nhiên liệu hóa thạch (than, dầu, khí) mới là chất đốt rẻ tiền truyền thống.",
+          "Phương án C mô tả đặc điểm của nhiên liệu hóa thạch, không phải ưu điểm năng lượng tái tạo."
+        ],
+        "explanation": "Năng lượng tái tạo có ưu điểm sạch, ít gây ô nhiễm, tái tạo nhanh và sẵn có trong tự nhiên; chi phí đầu tư ban đầu thường cao và không phải chất đốt truyền thống."
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "text": "Câu 2. Năng lượng tái tạo là năng lượng từ những nguồn có đặc điểm gì?",
+        "options": [
+          "Năng lượng tái tạo là năng lượng từ những nguồn liên tục được coi là vô hạn.",
+          "Năng lượng tái tạo là năng lượng từ những nguồn không liên tục được coi là vô hạn.",
+          "Năng lượng tái tạo là năng lượng từ nguồn nhiên liệu.",
+          "Năng lượng tái tạo là năng lượng từ những nguồn có thể tái chế."
+        ],
+        "correct": 0,
+        "hints": [
+          "Ví dụ như ánh sáng Mặt Trời, gió, dòng nước chảy.",
+          "Các nguồn này được thiên nhiên bổ sung liên tục.",
+          "Đó là năng lượng từ những nguồn liên tục được coi là vô hạn."
+        ],
+        "explanation": "Năng lượng tái tạo là năng lượng khai thác từ những nguồn liên tục và được coi là vô hạn (Mặt Trời, gió, nước, sinh khối, địa nhiệt...)."
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "text": "Câu 3. Nếu tốc độ của một vật tăng lên gấp ba lần thì động năng của vật sẽ thay đổi như thế nào?",
+        "options": [
+          "Tăng gấp ba lần.",
+          "Tăng gấp chín lần.",
+          "Không thay đổi.",
+          "Giảm đi một nửa."
+        ],
+        "correct": 1,
+        "hints": [
+          "Nhớ công thức tính động năng: Wđ = 1/2 m v².",
+          "Động năng tỉ lệ thuận với bình phương tốc độ v².",
+          "Khi v tăng 3 lần thì v² tăng 3² = 9 lần."
+        ],
+        "explanation": "Vì động năng Wđ = (1/2)mv² tỉ lệ với bình phương tốc độ nên khi v tăng 3 lần thì động năng tăng 3² = 9 lần."
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "text": "Câu 4. Động năng của một vật phụ thuộc vào những yếu tố nào?",
+        "options": [
+          "Khối lượng và tốc độ của vật.",
+          "Khối lượng và độ cao của vật.",
+          "Trọng lượng và thể tích của vật.",
+          "Độ cao và hình dạng của vật."
+        ],
+        "correct": 0,
+        "hints": [
+          "Độ cao liên quan đến thế năng trọng trường, không phải động năng.",
+          "Xem lại hai đại lượng m và v trong công thức Wđ = 1/2 mv².",
+          "Động năng phụ thuộc vào khối lượng (m) và tốc độ (v) của vật."
+        ],
+        "explanation": "Theo công thức Wđ = (1/2)mv², động năng của vật phụ thuộc vào khối lượng và tốc độ chuyển động của vật."
+      },
+      {
+        "id": 5,
+        "type": "single",
+        "text": "Câu 5. Nếu chọn mặt đất làm mốc để tính thế năng thì trong các vật sau đây vật nào không có thế năng?",
+        "options": [
+          "Viên đạn đang bay.",
+          "Lò xo để tự nhiên ở một độ cao so với mặt đất.",
+          "Hòn bi đang lăn trên mặt đất.",
+          "Lò xo bị ép đặt ngay trên mặt đất."
+        ],
+        "correct": 2,
+        "hints": [
+          "Thế năng gồm thế năng trọng trường (có độ cao h > 0) và thế năng đàn hồi (vật bị biến dạng).",
+          "Lò xo bị ép dù ở mặt đất vẫn có thế năng đàn hồi.",
+          "Hòn bi lăn trên mặt đất (h = 0) và không bị biến dạng đàn hồi nên không có thế năng."
+        ],
+        "explanation": "Hòn bi đang lăn trên mặt đất có độ cao bằng 0 (so với mốc mặt đất) và không biến dạng đàn hồi nên không có thế năng (chỉ có động năng)."
+      },
+      {
+        "id": 6,
+        "type": "single",
+        "text": "Câu 6. Kim loại nào sau đây dẫn điện tốt nhất?",
+        "options": [
+          "Au.",
+          "Cu.",
+          "Fe.",
+          "Ag."
+        ],
+        "correct": 3,
+        "hints": [
+          "Đồng (Cu) dẫn điện rất tốt nhưng vẫn đứng thứ hai.",
+          "Thứ tự dẫn điện giảm dần là Ag > Cu > Au > Al > Fe.",
+          "Kim loại dẫn điện tốt nhất là Bạc (Ag)."
+        ],
+        "explanation": "Trong các kim loại, Bạc (Ag) có độ dẫn điện tốt nhất, tiếp theo là Đồng (Cu), Vàng (Au), Nhôm (Al), Sắt (Fe)."
+      },
+      {
+        "id": 7,
+        "type": "single",
+        "text": "Câu 7. Kim loại nào có nhiệt độ nóng chảy cao nhất thường được sử dụng để làm dây tóc bóng đèn?",
+        "options": [
+          "tungsten (W).",
+          "đồng (Cu).",
+          "sắt (Fe).",
+          "kẽm (Zn)."
+        ],
+        "correct": 0,
+        "hints": [
+          "Dây tóc bóng đèn phát sáng ở nhiệt độ rất cao (~2500°C – 3000°C).",
+          "Nhiệt độ nóng chảy của kim loại này khoảng 3422°C.",
+          "Đó là kim loại vonfram, tên tiếng Anh là tungsten (kí hiệu W)."
+        ],
+        "explanation": "Tungsten (vonfram, kí hiệu W) có nhiệt độ nóng chảy cao nhất trong các kim loại (~3422°C) nên được dùng làm dây tóc bóng đèn."
+      },
+      {
+        "id": 8,
+        "type": "single",
+        "text": "Câu 8. Lợi ích nào không phải là lợi ích của sử dụng nhiên liệu an toàn và hiệu quả?",
+        "options": [
+          "Tránh cháy nổ, gây nguy hiểm đến người và tài sản.",
+          "Giảm thiểu ô nhiễm môi trường.",
+          "Làm cho nhiên liệu cháy hoàn toàn và tận dụng lượng nhiệt do quá trình cháy tạo ra.",
+          "Tăng lượng carbon dioxide thải vào môi trường."
+        ],
+        "correct": 3,
+        "hints": [
+          "Tìm phát biểu mang ý nghĩa tiêu cực / gây hại.",
+          "CO₂ là khí gây hiệu ứng nhà kính.",
+          "Sử dụng nhiên liệu hiệu quả giúp giảm khí thải độc hại chứ không phải tăng CO₂."
+        ],
+        "explanation": "Tăng lượng carbon dioxide (CO₂) thải ra môi trường là tác hại gây biến đổi khí hậu, không phải lợi ích của việc sử dụng nhiên liệu an toàn, hiệu quả."
+      },
+      {
+        "id": 9,
+        "type": "single",
+        "text": "Câu 9. Tại sao đốt nhiên liệu hóa thạch có hại cho môi trường?",
+        "options": [
+          "Đốt nhiên liệu hóa thạch làm phá hủy tầng ozone.",
+          "Đốt nhiên liệu hóa thạch khiến tăng thêm thủy ngân có hại cho đường thủy.",
+          "Những đám mây do đốt nhiên liệu hóa thạch tạo ra mang lại mưa và lũ lụt quá mức.",
+          "Các khí phát ra khi đốt nhiên liệu hóa thạch dẫn đến thay đổi khí hậu toàn cầu."
+        ],
+        "correct": 3,
+        "hints": [
+          "Than đá, dầu mỏ, khí thiên nhiên khi cháy sinh ra lượng lớn khí nhà kính như CO₂.",
+          "Tích tụ khí nhà kính làm Trái Đất nóng lên.",
+          "Khí phát thải dẫn đến hiện tượng nóng lên toàn cầu và biến đổi khí hậu."
+        ],
+        "explanation": "Đốt nhiên liệu hóa thạch phát thải nhiều khí nhà kính (chủ yếu là CO₂), gây hiệu ứng nhà kính và dẫn đến biến đổi khí hậu toàn cầu."
+      },
+      {
+        "id": 10,
+        "type": "single",
+        "text": "Câu 10. Kính lúp là thấu kính hội tụ có:",
+        "options": [
+          "tiêu cự dài dùng để quan sát các vật nhỏ.",
+          "tiêu cự dài dùng để quan sát các vật có hình dạng phức tạp.",
+          "tiêu cự ngắn dùng để quan sát các vật nhỏ.",
+          "tiêu cự ngắn dùng để quan sát các vật lớn."
+        ],
+        "correct": 2,
+        "hints": [
+          "Số bội giác của kính lúp G = 25/f (với f tính bằng cm).",
+          "Để phóng đại lớn, tiêu cự f của kính lúp phải nhỏ (ngắn, thường vài cm).",
+          "Kính lúp là thấu kính hội tụ có tiêu cự ngắn dùng để quan sát các vật nhỏ."
+        ],
+        "explanation": "Kính lúp là thấu kính hội tụ có tiêu cự ngắn (thường từ vài cm đến dưới 25 cm), dùng để quan sát các vật nhỏ."
+      },
+      {
+        "id": 11,
+        "type": "single",
+        "text": "Câu 11. Công thức tính công cơ học khi lực F làm vật dịch chuyển một quãng đường s theo hướng của lực là:",
+        "options": [
+          "A = Fs.",
+          "A = F/s.",
+          "A = s/F.",
+          "A = Ps."
+        ],
+        "correct": 0,
+        "hints": [
+          "Công cơ học tỉ lệ thuận với cả lực tác dụng F và quãng đường s.",
+          "Loại bỏ các biểu thức chia F/s hoặc s/F.",
+          "Công thức đúng là A = F.s."
+        ],
+        "explanation": "Khi lực F không đổi tác dụng theo hướng chuyển động làm vật dịch chuyển quãng đường s, công cơ học là A = F.s."
+      },
+      {
+        "id": 12,
+        "type": "single",
+        "text": "Câu 12. Năng lượng điện trên một đoạn mạch được chuyển hóa thành các dạng năng lượng khác, xác định bởi biểu thức:",
+        "options": [
+          "W = U.I",
+          "W = UIt",
+          "W = U.t / I",
+          "W = U.R"
+        ],
+        "correct": 1,
+        "hints": [
+          "U.I là công suất điện P.",
+          "Năng lượng điện W = P.t.",
+          "Thay P = U.I vào ta được W = UIt."
+        ],
+        "explanation": "Năng lượng điện (điện năng tiêu thụ) trên đoạn mạch trong thời gian t được tính bằng W = P.t = U.I.t."
+      },
+      {
+        "id": 13,
+        "type": "single",
+        "text": "Câu 13. Khi quan sát một vật bằng kính lúp, để mắt nhìn thấy một ảnh ảo lớn hơn vật ta cần phải:",
+        "options": [
+          "Đặt vật ngoài khoảng tiêu cự.",
+          "Đặt vật trong khoảng tiêu cự.",
+          "Đặt vật sát vào mặt kính.",
+          "Đặt vật bất cứ vị trí nào."
+        ],
+        "correct": 1,
+        "hints": [
+          "Thấu kính hội tụ cho ảnh thật khi vật đặt ngoài tiêu cự (d > f).",
+          "Để thu được ảnh ảo cùng chiều và lớn hơn vật, khoảng cách d phải nhỏ hơn f.",
+          "Ta cần đặt vật trong khoảng tiêu cự của kính lúp (d < f)."
+        ],
+        "explanation": "Thấu kính hội tụ chỉ cho ảnh ảo cùng chiều và lớn hơn vật khi vật được đặt trong khoảng tiêu cự (d < f)."
+      },
+      {
+        "id": 14,
+        "type": "single",
+        "text": "Câu 14. Công suất điện được tính bằng công thức nào?",
+        "options": [
+          "P = I/R.",
+          "P = U.I.",
+          "P = U/I.",
+          "P = R.U."
+        ],
+        "correct": 1,
+        "hints": [
+          "Công thức liên hệ hiệu điện thế U và cường độ dòng điện I.",
+          "U/I chính là điện trở R theo định luật Ohm.",
+          "Công suất điện của đoạn mạch là P = U.I."
+        ],
+        "explanation": "Công suất điện tiêu thụ của một đoạn mạch bằng tích của hiệu điện thế đặt vào hai đầu đoạn mạch và cường độ dòng điện chạy qua nó: P = U.I."
+      },
+      {
+        "id": 15,
+        "type": "single",
+        "text": "Câu 15. Hai dây đồng, dài bằng nhau. Bán kính của tiết diện dây 2 gấp đôi bán kính của tiết diện dây 1. Kết luận nào sau đây là đúng?",
+        "options": [
+          "R₁ < R₂.",
+          "R₁ = R₂.",
+          "R₁ = 4R₂.",
+          "R₂ = 4R₁."
+        ],
+        "correct": 2,
+        "hints": [
+          "Điện trở R tỉ lệ nghịch với tiết diện S (R = ρl/S), mà S = πr².",
+          "Khi bán kính r₂ = 2r₁ thì tiết diện S₂ = 4S₁.",
+          "Vì S₂ lớn gấp 4 lần S₁ nên R₂ nhỏ hơn 4 lần, tức là R₁ = 4R₂."
+        ],
+        "explanation": "Dây cùng chất, cùng chiều dài nên R tỉ lệ nghịch với tiết diện S = πr². Khi r₂ = 2r₁ thì S₂ = 4S₁, suy ra R₁/R₂ = S₂/S₁ = 4, hay R₁ = 4R₂."
+      },
+      {
+        "id": 16,
+        "type": "single",
+        "text": "Câu 16. Điện năng không thể biến đổi thành:",
+        "options": [
+          "cơ năng.",
+          "nhiệt năng.",
+          "hóa năng.",
+          "năng lượng nguyên tử."
+        ],
+        "correct": 3,
+        "hints": [
+          "Quạt điện biến điện năng thành cơ năng; bàn là biến thành nhiệt năng; nạp ắc quy/điện phân biến thành hóa năng.",
+          "Năng lượng nguyên tử (hạt nhân) có được từ phản ứng phân hạch/nhiệt hạch.",
+          "Điện năng không thể biến đổi trực tiếp thành năng lượng nguyên tử."
+        ],
+        "explanation": "Điện năng có thể chuyển hóa thành cơ năng, nhiệt năng, quang năng, hóa năng..., nhưng không thể biến đổi thành năng lượng nguyên tử (năng lượng hạt nhân)."
+      },
+      {
+        "id": 17,
+        "type": "single",
+        "text": "Câu 17. Trong trường hợp nào dưới đây, trong cuộn dây dẫn kín xuất hiện dòng điện cảm ứng?",
+        "options": [
+          "Số đường sức từ qua tiết diện S của cuộn dây dẫn kín lớn.",
+          "Số đường sức từ qua tiết diện S của cuộn dây dẫn kín được giữ không thay đổi.",
+          "Số đường sức từ qua tiết diện S của cuộn dây dẫn kín thay đổi.",
+          "Từ trường xuyên qua tiết diện S của cuộn dây dẫn kín mạnh."
+        ],
+        "correct": 2,
+        "hints": [
+          "Từ trường mạnh nhưng đứng yên không đổi thì không sinh ra dòng điện cảm ứng.",
+          "Điều kiện xuất hiện dòng điện cảm ứng là có sự biến thiên.",
+          "Số đường sức từ qua tiết diện S của cuộn dây dẫn kín phải thay đổi."
+        ],
+        "explanation": "Dòng điện cảm ứng xuất hiện trong cuộn dây dẫn kín khi số đường sức từ xuyên qua tiết diện S của cuộn dây biến thiên (thay đổi)."
+      },
+      {
+        "id": 18,
+        "type": "single",
+        "text": "Câu 18. Với điều kiện nào thì xuất hiện dòng điện cảm ứng trong một cuộn dây dẫn kín?",
+        "options": [
+          "Khi số đường sức từ xuyên qua tiết diện cuộn dây rất lớn.",
+          "Khi số đường sức từ xuyên qua tiết diện cuộn dây được giữ không tăng.",
+          "Khi không có đường sức từ nào xuyên qua tiết diện cuộn dây.",
+          "Khi số đường sức từ xuyên qua tiết diện cuộn dây biến thiên."
+        ],
+        "correct": 3,
+        "hints": [
+          "Giữ không đổi hoặc rất lớn nhưng tĩnh đều không tạo ra dòng cảm ứng.",
+          "Thuật ngữ vật lí chỉ sự tăng hoặc giảm liên tục của số đường sức từ.",
+          "Đó là khi số đường sức từ xuyên qua tiết diện cuộn dây biến thiên."
+        ],
+        "explanation": "Điều kiện xuất hiện dòng điện cảm ứng trong cuộn dây dẫn kín là số đường sức từ xuyên qua tiết diện S của cuộn dây biến thiên theo thời gian."
+      },
+      {
+        "id": 19,
+        "type": "single",
+        "text": "Câu 19. Tìm từ thích hợp cho các chỗ trống: Dòng điện cảm ứng chỉ xuất hiện trong cuộn dây dẫn kín trong thời gian có sự ..... qua tiết diện S của cuộn dây.",
+        "options": [
+          "Biến đổi của cường độ dòng điện.",
+          "Biến đổi của thời gian.",
+          "Biến đổi của dòng điện cảm ứng.",
+          "Biến đổi của số đường sức từ."
+        ],
+        "correct": 3,
+        "hints": [
+          "Nguyên nhân sinh ra dòng cảm ứng là từ trường thay đổi qua mặt dây.",
+          "Trong SGK KHTN 9 dùng khái niệm \"số đường sức từ\".",
+          "Cụm từ đúng là \"Biến đổi của số đường sức từ\"."
+        ],
+        "explanation": "Theo kết luận về hiện tượng cảm ứng điện từ: Dòng điện cảm ứng chỉ xuất hiện trong cuộn dây dẫn kín trong thời gian có sự biến đổi của số đường sức từ qua tiết diện S của cuộn dây."
+      },
+      {
+        "id": 20,
+        "type": "single",
+        "text": "Câu 20. Khi tiến hành thí nghiệm cho dòng điện chạy qua đùi ếch thì đùi ếch co lại, đó là tác dụng nào của dòng điện?",
+        "options": [
+          "Tác dụng hóa học",
+          "Tác dụng từ",
+          "Tác dụng sinh lí",
+          "Tác dụng nhiệt"
+        ],
+        "correct": 2,
+        "hints": [
+          "Đùi ếch là cơ quan sinh vật (cơ thể sống).",
+          "Dòng điện kích thích dây thần kinh và cơ làm co giật.",
+          "Đây là biểu hiện của Tác dụng sinh lí."
+        ],
+        "explanation": "Dòng điện đi qua cơ thể người hoặc động vật gây co cơ, tê liệt thần kinh... gọi là tác dụng sinh lí của dòng điện."
+      },
+      {
+        "id": 21,
+        "type": "single",
+        "text": "Câu 21. Tác dụng nhiệt của dòng điện trong các dụng cụ nào dưới đây là có lợi?",
+        "options": [
+          "Máy bơm nước",
+          "Quạt điện",
+          "Máy thu hình (tivi)",
+          "Nồi cơm điện"
+        ],
+        "correct": 3,
+        "hints": [
+          "Ở quạt điện, tivi hay máy bơm nước, nhiệt tỏa ra làm hao phí điện năng.",
+          "Tìm dụng cụ được chế tạo để đun nấu nhờ nhiệt lượng.",
+          "Nồi cơm điện cần tác dụng nhiệt của dòng điện để làm chín cơm."
+        ],
+        "explanation": "Nồi cơm điện, bàn là, ấm siêu tốc sử dụng trực tiếp tác dụng nhiệt có lợi của dòng điện; còn quạt điện, tivi, máy bơm nước cần giảm thiểu sự tỏa nhiệt."
+      },
+      {
+        "id": 22,
+        "type": "single",
+        "text": "Câu 22. Ở giai đoạn đầu của vòng năng lượng theo vòng tuần hoàn của nước cần lấy năng lượng từ:",
+        "options": [
+          "Mặt trời.",
+          "Gió.",
+          "Dòng chảy.",
+          "Sóng biển."
+        ],
+        "correct": 0,
+        "hints": [
+          "Để vòng tuần hoàn nước bắt đầu, nước từ biển/sông/hồ phải bốc hơi lên cao.",
+          "Nguồn cung cấp nhiệt lượng để làm nước bay hơi chủ yếu trên Trái Đất là gì?",
+          "Đó là năng lượng bức xạ từ Mặt trời."
+        ],
+        "explanation": "Năng lượng từ Mặt Trời làm nước trên sông, hồ, đại dương bốc hơi, khởi đầu cho vòng tuần hoàn nước và vòng năng lượng gắn với nước."
+      },
+      {
+        "id": 23,
+        "type": "single",
+        "text": "Câu 23. Vòng năng lượng giữa các vật sống là gì?",
+        "options": [
+          "Là quá trình chuyển đổi năng lượng từ nguồn thực vật cho đến các động vật.",
+          "Là quá trình chuyển đổi năng lượng từ nguồn động vật cho đến các thực vật.",
+          "Là quá trình chuyển đổi năng lượng từ nguồn năng lượng hóa thạch cho đến nguồn năng lượng tái tạo.",
+          "Là quá trình chuyển đổi năng lượng từ nguồn năng lượng mặt trời cho đến các nguồn năng lượng hóa thạch."
+        ],
+        "correct": 0,
+        "hints": [
+          "Thực vật tổng hợp chất hữu cơ nhờ quang hợp, rồi truyền qua chuỗi thức ăn.",
+          "Động vật ăn thực vật hoặc động vật khác để nhận năng lượng.",
+          "Năng lượng truyền từ nguồn thực vật cho đến các động vật."
+        ],
+        "explanation": "Vòng năng lượng giữa các vật sống là quá trình chuyển hóa và truyền năng lượng bắt đầu từ sinh vật sản xuất (thực vật) qua các bậc dinh dưỡng đến các động vật."
+      },
+      {
+        "id": 24,
+        "type": "single",
+        "text": "Câu 24. Dãy kim loại sắp xếp theo chiều hoạt động hóa học tăng dần từ trái sang phải là:",
+        "options": [
+          "Fe, Mg, Al.",
+          "Al, Mg, Fe.",
+          "Fe, Al, Mg.",
+          "Mg, Al, Fe."
+        ],
+        "correct": 2,
+        "hints": [
+          "Nhớ dãy hoạt động hóa học: K, Na, Ba, Ca, Mg, Al, Zn, Fe, Ni, Sn, Pb, (H), Cu, Hg, Ag, Pt, Au.",
+          "Đề bài yêu cầu chiều TĂNG DẦN (từ yếu đến mạnh).",
+          "Trong 3 kim loại thì Fe yếu nhất, rồi đến Al, mạnh nhất là Mg → Fe, Al, Mg."
+        ],
+        "explanation": "Theo dãy hoạt động hóa học (Mg > Al > Fe), thứ tự hoạt động hóa học tăng dần từ trái sang phải là Fe, Al, Mg."
+      },
+      {
+        "id": 25,
+        "type": "single",
+        "text": "Câu 25. Cho dãy các kim loại: Ag, Cu, Al, Mg. Dãy kim loại sắp xếp theo chiều hoạt động hóa học giảm dần là:",
+        "options": [
+          "Mg, Al, Cu, Ag.",
+          "Al, Mg, Cu, Ag.",
+          "Al, Mg, Ag, Cu.",
+          "Ag, Al, Mg, Cu."
+        ],
+        "correct": 0,
+        "hints": [
+          "Chiều GIẢM DẦN là đi từ kim loại hoạt động mạnh nhất đến yếu nhất.",
+          "Trong 4 kim loại trên, Mg đứng đầu, Ag là kim loại quý hoạt động yếu nhất.",
+          "Thứ tự đúng: Mg, Al, Cu, Ag."
+        ],
+        "explanation": "Theo dãy hoạt động hóa học giảm dần: Mg > Al > Cu > Ag."
+      },
+      {
+        "id": 26,
+        "type": "single",
+        "text": "Câu 26. Nguyên liệu chính dùng để sản xuất nhôm là:",
+        "options": [
+          "quặng manhetit.",
+          "quặng bauxite.",
+          "quặng sphalerite.",
+          "quặng hematite."
+        ],
+        "correct": 1,
+        "hints": [
+          "Manhetit và hematite là quặng sắt; sphalerite là quặng kẽm.",
+          "Thành phần chính của quặng sản xuất nhôm là Al₂O₃.",
+          "Nguyên liệu sản xuất nhôm là quặng bauxite (bô-xit)."
+        ],
+        "explanation": "Quặng bauxite (thành phần chính là Al₂O₃.2H₂O) là nguyên liệu chính dùng để điện phân nóng chảy sản xuất kim loại nhôm."
+      },
+      {
+        "id": 27,
+        "type": "single",
+        "text": "Câu 27. Để loại bỏ kim loại Cu ra khỏi hỗn hợp gồm Ag và Cu, người ta ngâm hỗn hợp kim loại trên vào lượng dư dung dịch:",
+        "options": [
+          "AgNO₃.",
+          "HNO₃.",
+          "Cu(NO₃)₂.",
+          "Fe(NO₃)₂."
+        ],
+        "correct": 0,
+        "hints": [
+          "Cần chọn dung dịch chỉ hòa tan Cu mà không làm tan Ag, đồng thời không đưa tạp chất kim loại mới vào.",
+          "HNO₃ hòa tan cả Cu lẫn Ag.",
+          "Cu đẩy được Ag ra khỏi dung dịch AgNO₃ (Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag), còn Ag không phản ứng."
+        ],
+        "explanation": "Khi ngâm vào dung dịch AgNO₃ dư, Cu phản ứng tạo dung dịch Cu(NO₃)₂ và kết tủa thêm Ag, giúp loại bỏ hoàn toàn Cu mà giữ nguyên Ag tinh khiết."
+      },
+      {
+        "id": 28,
+        "type": "single",
+        "text": "Câu 28. Kim loại Fe phản ứng được với dung dịch:",
+        "options": [
+          "CuSO₄.",
+          "Na₂CO₃.",
+          "CaCl₂.",
+          "KNO₃."
+        ],
+        "correct": 0,
+        "hints": [
+          "Kim loại đứng trước (trừ K, Na, Ba, Ca) đẩy được kim loại đứng sau ra khỏi dung dịch muối.",
+          "Fe đứng sau Na, Ca, K nhưng đứng trước Cu trong dãy hoạt động hóa học.",
+          "Fe phản ứng được với dung dịch CuSO₄ tạo FeSO₄ và Cu."
+        ],
+        "explanation": "Vì Fe hoạt động hóa học mạnh hơn Cu nên Fe đẩy được Cu ra khỏi dung dịch muối CuSO₄: Fe + CuSO₄ → FeSO₄ + Cu↓."
+      },
+      {
+        "id": 29,
+        "type": "single",
+        "text": "Câu 29. Ở điều kiện thường, kim loại nào sau đây tác dụng mạnh với H₂O?",
+        "options": [
+          "Fe.",
+          "Ba.",
+          "Cu.",
+          "Mg."
+        ],
+        "correct": 1,
+        "hints": [
+          "Chỉ các kim loại kiềm và kiềm thổ mạnh (K, Na, Ba, Ca) mới phản ứng mạnh với nước ở nhiệt độ thường.",
+          "Fe và Cu không phản ứng với nước ở điều kiện thường; Mg phản ứng rất chậm với nước lạnh.",
+          "Ba (Bari) tác dụng mạnh với nước tạo Ba(OH)₂ và khí H₂."
+        ],
+        "explanation": "Ba là kim loại kiềm thổ hoạt động mạnh, tác dụng mạnh với nước ở điều kiện thường: Ba + 2H₂O → Ba(OH)₂ + H₂↑."
+      },
+      {
+        "id": 30,
+        "type": "single",
+        "text": "Câu 30. Lúc trưa nắng, mặt đường nhựa khô ráo, nhưng nhìn từ xa có vẻ như ướt nước. Đó là vì các tia sáng phản xạ:",
+        "options": [
+          "toàn phần trên lớp không khí sát mặt đường và đi vào mắt.",
+          "toàn phần trên mặt đường và đi vào mắt.",
+          "toàn phần trên lớp không khí ngang tầm mắt và đi vào mắt.",
+          "một phần trên lớp không khí sát mặt đường và đi vào mắt."
+        ],
+        "correct": 0,
+        "hints": [
+          "Trưa nắng, lớp không khí sát mặt đường bị nung nóng hơn nên chiết suất nhỏ hơn lớp không khí bên trên.",
+          "Tia sáng truyền từ môi trường chiết suất lớn sang môi trường chiết suất nhỏ sát mặt đường bị bẻ cong và phản xạ toàn phần.",
+          "Đó là hiện tượng phản xạ toàn phần trên lớp không khí sát mặt đường."
+        ],
+        "explanation": "Hiện tượng ảo ảnh mặt đường ướt vào trưa nắng xảy ra do lớp không khí nóng sát mặt đường có chiết suất nhỏ hơn lớp không khí phía trên, làm tia sáng phản xạ toàn phần trên lớp không khí sát mặt đường trước khi đi vào mắt."
+      }
+    ]
+  },
+  {
+    "id": "khtn-9-ck1-dung-sai-tra-loi-ngan",
+    "title": "KHTN 9 Cuối Kì 1 – Phần B & C: Đúng/Sai & Trả Lời Ngắn (13 Câu)",
+    "subject": "Khoa Học Tự Nhiên 9",
+    "difficulty": "Khá",
+    "timeLimitMinutes": 15,
+    "description": "13 câu ôn tập phần B (9 câu Đúng/Sai về năng lượng, kim loại, ánh sáng, dòng xoay chiều) và phần C (4 câu Trả lời ngắn về thấu kính, tán sắc ánh sáng và màu sắc của vật).",
+    "questions": [
+      {
+        "id": 1,
+        "type": "boolean",
+        "text": "Câu 31. Dầu mỏ là một dạng nhiên liệu hóa thạch.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Nhiên liệu hóa thạch được hình thành từ xác sinh vật qua hàng triệu năm.",
+          "Ba loại phổ biến là than đá, dầu mỏ và khí thiên nhiên.",
+          "Nhận định này là Đúng."
+        ],
+        "explanation": "Đúng. Than đá, dầu mỏ và khí tự nhiên đều là các dạng nhiên liệu hóa thạch."
+      },
+      {
+        "id": 2,
+        "type": "boolean",
+        "text": "Câu 32. Sử dụng năng lượng mặt trời sẽ không tạo ra các khí gây hiệu ứng nhà kính.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Pin mặt trời chuyển hóa trực tiếp quang năng thành điện năng.",
+          "Quá trình vận hành không đốt cháy nhiên liệu hóa thạch.",
+          "Nhận định này là Đúng."
+        ],
+        "explanation": "Đúng. Quá trình khai thác và sử dụng điện mặt trời không đốt nhiên liệu nên không phát thải khí gây hiệu ứng nhà kính như CO₂."
+      },
+      {
+        "id": 3,
+        "type": "boolean",
+        "text": "Câu 33. Năng lượng mặt trời có giá thành đầu tư ban đầu thấp, không phụ thuộc vào thời tiết.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "hints": [
+          "Chi phí lắp đặt pin mặt trời, bộ biến tần và lưu trữ ban đầu khá cao.",
+          "Mặt trời chỉ chiếu sáng ban ngày và giảm mạnh khi trời nhiều mây, mưa bão.",
+          "Do đó phát biểu này là Sai."
+        ],
+        "explanation": "Sai. Nhược điểm của năng lượng mặt trời là chi phí đầu tư ban đầu cao và phụ thuộc nhiều vào thời tiết, ngày/đêm."
+      },
+      {
+        "id": 4,
+        "type": "boolean",
+        "text": "Câu 34. Trái Đất cần vài năm để tạo ra các nguồn nhiên liệu hóa thạch.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "hints": [
+          "Nhiên liệu hóa thạch là nguồn năng lượng không tái tạo.",
+          "Quá trình biến đổi sinh khối dưới áp suất và nhiệt độ cao diễn ra cực kì chậm.",
+          "Trái Đất cần hàng triệu năm chứ không phải \"vài năm\" → Sai."
+        ],
+        "explanation": "Sai. Phải mất hàng triệu năm (không phải vài năm) dưới lòng đất để xác sinh vật phân hủy và tạo thành nhiên liệu hóa thạch."
+      },
+      {
+        "id": 5,
+        "type": "boolean",
+        "text": "Câu 35. Tua-bin điện gió có thể làm nhiễu tín hiệu phát thanh, ảnh hưởng đến vùng hoạt động của các loài chim.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Cánh quạt tua-bin gió lớn quay liên tục ngoài trời.",
+          "Ngoài ra chúng còn tạo tiếng ồn và có thể gây va chạm với chim di cư.",
+          "Phát biểu này nêu đúng nhược điểm của điện gió → Đúng."
+        ],
+        "explanation": "Đúng. Cánh quạt tua-bin gió có thể phản xạ/gây nhiễu sóng vô tuyến, phát thanh và ảnh hưởng đến đường bay, môi trường sống của chim."
+      },
+      {
+        "id": 6,
+        "type": "boolean",
+        "text": "Câu 36. Năng lượng từ gió có hiệu suất chuyển đổi thấp, giá thành đầu tư ban đầu cao.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Tua-bin gió đòi hỏi công nghệ chế tạo, cột tháp cao và hệ thống truyền tải tốn kém.",
+          "Đây là hai nhược điểm thường gặp của điện gió.",
+          "Nhận định này là Đúng."
+        ],
+        "explanation": "Đúng. Điện gió có chi phí xây dựng, lắp đặt ban đầu cao và hiệu suất chuyển hóa năng lượng phụ thuộc tốc độ gió, còn thấp."
+      },
+      {
+        "id": 7,
+        "type": "boolean",
+        "text": "Câu 37. Cho dây kim loại Cu vào dung dịch AgNO₃: Có lớp chất rắn bám bên ngoài dây Cu, dung dịch từ không màu chuyển sang màu xanh.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Cu mạnh hơn Ag nên đẩy được Ag ra khỏi AgNO₃.",
+          "Kim loại Ag sinh ra bám vào dây Cu; muối Cu(NO₃)₂ trong dung dịch có màu xanh lam.",
+          "Mô tả hiện tượng hoàn toàn chính xác → Đúng."
+        ],
+        "explanation": "Đúng. Phương trình: Cu + 2AgNO₃ → Cu(NO₃)₂ (dung dịch màu xanh) + 2Ag↓ (chất rắn màu trắng xám bám ngoài dây Cu)."
+      },
+      {
+        "id": 8,
+        "type": "boolean",
+        "text": "Câu 38. Ánh sáng trắng là hỗn hợp của vô số ánh sáng đơn sắc có màu biến thiên liên tục từ đỏ đến tím.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Khi chiếu ánh sáng trắng qua lăng kính, ta thu được dải màu cầu vồng.",
+          "Các màu chuyển tiếp liên tục chứ không tách rời thành từng vạch.",
+          "Phát biểu này hoàn toàn Đúng."
+        ],
+        "explanation": "Đúng. Ánh sáng trắng (như ánh sáng Mặt Trời) là tập hợp của vô số ánh sáng đơn sắc có màu sắc biến thiên liên tục từ đỏ đến tím."
+      },
+      {
+        "id": 9,
+        "type": "boolean",
+        "text": "Câu 39. Dòng điện xoay chiều được tạo ra bằng cách cho cuộn dây dẫn kín đứng yên trong từ trường của nam châm.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "hints": [
+          "Nếu cả cuộn dây và nam châm đều đứng yên thì số đường sức từ không đổi.",
+          "Để tạo dòng điện cảm ứng xoay chiều, cuộn dây hoặc nam châm phải quay tương đối với nhau.",
+          "Vì vậy phát biểu này là Sai."
+        ],
+        "explanation": "Sai. Để tạo ra dòng điện xoay chiều, phải cho cuộn dây dẫn kín quay trong từ trường (hoặc nam châm quay trước cuộn dây) để số đường sức từ qua tiết diện S biến thiên luân phiên."
+      },
+      {
+        "id": 10,
+        "type": "fill",
+        "text": "Câu 40. Em hãy cho biết đặc điểm ảnh của vật đặt trước một thấu kính phân kỳ.",
+        "options": [],
+        "correct": [
+          "ảnh ảo, cùng chiều, nhỏ hơn vật",
+          "ảo, cùng chiều, nhỏ hơn vật"
+        ],
+        "hints": [
+          "Ảnh qua thấu kính phân kì luôn có đặc điểm giống nhau ở mọi vị trí đặt vật thật.",
+          "Ảnh nằm cùng phía với vật nên là ảnh ảo và cùng chiều.",
+          "Đáp án đầy đủ: ảnh ảo, cùng chiều, nhỏ hơn vật."
+        ],
+        "explanation": "Vật đặt trước thấu kính phân kỳ ở mọi vị trí luôn cho ảnh ảo, cùng chiều và nhỏ hơn vật."
+      },
+      {
+        "id": 11,
+        "type": "fill",
+        "text": "Câu 41. Em hãy cho biết đặc điểm ảnh của vật đặt trước một thấu kính hội tụ (trong khoảng tiêu cự).",
+        "options": [],
+        "correct": [
+          "ảnh ảo, cùng chiều, lớn hơn vật",
+          "ảo, cùng chiều, lớn hơn vật"
+        ],
+        "hints": [
+          "Đây chính là nguyên lí hoạt động của kính lúp.",
+          "Khi đặt vật trong khoảng tiêu cự (d < f), ảnh cùng chiều với vật.",
+          "Đáp án đầy đủ: ảnh ảo, cùng chiều, lớn hơn vật."
+        ],
+        "explanation": "Khi đặt vật trong khoảng tiêu cự (d < f) của thấu kính hội tụ, ta thu được ảnh ảo, cùng chiều và lớn hơn vật."
+      },
+      {
+        "id": 12,
+        "type": "fill",
+        "text": "Câu 42. Khi chiếu một chùm ánh sáng Mặt Trời hẹp đi qua lăng kính, ta sẽ thu được dải màu có đặc điểm gì?",
+        "options": [],
+        "correct": [
+          "biến thiên liên tục từ đỏ tới tím",
+          "biến thiên liên tục từ đỏ đến tím",
+          "từ đỏ đến tím",
+          "từ đỏ tới tím"
+        ],
+        "hints": [
+          "Hiện tượng này gọi là sự tán sắc ánh sáng.",
+          "Dải màu giống như cầu vồng, tia đỏ lệch ít nhất và tia tím lệch nhiều nhất.",
+          "Đáp án: biến thiên liên tục từ đỏ tới tím."
+        ],
+        "explanation": "Ánh sáng Mặt Trời qua lăng kính bị tán sắc tạo thành dải nhiều màu biến thiên liên tục từ đỏ tới tím."
+      },
+      {
+        "id": 13,
+        "type": "fill",
+        "text": "Câu 43. Ban đêm khi không có nguồn sáng, ta nhìn thấy các vật có màu gì?",
+        "options": [],
+        "correct": [
+          "màu đen",
+          "đen",
+          "không thấy vật",
+          "màu đen, không thấy vật"
+        ],
+        "hints": [
+          "Ta nhìn thấy vật khi có ánh sáng từ vật truyền vào mắt.",
+          "Không có nguồn sáng thì không có ánh sáng phản xạ từ vật vào mắt.",
+          "Đáp án: màu đen (hoặc không thấy vật)."
+        ],
+        "explanation": "Khi không có ánh sáng chiếu vào vật và vật không tự phát sáng, không có ánh sáng truyền đến mắt nên ta thấy mọi vật có màu đen (không nhìn thấy vật)."
+      }
+    ]
+  },
+  {
+    "id": "lsdl-9-ck1-trac-nghiem",
+    "title": "LS&ĐL 9 Cuối Kì 1 – Phần I: Trắc Nghiệm Nhiều Lựa Chọn (24 Câu)",
+    "subject": "Lịch Sử & Địa Lí 9",
+    "difficulty": "Trung bình",
+    "timeLimitMinutes": 20,
+    "description": "24 câu trắc nghiệm nhiều lựa chọn theo nội dung ôn tập kiểm tra Cuối Kì 1 môn Lịch Sử & Địa Lí 9: Cách mạng Việt Nam 1920–1945, Liên Xô & Chiến tranh lạnh, Công nghiệp – Giao thông – Bưu chính viễn thông và vùng Trung du và miền núi Bắc Bộ.",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "text": "Câu 1. Sự kiện nào đánh dấu Nguyễn Ái Quốc bước đầu tìm thấy con đường cứu nước đúng đắn cho dân tộc Việt Nam?",
+        "options": [
+          "Gửi Bản yêu sách của nhân dân An Nam tới Hội nghị Véc-xai (1919).",
+          "Đọc bản Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của Lê-nin (7/1920).",
+          "Tham gia sáng lập Đảng Cộng sản Pháp tại Đại hội Tua (12/1920).",
+          "Thành lập Hội Việt Nam Cách mạng Thanh niên tại Quảng Châu (6/1925)."
+        ],
+        "correct": 1,
+        "hints": [
+          "Sự kiện diễn ra vào tháng 7/1920 tại Pháp.",
+          "Người tiếp cận tư tưởng chủ nghĩa Mác – Lê-nin về giải phóng dân tộc.",
+          "Đọc Sơ thảo lần thứ nhất luận cương của Lê-nin (7/1920)."
+        ],
+        "explanation": "Tháng 7/1920, khi đọc Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của Lê-nin, Nguyễn Ái Quốc đã tìm thấy con đường cứu nước đúng đắn: con đường cách mạng vô sản."
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "text": "Câu 2. Hội nghị hợp nhất các tổ chức cộng sản đầu năm 1930 đã thống nhất lấy tên Đảng là gì?",
+        "options": [
+          "Đảng Cộng sản Đông Dương.",
+          "Đảng Cộng sản Việt Nam.",
+          "Đảng Lao động Việt Nam.",
+          "An Nam Cộng sản Đảng."
+        ],
+        "correct": 1,
+        "hints": [
+          "Hội nghị diễn ra tại Cửu Long (Hương Cảng, Trung Quốc) do Nguyễn Ái Quốc chủ trì.",
+          "Tên gọi \"Đảng Cộng sản Đông Dương\" được đổi vào tháng 10/1930; \"Đảng Lao động Việt Nam\" vào năm 1951.",
+          "Tên thống nhất đầu năm 1930 là Đảng Cộng sản Việt Nam."
+        ],
+        "explanation": "Hội nghị hợp nhất các tổ chức cộng sản (đầu năm 1930) đã nhất trí hợp nhất thành một đảng duy nhất lấy tên là Đảng Cộng sản Việt Nam."
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "text": "Câu 3. Trong Cách mạng tháng Tám năm 1945, bốn tỉnh giành được chính quyền sớm nhất trong cả nước là:",
+        "options": [
+          "Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam.",
+          "Hà Nội, Huế, Sài Gòn, Đà Nẵng.",
+          "Cao Bằng, Bắc Kạn, Lạng Sơn, Thái Nguyên.",
+          "Nghệ An, Hà Tĩnh, Quảng Bình, Quảng Trị."
+        ],
+        "correct": 0,
+        "hints": [
+          "Các tỉnh này giành được chính quyền ở tỉnh lị vào ngày 18/8/1945.",
+          "Có 2 tỉnh ở Bắc Bộ và 2 tỉnh ở Trung Bộ.",
+          "Đó là Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam."
+        ],
+        "explanation": "Bốn tỉnh giành được chính quyền sớm nhất trong Cách mạng tháng Tám năm 1945 (ngày 18/8/1945) là Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam."
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "text": "Câu 4. Sự kiện nào được xem là khởi đầu cho chính sách chống Liên Xô, gây nên cuộc Chiến tranh lạnh (1947 – 1989)?",
+        "options": [
+          "Kế hoạch Mác-san phục hưng châu Âu (6/1947).",
+          "Sự ra đời của Tổ chức Hiệp ước Bắc Đại Tây Dương – NATO (4/1949).",
+          "Thông điệp của Tổng thống Mỹ Tơ-ru-man tại Quốc hội Mỹ (3/1947).",
+          "Sự thành lập Tổ chức Hiệp ước Vác-sa-va (5/1955)."
+        ],
+        "correct": 2,
+        "hints": [
+          "Sự kiện diễn ra sớm nhất trong 4 mốc trên (tháng 3/1947).",
+          "Tổng thống Mỹ khẳng định sự tồn tại của Liên Xô là mối đe dọa đối với nước Mỹ.",
+          "Thông điệp của Tổng thống Mỹ Tơ-ru-man (3/1947) khởi đầu Chiến tranh lạnh."
+        ],
+        "explanation": "Tháng 3/1947, Tổng thống Mỹ Tơ-ru-man đọc diễn văn trước Quốc hội Mỹ (Học thuyết Tơ-ru-man), chính thức phát động cuộc Chiến tranh lạnh chống Liên Xô và các nước XHCN."
+      },
+      {
+        "id": 5,
+        "type": "single",
+        "text": "Câu 5. Thành tựu khoa học – kĩ thuật nổi bật nào của Liên Xô năm 1957 đã mở đầu kỉ nguyên chinh phục vũ trụ của loài người?",
+        "options": [
+          "Phóng thành công vệ tinh nhân tạo đầu tiên của Trái Đất.",
+          "Đưa con người lần đầu tiên bay vòng quanh Trái Đất.",
+          "Chế tạo thành công bom nguyên tử, phá vỡ thế độc quyền của Mỹ.",
+          "Đưa tàu vũ trụ tự hành đáp xuống bề mặt Mặt Trăng."
+        ],
+        "correct": 0,
+        "hints": [
+          "Sự kiện đưa con người (Gagarin) vào vũ trụ diễn ra năm 1961; bom nguyên tử là năm 1949.",
+          "Năm 1957 gắn với vệ tinh Sputnik 1.",
+          "Liên Xô phóng thành công vệ tinh nhân tạo đầu tiên của Trái Đất."
+        ],
+        "explanation": "Năm 1957, Liên Xô phóng thành công vệ tinh nhân tạo đầu tiên của Trái Đất (Sputnik 1), mở đầu kỉ nguyên chinh phục vũ trụ của loài người."
+      },
+      {
+        "id": 6,
+        "type": "single",
+        "text": "Câu 6. Nguyên nhân chủ quan cơ bản dẫn đến sự sụp đổ của chế độ xã hội chủ nghĩa ở Liên Xô và Đông Âu (1989 – 1991) là gì?",
+        "options": [
+          "Sự chống phá quyết liệt của các thế lực thù địch bên ngoài.",
+          "Xây dựng mô hình chủ nghĩa xã hội còn nhiều khuyết tật, chậm sửa đổi.",
+          "Tác động tiêu cực từ cuộc khủng hoảng năng lượng thế giới năm 1973.",
+          "Sự cạnh tranh gay gắt về kinh tế với Mỹ và các nước Tây Âu."
+        ],
+        "correct": 1,
+        "hints": [
+          "Lưu ý từ khóa \"nguyên nhân chủ quan\" (bên trong đất nước).",
+          "Các phương án A, C, D đều là tác động khách quan hoặc bên ngoài.",
+          "Mô hình XHCN chậm sửa đổi, phạm sai lầm khi cải tổ là nguyên nhân chủ quan cơ bản."
+        ],
+        "explanation": "Nguyên nhân chủ quan cơ bản khiến CNXH ở Liên Xô và Đông Âu sụp đổ là do đường lối lãnh đạo chủ quan, duy ý chí, mô hình kinh tế – xã hội tập trung quan liêu bao cấp chứa nhiều khuyết tật và chậm sửa đổi."
+      },
+      {
+        "id": 7,
+        "type": "single",
+        "text": "Câu 7. Tổ chức cách mạng nào được coi là tiền thân của Đảng Cộng sản Việt Nam, do Nguyễn Ái Quốc thành lập vào tháng 6/1925?",
+        "options": [
+          "Tâm tâm xã.",
+          "Hội Việt Nam Cách mạng Thanh niên.",
+          "Tân Việt Cách mạng đảng.",
+          "Việt Nam Quốc dân đảng."
+        ],
+        "correct": 1,
+        "hints": [
+          "Nguyễn Ái Quốc thành lập tổ chức này tại Quảng Châu (Trung Quốc).",
+          "Cơ quan ngôn luận là báo Thanh Niên.",
+          "Đó là Hội Việt Nam Cách mạng Thanh niên."
+        ],
+        "explanation": "Tháng 6/1925, tại Quảng Châu (Trung Quốc), Nguyễn Ái Quốc thành lập Hội Việt Nam Cách mạng Thanh niên, chuẩn bị về chính trị, tư tưởng và tổ chức cho sự ra đời của Đảng."
+      },
+      {
+        "id": 8,
+        "type": "single",
+        "text": "Câu 8. Văn kiện nào được Hội nghị hợp nhất các tổ chức cộng sản (đầu năm 1930) thông qua và trở thành Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam?",
+        "options": [
+          "Luận cương chính trị do Trần Phú soạn thảo.",
+          "Chính cương vắn tắt, Sách lược vắn tắt do Nguyễn Ái Quốc soạn thảo.",
+          "Bản yêu sách của nhân dân An Nam.",
+          "Đường Kách mệnh."
+        ],
+        "correct": 1,
+        "hints": [
+          "Luận cương chính trị của Trần Phú thông qua vào tháng 10/1930.",
+          "Văn kiện do Nguyễn Ái Quốc trực tiếp khởi thảo tại Hội nghị đầu năm 1930.",
+          "Gồm Chính cương vắn tắt, Sách lược vắn tắt (và Chương trình tóm tắt)."
+        ],
+        "explanation": "Chính cương vắn tắt và Sách lược vắn tắt do Nguyễn Ái Quốc soạn thảo được Hội nghị đầu năm 1930 thông qua là Cương lĩnh chính trị đầu tiên của Đảng."
+      },
+      {
+        "id": 9,
+        "type": "single",
+        "text": "Câu 9. Chiều ngày 2/9/1945, tại Quảng trường Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh đã đọc văn kiện lịch sử nào trước toàn thể quốc dân đồng bào?",
+        "options": [
+          "Lời kêu gọi toàn quốc kháng chiến.",
+          "Tuyên ngôn Độc lập.",
+          "Chỉ thị Nhật – Pháp bắn nhau và hành động của chúng ta.",
+          "Quân lệnh số 1 phát động Tổng khởi nghĩa."
+        ],
+        "correct": 1,
+        "hints": [
+          "Ngày 2/9 là ngày Quốc khánh nước Cộng hòa Xã hội Chủ nghĩa Việt Nam.",
+          "Bản văn kiện khai sinh ra nước Việt Nam Dân chủ Cộng hòa.",
+          "Đó là bản Tuyên ngôn Độc lập."
+        ],
+        "explanation": "Ngày 2/9/1945, tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa."
+      },
+      {
+        "id": 10,
+        "type": "single",
+        "text": "Câu 10. Đặc trưng nổi bật của trật tự thế giới trong thời kì Chiến tranh lạnh (1947 – 1989) là gì?",
+        "options": [
+          "Thế giới chia thành hai phe tư bản chủ nghĩa và xã hội chủ nghĩa đối đầu gay gắt.",
+          "Các nước lớn hợp tác toàn diện trên mọi lĩnh vực để phát triển kinh tế.",
+          "Châu Á trở thành trung tâm quyền lực duy nhất chi phối toàn bộ thế giới.",
+          "Không còn xảy ra bất kì cuộc xung đột quân sự cục bộ nào trên thế giới."
+        ],
+        "correct": 0,
+        "hints": [
+          "Trật tự thế giới giai đoạn này gọi là Trật tự hai cực I-an-ta.",
+          "Hai cực đứng đầu là Mỹ và Liên Xô.",
+          "Thế giới bị chia thành hai phe TBCN và XHCN đối đầu gay gắt."
+        ],
+        "explanation": "Thời kì Chiến tranh lạnh đặc trưng bởi sự đối đầu gay gắt giữa hai phe: Tư bản chủ nghĩa (do Mỹ đứng đầu) và Xã hội chủ nghĩa (do Liên Xô đứng đầu)."
+      },
+      {
+        "id": 11,
+        "type": "single",
+        "text": "Câu 11. Từ năm 1950 đến nửa đầu những năm 70 của thế kỉ XX, vị thế kinh tế của Liên Xô trên thế giới như thế nào?",
+        "options": [
+          "Đứng đầu thế giới về tổng sản lượng công nghiệp.",
+          "Là cường quốc công nghiệp đứng thứ hai thế giới (sau Mỹ).",
+          "Lâm vào tình trạng trì trệ, khủng hoảng trầm trọng kéo dài.",
+          "Phụ thuộc hoàn toàn vào nguồn viện trợ từ các nước Tây Âu."
+        ],
+        "correct": 1,
+        "hints": [
+          "Nửa sau những năm 70 – 80 mới bắt đầu trì trệ do khủng hoảng.",
+          "Mỹ vẫn đứng số 1 về tổng sản lượng công nghiệp trong giai đoạn này.",
+          "Liên Xô vươn lên thành cường quốc công nghiệp đứng thứ hai thế giới (sau Mỹ)."
+        ],
+        "explanation": "Từ 1950 đến nửa đầu những năm 1970, kinh tế Liên Xô phát triển mạnh mẽ, trở thành cường quốc công nghiệp đứng thứ hai thế giới (chỉ sau Mỹ)."
+      },
+      {
+        "id": 12,
+        "type": "single",
+        "text": "Câu 12. Chế độ xã hội chủ nghĩa ở Liên Xô chính thức chấm dứt sự tồn tại gắn liền với sự kiện nào vào tháng 12/1991?",
+        "options": [
+          "Bức tường Béc-lin bị phá bỏ.",
+          "Tổ chức Hiệp ước Vác-sa-va ngừng hoạt động.",
+          "Tổng thống Goóc-ba-chốp tuyên bố từ chức, lá cờ Liên bang Xô viết bị hạ xuống.",
+          "Hội đồng tương trợ kinh tế (SEV) tuyên bố giải thể."
+        ],
+        "correct": 2,
+        "hints": [
+          "Bức tường Béc-lin sụp đổ năm 1989; SEV và Vác-sa-va giải thể giữa năm 1991.",
+          "Sự kiện ngày 25/12/1991 tại điện Kremlin.",
+          "Goóc-ba-chốp tuyên bố từ chức, lá cờ Liên bang Xô viết trên nóc điện Kremlin bị hạ xuống."
+        ],
+        "explanation": "Ngày 25/12/1991, Tổng thống M. Goóc-ba-chốp tuyên bố từ chức, lá cờ Liên bang Xô viết bị hạ xuống, đánh dấu sự tan rã của Liên Xô sau 74 năm tồn tại."
+      },
+      {
+        "id": 13,
+        "type": "single",
+        "text": "Câu 13. Điều kiện khí hậu thuận lợi nào giúp nước ta phát triển điện mặt trời, điện gió?",
+        "options": [
+          "Khí hậu nhiệt đới gió mùa.",
+          "Số giờ nắng cao, lượng bức xạ lớn, gió quanh năm.",
+          "Mạng lưới sông ngòi dày đặc.",
+          "Nguồn nước dồi dào."
+        ],
+        "correct": 1,
+        "hints": [
+          "Sông ngòi và nguồn nước thuận lợi cho thủy điện, không phải điện mặt trời/gió.",
+          "Tìm yếu tố khí hậu gắn trực tiếp với ánh sáng mặt trời và gió.",
+          "Số giờ nắng cao, lượng bức xạ lớn và gió thổi quanh năm."
+        ],
+        "explanation": "Việt Nam nằm trong vùng nội chí tuyến có số giờ nắng cao, bức xạ mặt trời dồi dào và gió mùa/tín phong quanh năm, rất thuận lợi phát triển điện mặt trời và điện gió."
+      },
+      {
+        "id": 14,
+        "type": "single",
+        "text": "Câu 14. Vai trò chủ đạo của ngành công nghiệp được thể hiện ở việc:",
+        "options": [
+          "Thúc đẩy tăng trưởng kinh tế, tạo việc làm, tăng thu nhập cho phần lớn dân cư.",
+          "Tạo ra phương pháp tổ chức và quản lí tiên tiến và khai thác hiệu quả tài nguyên.",
+          "Khai thác hiệu quả các nguồn tài nguyên thiên nhiên, tạo ra việc làm cho dân cư.",
+          "Cung cấp tư liệu sản xuất, xây dựng cơ sở vật chất cho tất cả các ngành kinh tế."
+        ],
+        "correct": 3,
+        "hints": [
+          "Vai trò chủ đạo gắn với việc trang bị máy móc, thiết bị, nguyên nhiên liệu cho nền kinh tế.",
+          "Không ngành kinh tế nào tự phát triển hiện đại nếu thiếu máy móc, năng lượng công nghiệp.",
+          "Cung cấp tư liệu sản xuất và xây dựng cơ sở vật chất cho tất cả các ngành kinh tế."
+        ],
+        "explanation": "Công nghiệp giữ vai trò chủ đạo trong nền kinh tế quốc dân vì cung cấp tư liệu sản xuất, máy móc, năng lượng và xây dựng cơ sở vật chất – kĩ thuật cho mọi ngành kinh tế khác."
+      },
+      {
+        "id": 15,
+        "type": "single",
+        "text": "Câu 15. Tính đến năm 2024, nước ta có bao nhiêu cảng hàng không quốc tế?",
+        "options": [
+          "22 cảng.",
+          "10 cảng.",
+          "12 cảng.",
+          "3 cảng."
+        ],
+        "correct": 2,
+        "hints": [
+          "Tổng số cảng hàng không (gồm cả nội địa và quốc tế) là 22 cảng.",
+          "Trong đó số cảng quốc tế chiếm khoảng hơn một nửa.",
+          "Tính đến năm 2024, nước ta có 12 cảng hàng không quốc tế (hoặc 10 nội địa + 12 quốc tế)."
+        ],
+        "explanation": "Theo số liệu cập nhật đến năm 2024 trong đề cương, Việt Nam có 22 cảng hàng không, trong đó có 12 cảng hàng không quốc tế."
+      },
+      {
+        "id": 16,
+        "type": "single",
+        "text": "Câu 16. Hai trung tâm bưu chính viễn thông nào sau đây phát triển nhất cả nước?",
+        "options": [
+          "Hà Nội và Hải Phòng.",
+          "Hà Nội và Thành phố Hồ Chí Minh.",
+          "Đà Lạt và Nghệ An.",
+          "Đà Nẵng và Thành phố Hồ Chí Minh."
+        ],
+        "correct": 1,
+        "hints": [
+          "Đây là hai đô thị loại đặc biệt và hai đầu tàu kinh tế lớn nhất nước ta.",
+          "Một ở miền Bắc và một ở miền Nam.",
+          "Đó là Hà Nội và Thành phố Hồ Chí Minh."
+        ],
+        "explanation": "Hà Nội và Thành phố Hồ Chí Minh là hai trung tâm bưu chính viễn thông phát triển nhất cả nước."
+      },
+      {
+        "id": 17,
+        "type": "single",
+        "text": "Câu 17. Những khó khăn nào làm tăng chi phí xây dựng và bảo dưỡng mạng lưới giao thông vận tải ở nước ta?",
+        "options": [
+          "Khí hậu nhiệt đới nóng quanh năm, có một số sông lớn.",
+          "Địa hình nhiều đồi núi, có khí hậu phân hóa theo mùa.",
+          "Thiếu vốn đầu tư, cơ sở vật chất kĩ thuật còn yếu kém.",
+          "Đội ngũ công nhân kĩ thuật chưa thể đáp ứng nhu cầu."
+        ],
+        "correct": 1,
+        "hints": [
+          "Nước ta có 3/4 diện tích là đồi núi bị chia cắt, nhiều sông suối và bão lũ theo mùa.",
+          "Xây cầu cống, hầm đèo và sửa đường sau mùa mưa lũ rất tốn kém.",
+          "Địa hình nhiều đồi núi và khí hậu phân hóa theo mùa (mưa bão)."
+        ],
+        "explanation": "Địa hình đồi núi bị chia cắt mạnh cùng khí hậu nhiệt đới ẩm gió mùa phân hóa theo mùa (nhiều bão, lũ lụt, sạt lở) làm tăng chi phí xây dựng và bảo dưỡng giao thông."
+      },
+      {
+        "id": 18,
+        "type": "single",
+        "text": "Câu 18. Khu vực Đông Bắc có bao nhiêu tỉnh thành?",
+        "options": [
+          "14 tỉnh.",
+          "9 tỉnh.",
+          "5 tỉnh.",
+          "10 tỉnh."
+        ],
+        "correct": 2,
+        "hints": [
+          "So với đáp án được thống nhất trong đề cương ôn tập trên lớp.",
+          "Số lượng nhỏ hơn 9 tỉnh.",
+          "Đáp án theo đề cương là 5 tỉnh."
+        ],
+        "explanation": "Theo đáp án chuẩn trong đề cương ôn tập kiểm tra Cuối kì 1, khu vực Đông Bắc gồm 5 tỉnh thành."
+      },
+      {
+        "id": 19,
+        "type": "single",
+        "text": "Câu 19. Ngành nào sau đây không được xem là ngành công nghiệp trọng điểm của nước ta?",
+        "options": [
+          "Công nghiệp luyện kim.",
+          "Công nghiệp năng lượng.",
+          "Sản xuất hàng tiêu dùng.",
+          "Chế biến lương thực thực phẩm."
+        ],
+        "correct": 0,
+        "hints": [
+          "Ngành trọng điểm phải có thế mạnh lâu dài, đem lại hiệu quả kinh tế cao và tác động mạnh tới các ngành khác.",
+          "Năng lượng, chế biến lương thực thực phẩm, dệt may/hàng tiêu dùng đều là ngành trọng điểm của Việt Nam.",
+          "Công nghiệp luyện kim không thuộc nhóm ngành công nghiệp trọng điểm tiêu biểu nêu trong bài."
+        ],
+        "explanation": "Công nghiệp năng lượng, sản xuất hàng tiêu dùng, chế biến lương thực – thực phẩm là những ngành công nghiệp trọng điểm; công nghiệp luyện kim không phải là ngành công nghiệp trọng điểm hàng đầu của nước ta."
+      },
+      {
+        "id": 20,
+        "type": "single",
+        "text": "Câu 20. Công nghiệp chế biến sữa phát triển mạnh xung quanh các thành phố lớn do nguyên nhân chủ yếu nào sau đây?",
+        "options": [
+          "Lao động có kĩ thuật cao.",
+          "Thị trường tiêu thụ rộng lớn.",
+          "Cơ sở vật chất kĩ thuật tốt.",
+          "Giao thông vận tải phát triển."
+        ],
+        "correct": 1,
+        "hints": [
+          "Các thành phố lớn tập trung dân cư đông đúc với mức sống cao.",
+          "Sản phẩm sữa cần tiêu thụ nhanh gần nơi có nhu cầu lớn.",
+          "Nguyên nhân chủ yếu là do thị trường tiêu thụ rộng lớn."
+        ],
+        "explanation": "Các thành phố lớn có dân số đông, thu nhập cao tạo nên thị trường tiêu thụ rộng lớn, thu hút mạnh ngành công nghiệp chế biến sữa tập trung ở vùng ven đô."
+      },
+      {
+        "id": 21,
+        "type": "single",
+        "text": "Câu 21. Tuyến đường sắt nào đóng vai trò quan trọng nhất nước ta?",
+        "options": [
+          "Đường sắt Hà Nội – Hải Phòng.",
+          "Đường sắt Thống Nhất.",
+          "Đường sắt Hà Nội – Lào Cai.",
+          "Đường sắt Hà Nội – Đà Nẵng."
+        ],
+        "correct": 1,
+        "hints": [
+          "Tuyến đường này chạy dọc theo chiều dài đất nước từ Bắc vào Nam.",
+          "Nối Thủ đô Hà Nội với Thành phố Hồ Chí Minh (dài 1.726 km).",
+          "Đó là tuyến Đường sắt Thống Nhất."
+        ],
+        "explanation": "Đường sắt Thống Nhất (Hà Nội – TP. Hồ Chí Minh) là tuyến đường sắt xương sống, dài nhất và giữ vai trò quan trọng nhất nước ta."
+      },
+      {
+        "id": 22,
+        "type": "single",
+        "text": "Câu 22. Vai trò của ngành bưu chính viễn thông đối với phát triển kinh tế là gì?",
+        "options": [
+          "Cung ứng, truyền tải thông tin, vận chuyển bưu phẩm – kiện.",
+          "Nâng cao đời sống văn hóa và tinh thần trong xã hội hiện đại.",
+          "Đảm bảo giao lưu giữa các vùng, thúc đẩy hội nhập quốc tế.",
+          "Tạo thuận lợi cho quản lý hành chính và an ninh quốc phòng."
+        ],
+        "correct": 2,
+        "hints": [
+          "Phân biệt vai trò kinh tế với vai trò xã hội (B) và an ninh quản lý (D).",
+          "Phương án A chỉ nêu chức năng nghiệp vụ cụ thể.",
+          "Với phát triển kinh tế, ngành này đảm bảo giao lưu giữa các vùng và thúc đẩy hội nhập quốc tế."
+        ],
+        "explanation": "Đối với phát triển kinh tế, bưu chính viễn thông giúp kết nối thị trường, đảm bảo giao lưu giữa các vùng trong nước và thúc đẩy hội nhập kinh tế quốc tế."
+      },
+      {
+        "id": 23,
+        "type": "single",
+        "text": "Câu 23. Diện tích của vùng Trung du và miền núi Bắc Bộ tính đến năm 2024 là bao nhiêu?",
+        "options": [
+          "Khoảng 85,5 nghìn km².",
+          "Khoảng 105,5 nghìn km².",
+          "Khoảng 95,5 nghìn km².",
+          "Khoảng 92,5 nghìn km²."
+        ],
+        "correct": 3,
+        "hints": [
+          "Theo số liệu thống kê cập nhật năm 2024 trong đề cương ôn tập.",
+          "Giá trị nhỏ hơn 95,5 nghìn km² và lớn hơn 90 nghìn km².",
+          "Diện tích là khoảng 92,5 nghìn km²."
+        ],
+        "explanation": "Theo đề cương ôn tập cập nhật đến năm 2024, diện tích vùng Trung du và miền núi Bắc Bộ khoảng 92,5 nghìn km²."
+      },
+      {
+        "id": 24,
+        "type": "single",
+        "text": "Câu 24. Sự khác biệt rõ nét về địa hình giữa tiểu vùng Đông Bắc và tiểu vùng Tây Bắc là gì?",
+        "options": [
+          "Đông Bắc chủ yếu là núi cao hiểm trở, Tây Bắc chủ yếu là núi thấp và đồi trung du.",
+          "Đông Bắc có nhiều núi thấp, trung bình và cao nguyên đá vôi; Tây Bắc có núi cao, đồ sộ và bị chia cắt mạnh.",
+          "Đông Bắc gồm các cao nguyên xếp tầng, Tây Bắc có địa hình đồng bằng rộng lớn.",
+          "Đông Bắc có nhiều dãy núi chạy theo hướng tây bắc – đông nam, Tây Bắc chủ yếu theo hướng vòng cung."
+        ],
+        "correct": 1,
+        "hints": [
+          "Tây Bắc có dãy Hoàng Liên Sơn cao nhất nước ta, hướng Tây Bắc – Đông Nam.",
+          "Đông Bắc có các cánh cung núi thấp/trung bình và cao nguyên đá vôi (Đồng Văn...).",
+          "Đông Bắc nhiều núi thấp, trung bình và cao nguyên đá vôi; Tây Bắc núi cao đồ sộ, chia cắt mạnh."
+        ],
+        "explanation": "Tiểu vùng Đông Bắc chủ yếu là núi trung bình, núi thấp hướng vòng cung và cao nguyên đá vôi; còn Tây Bắc nổi bật với núi cao đồ sộ (Hoàng Liên Sơn), hướng tây bắc – đông nam và bị chia cắt mạnh."
+      }
+    ]
+  },
+  {
+    "id": "lsdl-9-ck1-dung-sai",
+    "title": "LS&ĐL 9 Cuối Kì 1 – Phần II: Trắc Nghiệm Đúng – Sai (24 Ý / Câu 25–29)",
+    "subject": "Lịch Sử & Địa Lí 9",
+    "difficulty": "Khá",
+    "timeLimitMinutes": 20,
+    "description": "24 ý Đúng – Sai trích từ 5 đoạn tư liệu trọng tâm (Câu 25–29) trong đề cương Cuối Kì 1 Lịch Sử & Địa Lí 9: Chiến tranh thế giới thứ hai, Cách mạng tháng Tám 1945, Đại suy thoái 1929–1933, Tổng khởi nghĩa 1945 và Ngành Viễn thông Việt Nam.",
+    "questions": [
+      {
+        "id": 1,
+        "type": "boolean",
+        "text": "[Câu 25a – Chiến tranh thế giới thứ hai (1939 – 1945)] Chiến tranh thế giới thứ hai kết thúc với sự thất bại hoàn toàn của phe phát xít Đức, I-ta-li-a, Nhật Bản.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Đoạn tư liệu khẳng định phe phát xít Đức, I-ta-li-a và Nhật Bản đã sụp đổ hoàn toàn.",
+          "Tháng 5/1945 Đức đầu hàng; tháng 8/1945 Nhật đầu hàng.",
+          "Ý kiến này hoàn toàn Đúng."
+        ],
+        "explanation": "Đúng. Tư liệu nêu rõ Chiến tranh thế giới thứ hai kết thúc với sự sụp đổ hoàn toàn của chủ nghĩa phát xít Đức, I-ta-li-a và Nhật Bản."
+      },
+      {
+        "id": 2,
+        "type": "boolean",
+        "text": "[Câu 25b – Chiến tranh thế giới thứ hai (1939 – 1945)] Nguyên nhân quyết định dẫn tới thắng lợi của phe Đồng minh là nhờ sự viện trợ vũ khí tuyệt đối của nước Mỹ.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "hints": [
+          "Thắng lợi vĩ đại thuộc về các dân tộc kiên cường chiến đấu chống phát xít.",
+          "Liên Xô, Mỹ, Anh giữ vai trò trụ cột, đặc biệt là sự hi sinh to lớn của nhân dân Liên Xô.",
+          "Nói chỉ do \"viện trợ vũ khí tuyệt đối của Mỹ\" là Sai."
+        ],
+        "explanation": "Sai. Tư liệu khẳng định thắng lợi thuộc về các dân tộc kiên cường chiến đấu chống phát xít; Liên Xô, Mỹ, Anh giữ vai trò trụ cột, đặc biệt là cống hiến và hi sinh to lớn của nhân dân Liên Xô."
+      },
+      {
+        "id": 3,
+        "type": "boolean",
+        "text": "[Câu 25c – Chiến tranh thế giới thứ hai (1939 – 1945)] Chiến thắng chủ nghĩa phát xít đã cứu loài người khỏi thảm họa diệt vong và tạo điều kiện cho phong trào giải phóng dân tộc phát triển mạnh mẽ.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Chủ nghĩa phát xít bị tiêu diệt làm suy yếu hệ thống thuộc địa của đế quốc.",
+          "Nhiều nước ở châu Á, châu Phi nhân cơ hội đứng lên giành độc lập.",
+          "Nhận định này Đúng."
+        ],
+        "explanation": "Đúng. Chiến thắng chủ nghĩa phát xít đã cứu nhân loại khỏi thảm họa diệt vong và tạo thời cơ thuận lợi cho phong trào giải phóng dân tộc bùng nổ mạnh mẽ."
+      },
+      {
+        "id": 4,
+        "type": "boolean",
+        "text": "[Câu 25d – Chiến tranh thế giới thứ hai (1939 – 1945)] Bài học lớn nhất từ Chiến tranh thế giới thứ hai cho công cuộc bảo vệ hòa bình hiện nay là giải quyết các tranh chấp quốc tế bằng biện pháp hòa bình, đối thoại và hợp tác.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Chiến tranh thế giới thứ hai để lại tổn thất nặng nề nhất lịch sử nhân loại.",
+          "Vì vậy xu thế chung là tôn trọng luật pháp quốc tế, đối thoại thay cho xung đột.",
+          "Ý kiến này Đúng."
+        ],
+        "explanation": "Đúng. Bài học sâu sắc nhất là đề cao giải quyết tranh chấp quốc tế bằng biện pháp hòa bình, đối thoại và hợp tác cùng phát triển."
+      },
+      {
+        "id": 5,
+        "type": "boolean",
+        "text": "[Câu 26a – Cách mạng tháng Tám năm 1945] Cách mạng tháng Tám năm 1945 diễn ra và giành thắng lợi nhanh chóng trong vòng nửa tháng trên phạm vi cả nước.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Tổng khởi nghĩa nổ ra từ khoảng 14/8 đến 28/8/1945.",
+          "Chỉ trong khoảng 15 ngày (nửa tháng), chính quyền đã về tay nhân dân trên cả nước.",
+          "Nhận định này Đúng."
+        ],
+        "explanation": "Đúng. Từ 14/8 đến 28/8/1945 (trong vòng nửa tháng), cuộc Tổng khởi nghĩa tháng Tám đã giành thắng lợi nhanh chóng trên phạm vi cả nước."
+      },
+      {
+        "id": 6,
+        "type": "boolean",
+        "text": "[Câu 26b – Cách mạng tháng Tám năm 1945] Thắng lợi của Cách mạng tháng Tám chứng tỏ sự lãnh đạo sáng suốt, tài tình của Đảng Cộng sản Đông Dương đứng đầu là Chủ tịch Hồ Chí Minh.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Tư liệu trích dẫn lời Chủ tịch Hồ Chí Minh: \"một Đảng mới 15 tuổi đã lãnh đạo cách mạng thành công\".",
+          "Đảng thành lập năm 1930, đến 1945 vừa tròn 15 năm.",
+          "Nhận định này Đúng."
+        ],
+        "explanation": "Đúng. Thắng lợi vĩ đại năm 1945 khẳng định đường lối và sự lãnh đạo sáng suốt, tài tình của Đảng Cộng sản Đông Dương và Chủ tịch Hồ Chí Minh."
+      },
+      {
+        "id": 7,
+        "type": "boolean",
+        "text": "[Câu 26c – Cách mạng tháng Tám năm 1945] Cách mạng tháng Tám thành công hoàn toàn là nhờ yếu tố khách quan khi quân Đồng minh đánh bại phát xít Nhật.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "hints": [
+          "Quân Đồng minh đánh bại phát xít Nhật chỉ tạo điều kiện khách quan (thời cơ thuận lợi).",
+          "Nguyên nhân quyết định (chủ quan) là quá trình chuẩn bị lực lượng 15 năm của Đảng và toàn dân tộc.",
+          "Từ \"hoàn toàn là nhờ yếu tố khách quan\" khiến câu này Sai."
+        ],
+        "explanation": "Sai. Yếu tố khách quan chỉ tạo thời cơ thuận lợi; thắng lợi quyết định đến từ sự lãnh đạo đúng đắn của Đảng và sức mạnh đại đoàn kết, chuẩn bị lực lượng lâu dài của nhân dân ta."
+      },
+      {
+        "id": 8,
+        "type": "boolean",
+        "text": "[Câu 26d – Cách mạng tháng Tám năm 1945] Nghệ thuật \"chớp thời cơ\" trong Cách mạng tháng Tám để lại bài học cho thế hệ trẻ hôm nay về sự nhạy bén, chủ động nắm bắt cơ hội và vượt qua thách thức trong kỉ nguyên hội nhập.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Đảng đã phát động Tổng khởi nghĩa đúng lúc Nhật vừa đầu hàng và quân Đồng minh chưa kịp vào Đông Dương.",
+          "Bài học nhạy bén nắm thời cơ vẫn còn nguyên giá trị với thế hệ trẻ hiện đại.",
+          "Nhận định này Đúng."
+        ],
+        "explanation": "Đúng. Bài học về nghệ thuật \"chớp thời cơ\" của Cách mạng tháng Tám giúp thế hệ trẻ rèn tư duy nhạy bén, chủ động đón nhận cơ hội trong hội nhập quốc tế."
+      },
+      {
+        "id": 9,
+        "type": "boolean",
+        "text": "[Câu 27a – Tình hình thế giới 1929 – 1939] Cuộc đại suy thoái kinh tế (1929 – 1933) bùng nổ đầu tiên ở nước Mỹ sau đó lan rộng ra toàn thế giới tư bản.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Tháng 10/1929, thị trường chứng khoán Phố Wall (Mỹ) sụp đổ.",
+          "Khủng hoảng nhanh chóng lan sang châu Âu và các nước tư bản khác.",
+          "Nhận định này Đúng."
+        ],
+        "explanation": "Đúng. Cuộc đại suy thoái kinh tế 1929 – 1933 bùng nổ đầu tiên ở Mỹ (10/1929) rồi lan rộng khắp thế giới tư bản."
+      },
+      {
+        "id": 10,
+        "type": "boolean",
+        "text": "[Câu 27b – Tình hình thế giới 1929 – 1939] Trước tác động của đại suy thoái kinh tế, tất cả các nước tư bản đều lựa chọn con đường cải cách ôn hòa để vượt qua khủng hoảng.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "hints": [
+          "Xem đoạn tư liệu: chỉ Mỹ, Anh, Pháp tiến hành cải cách kinh tế – xã hội.",
+          "Đức, I-ta-li-a và Nhật Bản lại chọn con đường phát xít hóa và chiến tranh.",
+          "Do đó nói \"tất cả các nước tư bản\" chọn cải cách ôn hòa là Sai."
+        ],
+        "explanation": "Sai. Không phải tất cả: Mỹ, Anh, Pháp tiến hành cải cách kinh tế – xã hội, trong khi Đức, I-ta-li-a, Nhật Bản đi theo con đường phát xít hóa bộ máy nhà nước và gây chiến tranh."
+      },
+      {
+        "id": 11,
+        "type": "boolean",
+        "text": "[Câu 27c – Tình hình thế giới 1929 – 1939] Sự ra đời và cầm quyền của chủ nghĩa phát xít ở Đức, I-ta-li-a, Nhật Bản là nguyên nhân trực tiếp dẫn đến bùng nổ Chiến tranh thế giới thứ hai.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Các nước phát xít thiết lập chế độ độc tài và ráo riết chuẩn bị chiến tranh phân chia lại thế giới.",
+          "Ngày 1/9/1939, phát xít Đức tấn công Ba Lan, châm ngòi Chiến tranh thế giới thứ hai.",
+          "Nhận định này Đúng."
+        ],
+        "explanation": "Đúng. Chủ nghĩa phát xít cầm quyền ở Đức, I-ta-li-a, Nhật Bản cùng chính sách xâm lược, phân chia lại thế giới là nguyên nhân trực tiếp dẫn tới Chiến tranh thế giới thứ hai."
+      },
+      {
+        "id": 12,
+        "type": "boolean",
+        "text": "[Câu 27d – Tình hình thế giới 1929 – 1939] Từ hậu quả của chủ nghĩa phát xít và chiến tranh, mỗi công dân hiện nay cần có trách nhiệm lên án bạo lực, chống chủ nghĩa cực đoan và bảo vệ quyền con người.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Đây là thái độ công dân tích cực rút ra từ bài học lịch sử thế giới.",
+          "Phản đối bạo lực, cực đoan giúp ngăn ngừa xung đột tái diễn.",
+          "Nhận định này Đúng."
+        ],
+        "explanation": "Đúng. Nhận thức đúng về thảm họa phát xít giúp mỗi công dân có ý thức phản đối bạo lực, cực đoan và bảo vệ hòa bình, quyền con người."
+      },
+      {
+        "id": 13,
+        "type": "boolean",
+        "text": "[Câu 28a – Phong trào cách mạng Việt Nam 1930 – 1945] Ngày 19/8/1945, cuộc khởi nghĩa giành chính quyền đã thắng lợi hoàn toàn ở thủ đô Hà Nội.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Hà Nội, Huế (23/8) và Sài Gòn (25/8) là 3 mốc lớn của Tổng khởi nghĩa.",
+          "Ngày 19/8/1945 gắn liền với cuộc mít tinh lớn tại Nhà hát Lớn và chiếm Phủ Khâm sai.",
+          "Nhận định này Đúng."
+        ],
+        "explanation": "Đúng. Ngày 19/8/1945, cuộc khởi nghĩa ở Hà Nội giành thắng lợi hoàn toàn, cổ vũ mạnh mẽ các địa phương trên cả nước."
+      },
+      {
+        "id": 14,
+        "type": "boolean",
+        "text": "[Câu 28b – Phong trào cách mạng Việt Nam 1930 – 1945] Việc phát động Tổng khởi nghĩa ngay khi Nhật đầu hàng Đồng minh cho thấy Đảng đã xác định đúng thời cơ \"ngàn năm có một\" của dân tộc.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Khoảng trống quyền lực từ lúc Nhật đầu hàng đến trước khi quân Đồng minh kéo vào Đông Dương chỉ kéo dài vài tuần.",
+          "Chớp đúng khoảnh khắc này giúp giảm tối đa xương máu cho nhân dân.",
+          "Nhận định này Đúng."
+        ],
+        "explanation": "Đúng. Đảng đã nhận định chính xác thời cơ \"ngàn năm có một\" (khi Nhật đầu hàng Đồng minh và quân Đồng minh chưa kịp vào Đông Dương) để kịp thời phát động Tổng khởi nghĩa."
+      },
+      {
+        "id": 15,
+        "type": "boolean",
+        "text": "[Câu 28c – Phong trào cách mạng Việt Nam 1930 – 1945] Thắng lợi của Cách mạng tháng Tám chỉ mang ý nghĩa đối với Việt Nam mà không có tác động gì đến phong trào giải phóng dân tộc trên thế giới.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "hints": [
+          "Đây là thắng lợi đầu tiên của một nước thuộc địa, nửa thuộc địa tự giải phóng mình.",
+          "Sự kiện cổ vũ mạnh mẽ nhân dân các nước thuộc địa ở châu Á, châu Phi.",
+          "Vì vậy nói \"không có tác động gì\" đến thế giới là Sai."
+        ],
+        "explanation": "Sai. Cách mạng tháng Tám năm 1945 không chỉ mở ra kỉ nguyên độc lập cho Việt Nam mà còn góp phần làm tan rã hệ thống thuộc địa và cổ vũ mạnh mẽ phong trào giải phóng dân tộc thế giới."
+      },
+      {
+        "id": 16,
+        "type": "boolean",
+        "text": "[Câu 28d – Phong trào cách mạng Việt Nam 1930 – 1945] Bài học phát huy sức mạnh đại đoàn kết toàn dân tộc từ Cách mạng tháng Tám vẫn giữ nguyên giá trị trong công cuộc xây dựng và bảo vệ Tổ quốc Việt Nam hiện nay.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Mặt trận Việt Minh đã tập hợp mọi tầng lớp nhân dân yêu nước.",
+          "Đại đoàn kết toàn dân tộc là truyền thống và động lực xuyên suốt của Việt Nam.",
+          "Nhận định này Đúng."
+        ],
+        "explanation": "Đúng. Bài học xây dựng khối đại đoàn kết toàn dân tộc từ Mặt trận Việt Minh trong Cách mạng tháng Tám đến nay vẫn giữ nguyên giá trị lịch sử và thời sự."
+      },
+      {
+        "id": 17,
+        "type": "boolean",
+        "text": "[Câu 29a – Ngành Viễn thông Việt Nam] Viễn thông được xác định là lĩnh vực tập trung ưu tiên hàng đầu cho hoạt động chuyển đổi số tại Việt Nam.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Câu mở đầu đoạn tư liệu SGV LS&ĐL 9 (KNTT, tr. 281).",
+          "\"Viễn thông là lĩnh vực tập trung ưu tiên hàng đầu cho hoạt động chuyển đổi số...\"",
+          "Ý kiến này Đúng."
+        ],
+        "explanation": "Đúng. Đoạn tư liệu khẳng định: \"Viễn thông là lĩnh vực tập trung ưu tiên hàng đầu cho hoạt động chuyển đổi số, đón đầu, đầu tư có chiều sâu cho công nghệ và dịch vụ phát triển các loại hình dịch vụ mới.\""
+      },
+      {
+        "id": 18,
+        "type": "boolean",
+        "text": "[Câu 29b – Ngành Viễn thông Việt Nam] Thị trường nhận đầu tư ra nước ngoài chủ yếu của các doanh nghiệp viễn thông Việt Nam tập trung ở khu vực Châu Âu và Bắc Mỹ.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "hints": [
+          "Kiểm tra lại câu cuối cùng trong đoạn tư liệu SGV LS&ĐL 9.",
+          "Thị trường nhận đầu tư chủ yếu là ở Châu Phi, Đông Nam Á và Nam Mỹ.",
+          "Không phải Châu Âu và Bắc Mỹ → Sai."
+        ],
+        "explanation": "Sai. Theo tư liệu, các thị trường nhận đầu tư ra nước ngoài chủ yếu của doanh nghiệp viễn thông Việt Nam là ở Châu Phi, Đông Nam Á và Nam Mỹ."
+      },
+      {
+        "id": 19,
+        "type": "boolean",
+        "text": "[Câu 29c – Ngành Viễn thông Việt Nam] Trong giai đoạn 2015 – 2020, tốc độ tăng trưởng tỉ lệ hộ gia đình kết nối internet của Việt Nam cao hơn mức trung bình của thế giới.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Đoạn tư liệu ghi: tỉ lệ hộ gia đình có kết nối internet đạt 74,8%, tăng hơn 3 lần trong giai đoạn 2015 – 2020.",
+          "Mức này cao hơn mức trung bình của thế giới 1,4 lần.",
+          "Nhận định này Đúng."
+        ],
+        "explanation": "Đúng. Giai đoạn 2015 – 2020, tỉ lệ hộ gia đình kết nối internet của Việt Nam đạt 74,8% (tăng hơn 3 lần), cao hơn mức trung bình thế giới 1,4 lần."
+      },
+      {
+        "id": 20,
+        "type": "boolean",
+        "text": "[Câu 29d – Ngành Viễn thông Việt Nam] Các doanh nghiệp viễn thông Việt Nam hiện nay chỉ chú trọng khai thác thị trường nội địa do nhu cầu trong nước đã bão hòa.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "hints": [
+          "Tư liệu nêu rõ các doanh nghiệp viễn thông đẩy mạnh đầu tư ra nước ngoài và đạt kết quả tốt.",
+          "Chữ \"chỉ chú trọng khai thác thị trường nội địa\" trái với nội dung đoạn văn.",
+          "Nhận định này Sai."
+        ],
+        "explanation": "Sai. Bên cạnh thị trường trong nước, các doanh nghiệp viễn thông Việt Nam đẩy mạnh đầu tư ra nước ngoài (Châu Phi, Đông Nam Á, Nam Mỹ) và đạt được kết quả tốt."
+      },
+      {
+        "id": 21,
+        "type": "boolean",
+        "text": "[Câu 29e – Ngành Viễn thông Việt Nam] Tính đến năm 2021, mạng lưới cáp quang tại Việt Nam mới chỉ tập trung phát triển ở các đô thị lớn, chưa phủ tới cấp thôn, bản, xã, phường.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "hints": [
+          "Xem số liệu năm 2021 trong đoạn tư liệu.",
+          "\"Năm 2021 hơn 1 triệu km cáp quang được triển khai đến tận thôn bản phường xã trên cả nước.\"",
+          "Do đó nói chưa phủ tới thôn, bản, xã, phường là Sai."
+        ],
+        "explanation": "Sai. Năm 2021, Việt Nam đã triển khai hơn 1 triệu km cáp quang đến tận thôn, bản, phường, xã trên cả nước."
+      },
+      {
+        "id": 22,
+        "type": "boolean",
+        "text": "[Câu 29g – Ngành Viễn thông Việt Nam] Việc Việt Nam nằm trong nhóm 5 quốc gia đầu tiên trên thế giới triển khai thương mại mạng di động và sản xuất thiết bị 5G chứng tỏ năng lực tự chủ công nghệ và vị thế tiên phong của ngành viễn thông nước ta.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Tư liệu khẳng định Việt Nam thuộc top 5 nước đầu tiên triển khai thương mại mạng di động và sản xuất thiết bị 5G.",
+          "Điều này phản ánh năng lực làm chủ thiết bị và vị thế dẫn đầu trong khu vực.",
+          "Nhận định này Đúng."
+        ],
+        "explanation": "Đúng. Thành tựu nằm trong nhóm 5 nước đầu tiên sản xuất thiết bị và thương mại hóa 5G thể hiện năng lực tự chủ công nghệ và bước tiến tiên phong của viễn thông Việt Nam."
+      },
+      {
+        "id": 23,
+        "type": "boolean",
+        "text": "[Câu 29h – Ngành Viễn thông Việt Nam] Hạ tầng viễn thông (cáp quang và vùng phủ sóng 5G phục vụ 99,5% dân số) phát triển rộng khắp là nền tảng quan trọng giúp thu hẹp khoảng cách số giữa thành thị và nông thôn, miền núi.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Cáp quang đã tới tận thôn bản xã phường, còn vùng phủ sóng phục vụ 99,5% dân số.",
+          "Phủ sóng rộng giúp người dân nông thôn, miền núi tiếp cận dịch vụ số thuận lợi.",
+          "Nhận định này Đúng."
+        ],
+        "explanation": "Đúng. Mạng lưới cáp quang phủ tới thôn bản và sóng di động phục vụ 99,5% dân số giúp giảm chênh lệch tiếp cận thông tin và thu hẹp khoảng cách số giữa các vùng."
+      },
+      {
+        "id": 24,
+        "type": "boolean",
+        "text": "[Câu 29i – Ngành Viễn thông Việt Nam] Sự phát triển bứt phá của hạ tầng viễn thông và mạng internet tốc độ cao tại Việt Nam tạo động lực trực tiếp thu hẹp sự mở rộng của các loại hình kinh tế mới như thương mại điện tử, tài chính số và logistics thông minh.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "hints": [
+          "Đọc kĩ động từ: \"thu hẹp sự mở rộng\" hay \"thúc đẩy sự mở rộng\"?",
+          "Hạ tầng viễn thông mạnh giúp các ngành kinh tế số phát triển mạnh mẽ hơn chứ không thu hẹp.",
+          "Từ \"thu hẹp\" làm câu này trở thành Sai."
+        ],
+        "explanation": "Sai. Hạ tầng viễn thông và internet tốc độ cao là động lực trực tiếp THÚC ĐẨY (không phải thu hẹp) sự mở rộng của thương mại điện tử, tài chính số và logistics thông minh."
+      }
+    ]
+  }
+];
 
-    const DEFAULT_FLASHCARDS = [];
+    const DEFAULT_FLASHCARDS = [
+  {
+    "id": 1,
+    "box": 1,
+    "cat": "Thiết bị đóng cắt & bảo vệ",
+    "front": "Aptomat (Cầu dao tự động)",
+    "back": "Thiết bị vừa đóng cắt mạch điện bằng tay, vừa tự động cắt mạch khi xảy ra sự cố quá tải hoặc ngắn mạch.",
+    "subject": "Công Nghệ 9"
+  },
+  {
+    "id": 2,
+    "box": 1,
+    "cat": "Thiết bị đóng cắt",
+    "front": "Cầu dao vs Công tắc điện",
+    "back": "Cầu dao đóng cắt đồng thời cả dây pha và dây trung tính bằng cần gạt; công tắc (nút bật tắt, vỏ, các cực nối điện) thường lắp trên dây pha để điều khiển đồ dùng điện.",
+    "subject": "Công Nghệ 9"
+  },
+  {
+    "id": 3,
+    "box": 1,
+    "cat": "Thông số kĩ thuật",
+    "front": "Thông số 10A – 250V trên ổ cắm / 20A – 250V trên aptomat",
+    "back": "Số Ampe (A) là dòng điện định mức, số Vôn (V) là điện áp định mức; aptomat sẽ tự động cắt mạch nếu dòng điện vượt quá mức định mức.",
+    "subject": "Công Nghệ 9"
+  },
+  {
+    "id": 4,
+    "box": 1,
+    "cat": "Dụng cụ đo điện",
+    "front": "Công tơ điện (Đơn vị kWh)",
+    "back": "Dụng cụ dùng để đo lượng điện năng tiêu thụ của mạng điện trong gia đình, hiển thị bằng đơn vị Kilôoát giờ (kWh).",
+    "subject": "Công Nghệ 9"
+  },
+  {
+    "id": 5,
+    "box": 1,
+    "cat": "Dụng cụ đo điện",
+    "front": "Cách đo dòng điện bằng Ampe kìm",
+    "back": "Dùng để đo cường độ dòng điện xoay chiều bằng cách kẹp hàm kìm ôm lấy đúng một sợi dây dẫn có dòng điện chạy qua (không kẹp cả 2 dây cùng lúc).",
+    "subject": "Công Nghệ 9"
+  },
+  {
+    "id": 6,
+    "box": 1,
+    "cat": "Đồng hồ vạn năng",
+    "front": "Thang đo khi đo 220V và đo điện trở Ω",
+    "back": "Đo điện áp gia đình (220V, 50Hz): chọn thang ACV lớn hơn 220V. Đo điện trở (Ω): phải ngắt hoàn toàn nguồn điện khỏi mạch/thiết bị rồi mới đo.",
+    "subject": "Công Nghệ 9"
+  },
+  {
+    "id": 7,
+    "box": 1,
+    "cat": "Thiết kế mạch điện",
+    "front": "Sơ đồ nguyên lí vs Sơ đồ lắp đặt",
+    "back": "Sơ đồ nguyên lí chỉ nêu mối liên hệ về điện; Sơ đồ lắp đặt biểu thị rõ vị trí, cách bố trí và đường dây nối thực tế của các phần tử.",
+    "subject": "Công Nghệ 9"
+  },
+  {
+    "id": 8,
+    "box": 1,
+    "cat": "An toàn điện",
+    "front": "Thứ tự mắc nối tiếp mạch chiếu sáng an toàn",
+    "back": "Dây pha (A) → Aptomat → Công tắc → Bóng đèn → Dây trung tính (O). Thiết bị đóng cắt/bảo vệ mắc trên dây pha giúp cách li hoàn toàn đồ dùng điện khi ngắt.",
+    "subject": "Công Nghệ 9"
+  },
+  {
+    "id": 9,
+    "box": 1,
+    "cat": "Quy trình thực hành",
+    "front": "5 bước quy trình lắp đặt mạng điện trong nhà",
+    "back": "1. Tìm hiểu sơ đồ nguyên lí → 2. Vẽ sơ đồ lắp đặt → 3. Dự trù vật liệu, dụng cụ, thiết bị → 4. Thực hành lắp đặt → 5. Kiểm tra, thử nghiệm.",
+    "subject": "Công Nghệ 9"
+  },
+  {
+    "id": 10,
+    "box": 1,
+    "cat": "Mạch điện cơ bản",
+    "front": "Mạch đèn cầu thang & cách mắc ổ cắm",
+    "back": "Mạch đèn cầu thang (2 vị trí) dùng hai công tắc 3 cực. Trong bảng điện cơ bản, ổ cắm mắc song song sau aptomat để luôn có điện độc lập với công tắc đèn.",
+    "subject": "Công Nghệ 9"
+  },
+  {
+    "id": 11,
+    "box": 1,
+    "cat": "Năng lượng",
+    "front": "Năng lượng tái tạo vs Nhiên liệu hóa thạch",
+    "back": "Năng lượng tái tạo (Mặt Trời, gió, nước) liên tục coi như vô hạn, không phát thải CO₂ nhưng đầu tư ban đầu cao, phụ thuộc thời tiết. Than, dầu mỏ hình thành qua hàng triệu năm.",
+    "subject": "Khoa Học Tự Nhiên 9"
+  },
+  {
+    "id": 12,
+    "box": 1,
+    "cat": "Cơ năng",
+    "front": "Động năng Wđ = 1/2 m v² & Công A = F.s",
+    "back": "Động năng phụ thuộc khối lượng m và tốc độ v (v tăng 3 lần thì Wđ tăng 9 lần). Hòn bi lăn trên mặt đất (mốc mặt đất) có thế năng bằng 0.",
+    "subject": "Khoa Học Tự Nhiên 9"
+  },
+  {
+    "id": 13,
+    "box": 1,
+    "cat": "Điện học",
+    "front": "Điện trở dây dẫn & Công – Công suất điện",
+    "back": "Hai dây đồng bằng chiều dài, bán kính r₂ = 2r₁ thì S₂ = 4S₁ nên R₁ = 4R₂. Công suất P = U.I; năng lượng điện W = U.I.t.",
+    "subject": "Khoa Học Tự Nhiên 9"
+  },
+  {
+    "id": 14,
+    "box": 1,
+    "cat": "Cảm ứng điện từ",
+    "front": "Điều kiện xuất hiện dòng điện cảm ứng",
+    "back": "Dòng điện cảm ứng xuất hiện trong cuộn dây dẫn kín khi số đường sức từ xuyên qua tiết diện S của cuộn dây biến thiên (dây quay hoặc nam châm chuyển động).",
+    "subject": "Khoa Học Tự Nhiên 9"
+  },
+  {
+    "id": 15,
+    "box": 1,
+    "cat": "Tác dụng dòng điện",
+    "front": "Tác dụng sinh lí & Tác dụng nhiệt có lợi",
+    "back": "Dòng điện làm co đùi ếch là tác dụng sinh lí. Tác dụng nhiệt có lợi thấy ở nồi cơm điện, bàn là (khác với quạt, tivi, máy bơm).",
+    "subject": "Khoa Học Tự Nhiên 9"
+  },
+  {
+    "id": 16,
+    "box": 1,
+    "cat": "Tính chất vật lí kim loại",
+    "front": "Kim loại dẫn điện tốt nhất & nóng chảy cao nhất",
+    "back": "Dẫn điện tốt nhất: Bạc (Ag), sau đó tới Đồng (Cu). Nhiệt độ nóng chảy cao nhất (dùng làm dây tóc bóng đèn): Tungsten / Vonfram (W).",
+    "subject": "Khoa Học Tự Nhiên 9"
+  },
+  {
+    "id": 17,
+    "box": 1,
+    "cat": "Dãy hoạt động hóa học",
+    "front": "Thứ tự hoạt động hóa học & Phản ứng đặc trưng",
+    "back": "Giảm dần: Mg > Al > Cu > Ag (Tăng dần: Fe < Al < Mg). Ba tác dụng mạnh với H₂O; Fe đẩy Cu ra khỏi CuSO₄; Cu đẩy Ag ra khỏi AgNO₃ (dung dịch xanh).",
+    "subject": "Khoa Học Tự Nhiên 9"
+  },
+  {
+    "id": 18,
+    "box": 1,
+    "cat": "Sản xuất kim loại",
+    "front": "Quặng sản xuất nhôm",
+    "back": "Quặng bauxite (bô-xit, thành phần chính là Al₂O₃) là nguyên liệu chính dùng để sản xuất kim loại nhôm.",
+    "subject": "Khoa Học Tự Nhiên 9"
+  },
+  {
+    "id": 19,
+    "box": 1,
+    "cat": "Quang học – Phản xạ & Tán sắc",
+    "front": "Ảo ảnh đường nhựa & Tán sắc ánh sáng trắng",
+    "back": "Trưa nắng đường như ướt do tia sáng phản xạ toàn phần trên lớp không khí sát mặt đường. Ánh sáng trắng qua lăng kính cho dải màu biến thiên liên tục từ đỏ tới tím.",
+    "subject": "Khoa Học Tự Nhiên 9"
+  },
+  {
+    "id": 20,
+    "box": 1,
+    "cat": "Thấu kính & Kính lúp",
+    "front": "Đặc điểm ảnh qua thấu kính phân kì & hội tụ (d < f)",
+    "back": "Thấu kính phân kì luôn cho ảnh ảo, cùng chiều, nhỏ hơn vật. Thấu kính hội tụ (hoặc kính lúp tiêu cự ngắn) đặt vật trong khoảng tiêu cự cho ảnh ảo, cùng chiều, lớn hơn vật.",
+    "subject": "Khoa Học Tự Nhiên 9"
+  },
+  {
+    "id": 21,
+    "box": 1,
+    "cat": "Lịch sử Việt Nam 1920–1930",
+    "front": "Bước ngoặt 7/1920 & Tổ chức tiền thân 6/1925",
+    "back": "Tháng 7/1920: Nguyễn Ái Quốc đọc Sơ thảo luận cương của Lê-nin, tìm thấy con đường cứu nước. Tháng 6/1925: lập Hội Việt Nam Cách mạng Thanh niên tại Quảng Châu.",
+    "subject": "Lịch Sử & Địa Lí 9"
+  },
+  {
+    "id": 22,
+    "box": 1,
+    "cat": "Thành lập Đảng 1930",
+    "front": "Hội nghị hợp nhất 1930 & Cương lĩnh đầu tiên",
+    "back": "Đầu 1930 hợp nhất các tổ chức cộng sản lấy tên Đảng Cộng sản Việt Nam; thông qua Chính cương vắn tắt, Sách lược vắn tắt do Nguyễn Ái Quốc soạn thảo.",
+    "subject": "Lịch Sử & Địa Lí 9"
+  },
+  {
+    "id": 23,
+    "box": 1,
+    "cat": "Cách mạng tháng Tám 1945",
+    "front": "4 tỉnh sớm nhất, Hà Nội 19/8 & Tuyên ngôn 2/9/1945",
+    "back": "4 tỉnh giành chính quyền sớm nhất (18/8): Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam. Hà Nội thắng lợi ngày 19/8; ngày 2/9/1945 Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Ba Đình.",
+    "subject": "Lịch Sử & Địa Lí 9"
+  },
+  {
+    "id": 24,
+    "box": 1,
+    "cat": "Thế giới 1929–1945",
+    "front": "Đại suy thoái 1929–1933 & CTTG thứ hai",
+    "back": "Khủng hoảng nổ ra ở Mỹ (1929): Mỹ–Anh–Pháp cải cách ôn hòa, còn Đức–Ý–Nhật phát xít hóa gây CTTG II. Phe phát xít sụp đổ hoàn toàn trước cuộc đấu tranh của phe Đồng minh và nhân dân thế giới.",
+    "subject": "Lịch Sử & Địa Lí 9"
+  },
+  {
+    "id": 25,
+    "box": 1,
+    "cat": "Liên Xô & Chiến tranh lạnh",
+    "front": "Vị thế Liên Xô (1950–1991) & Chiến tranh lạnh",
+    "back": "Thông điệp Tơ-ru-man (3/1947) khởi đầu Chiến tranh lạnh (hai phe TBCN – XHCN đối đầu). Liên Xô là cường quốc công nghiệp thứ 2 (1950–70s), phóng vệ tinh (1957), chấm dứt chế độ XHCN tháng 12/1991.",
+    "subject": "Lịch Sử & Địa Lí 9"
+  },
+  {
+    "id": 26,
+    "box": 1,
+    "cat": "Địa lí Công nghiệp",
+    "front": "Vai trò chủ đạo của công nghiệp & Công nghiệp sữa",
+    "back": "Công nghiệp giữ vai trò chủ đạo nhờ cung cấp tư liệu sản xuất và cơ sở vật chất cho mọi ngành. Chế biến sữa tập trung quanh thành phố lớn nhờ thị trường tiêu thụ rộng lớn.",
+    "subject": "Lịch Sử & Địa Lí 9"
+  },
+  {
+    "id": 27,
+    "box": 1,
+    "cat": "Địa lí Năng lượng",
+    "front": "Thuận lợi khí hậu cho điện mặt trời, điện gió",
+    "back": "Nước ta có số giờ nắng cao, lượng bức xạ lớn và gió thổi quanh năm, tạo lợi thế lớn để phát triển năng lượng tái tạo.",
+    "subject": "Lịch Sử & Địa Lí 9"
+  },
+  {
+    "id": 28,
+    "box": 1,
+    "cat": "Địa lí Giao thông vận tải",
+    "front": "Đường sắt Thống Nhất, 12 cảng HKQT & Khó khăn địa hình",
+    "back": "Tuyến đường sắt quan trọng nhất là Đường sắt Thống Nhất. Tính đến 2024 nước ta có 12 cảng hàng không quốc tế. Địa hình nhiều đồi núi và khí hậu phân mùa làm tăng chi phí làm, bảo dưỡng đường.",
+    "subject": "Lịch Sử & Địa Lí 9"
+  },
+  {
+    "id": 29,
+    "box": 1,
+    "cat": "Địa lí Bưu chính viễn thông",
+    "front": "2 trung tâm lớn & Hạ tầng chuyển đổi số Việt Nam",
+    "back": "Hà Nội & TP.HCM phát triển nhất cả nước. Năm 2021 có >1 triệu km cáp quang tới thôn bản; phủ sóng phục vụ 99,5% dân số; hộ kết nối internet 74,8% (gấp 1,4 lần TB thế giới); top 5 nước thương mại 5G; đầu tư Châu Phi, ĐNÁ, Nam Mỹ.",
+    "subject": "Lịch Sử & Địa Lí 9"
+  },
+  {
+    "id": 30,
+    "box": 1,
+    "cat": "Trung du và miền núi Bắc Bộ",
+    "front": "Diện tích 2024, Đông Bắc vs Tây Bắc",
+    "back": "Diện tích đến 2024 khoảng 92,5 nghìn km². Đông Bắc (5 tỉnh theo đề cương) nhiều núi thấp, trung bình và cao nguyên đá vôi; Tây Bắc có núi cao, đồ sộ và bị chia cắt mạnh.",
+    "subject": "Lịch Sử & Địa Lí 9"
+  }
+];
 
     const ENCOURAGING_QUOTES = [
       "Học tập là hành trình nuôi dưỡng tâm trí, từng bước nhỏ mỗi ngày.",
@@ -1589,27 +3996,35 @@
     /* 9. QUIZ MANAGER */
     const SUBJECT_CONFIG = [
       {
-        id: 'Ngữ Văn 9',
-        name: 'Ngữ Văn 9',
-        icon: '📚',
-        badge: 'Ôn Tập Cuối Kì',
-        tagline: 'Đọc hiểu văn bản • Tiếng Việt • Nghị luận xã hội & Nghị luận văn học',
-        desc: 'Chưa có bộ đề ôn tập cuối kì. Bạn có thể thêm bộ đề mới để bắt đầu ôn tập.'
+        id: 'Công Nghệ 9',
+        name: 'Công Nghệ 9',
+        icon: '⚡',
+        badge: 'Cuối Kì 1 • 30 Câu',
+        tagline: 'Mô đun Lắp đặt mạng điện trong nhà • Thiết bị, dụng cụ đo, sơ đồ & quy trình',
+        desc: 'Trọn bộ 30 câu trắc nghiệm ôn tập kiểm tra Cuối Học Kì I môn Công Nghệ 9: Thiết bị đóng cắt/bảo vệ/lấy điện, đồng hồ đo điện, sơ đồ nguyên lí & lắp đặt, quy trình tính toán chi phí và lắp đặt mạng điện.'
       },
       {
         id: 'Khoa Học Tự Nhiên 9',
         name: 'Khoa Học Tự Nhiên 9',
         icon: '🔬',
-        badge: 'Ôn Tập Cuối Kì',
-        tagline: 'Chuyên đề kiến thức trọng tâm & Bài tập ôn thi cuối kì 9',
-        desc: 'Chưa có bộ đề ôn tập cuối kì. Bạn có thể thêm bộ đề mới để bắt đầu ôn tập.'
+        badge: 'Cuối Kì 1 • 43 Câu',
+        tagline: '30 câu trắc nghiệm + 9 câu Đúng/Sai + 4 câu Trả lời ngắn',
+        desc: 'Trọn bộ 43 câu đề cương ôn tập Cuối Học Kì I môn KHTN 9: Năng lượng tái tạo & hóa thạch, Động năng – Thế năng – Công – Công suất điện, Dòng điện cảm ứng, Dãy hoạt động hóa học kim loại, Quang học & Thấu kính.'
       },
       {
         id: 'Lịch Sử & Địa Lí 9',
         name: 'Lịch Sử & Địa Lí 9',
         icon: '🌏',
+        badge: 'Cuối Kì 1 • 48 Câu/Ý',
+        tagline: '24 câu trắc nghiệm + 24 ý Đúng/Sai (Câu 25–29)',
+        desc: 'Trọn bộ đề cương ôn tập Cuối Học Kì I môn LS&ĐL 9: Cách mạng Việt Nam 1920–1945, Liên Xô & Chiến tranh lạnh, Công nghiệp – Giao thông – Bưu chính viễn thông và Trung du miền núi Bắc Bộ.'
+      },
+      {
+        id: 'Ngữ Văn 9',
+        name: 'Ngữ Văn 9',
+        icon: '📚',
         badge: 'Ôn Tập Cuối Kì',
-        tagline: 'Hệ thống kiến thức Lịch Sử & Địa Lí lớp 9 chuẩn bị thi cuối kì',
+        tagline: 'Đọc hiểu văn bản • Tiếng Việt • Nghị luận xã hội & Nghị luận văn học',
         desc: 'Chưa có bộ đề ôn tập cuối kì. Bạn có thể thêm bộ đề mới để bắt đầu ôn tập.'
       },
       {
@@ -1626,14 +4041,14 @@
       quizzes: [], currentSubject: 'all', searchQuery: '',
       init() {
         const ver = Storage.get('app_data_version', null);
-        if (ver !== 'v9_cuoi_ki_1_reset') {
+        if (ver !== 'v10_cuoi_ki_1_cn_khtn_lsdl') {
           this.quizzes = DEFAULT_QUIZZES;
           Storage.set('quizzes', this.quizzes);
           Storage.set('flashcards', DEFAULT_FLASHCARDS);
           Storage.set('wrong_questions', []);
           Storage.set('flagged_questions', []);
           Storage.remove('pending_quiz_session');
-          Storage.set('app_data_version', 'v9_cuoi_ki_1_reset');
+          Storage.set('app_data_version', 'v10_cuoi_ki_1_cn_khtn_lsdl');
         } else {
           const saved = Storage.get('quizzes', null);
           this.quizzes = (saved && Array.isArray(saved) && saved.length > 0) ? saved : DEFAULT_QUIZZES;
@@ -1700,7 +4115,7 @@
           const totalQuestions = subjQuizzes.reduce((acc, q) => acc + (q.questions ? q.questions.length : 0), 0);
 
           const cardsHtml = (subjQuizzes.length === 0)
-            ? `<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--text-muted);">Không có bộ đề nào phù hợp với tìm kiếm.</div>`
+            ? `<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--text-muted);">${query ? 'Không có bộ đề nào phù hợp với tìm kiếm.' : 'Chưa có bộ đề ôn tập cuối kì cho môn này.'}</div>`
             : subjQuizzes.map(q => {
                 const best = Storage.get('best_score_' + q.id, null);
                 return `
@@ -2396,7 +4811,7 @@
       cards: [], currentIndex: 0, isFlipped: false, currentSubject: 'all', filteredCards: [],
       init() {
         const ver = Storage.get('app_data_version', null);
-        if (ver !== 'v9_cuoi_ki_1_reset') {
+        if (ver !== 'v10_cuoi_ki_1_cn_khtn_lsdl') {
           this.cards = DEFAULT_FLASHCARDS;
           Storage.set('flashcards', this.cards);
         } else {
