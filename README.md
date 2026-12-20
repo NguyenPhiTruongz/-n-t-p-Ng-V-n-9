@@ -1,18 +1,16 @@
-# 📖 CalmLearn - Ứng Dụng Ôn Tập Ngữ Văn 9 Giữa Kì 1
+# 📖 CalmLearn - Ứng Dụng Ôn Tập Lớp 9 Cuối Kì
 
-> Website học tập tương tác, giảm áp lực, tối ưu hoàn hảo cho cả thiết bị di động (Mobile) và máy tính (PC). Dành riêng cho học sinh lớp 9 ôn tập trọng tâm kỳ thi Giữa Học Kì 1.
+> Website học tập tương tác, giảm áp lực, tối ưu hoàn hảo cho cả thiết bị di động (Mobile) và máy tính (PC). Sẵn sàng cho học sinh lớp 9 nhập và ôn tập các bộ đề kỳ thi Cuối Kì.
 
 ---
 
 ## 🌟 Điểm Nổi Bật
 
-- **Toàn diện 100% đề cương ôn tập Ngữ Văn 9**:
-  - **Thể thơ Song thất lục bát**: Cấu tạo, quy luật hiệp vần (chân - lưng - liên - gián cách), luật Bằng - Trắc cặp câu 7 chữ, nhịp điệu ngắt khúc 3/4 hoặc 3/2/2.
-  - **3 Văn bản trọng tâm**: *Nỗi niềm chinh phụ* (Đoàn Thị Điểm / Đặng Trần Côn), *Tiếng đàn mưa* (Bích Khê), *Nỗi sầu oán của người cung nữ* (Nguyễn Gia Thiều).
-  - **Tiếng Việt & Từ Hán Việt**: Đầy đủ 26 thuật ngữ Hán Việt kèm giải nghĩa chi tiết; phân biệt Phép đối tương phản vs tương hỗ; Tác dụng điệp thanh Bằng vs Trắc.
-  - **Nghị luận xã hội**: 4 chủ đề lớn về con người và tự nhiên (*Ô nhiễm nguồn nước, chặt phá cây xanh, xả rác học đường, biến đổi khí hậu*) với các số liệu khoa học xác thực (*22kg CO2/năm, Đề án 1 tỷ cây xanh đạt 143.9%, ĐH Groningen >50%, văn hóa Souji Nhật Bản, xe đạp giảm 75% CO2, Net Zero 2050 COP26...*).
-  - **Đề thi thử chuẩn ma trận**: 5 câu Đọc hiểu + 5 câu Nghị luận xã hội.
-- **28 Thẻ ghi nhớ Flashcards (Hệ thống Leitner 3 Hộp)**: Lật thẻ 3D, hỗ trợ vuốt cảm ứng trên mobile.
+- **Đã gỡ bỏ toàn bộ đề giữa kì — Sẵn sàng cho ôn tập Cuối Kì**:
+  - Đã xóa toàn bộ bộ đề và thẻ ghi nhớ của kỳ thi Giữa Kì để chuẩn bị nội dung mới cho kỳ thi Cuối Kì.
+  - Hỗ trợ 4 nhóm môn học: *Ngữ Văn 9*, *Khoa Học Tự Nhiên 9*, *Lịch Sử & Địa Lí 9*, và *Tin Học 9*.
+  - Dễ dàng thêm mới, nhập/xuất bộ đề cuối kì bằng định dạng JSON qua trình quản lý bộ đề tích hợp sẵn.
+- **Thẻ ghi nhớ Flashcards (Hệ thống Leitner 3 Hộp)**: Lật thẻ 3D, hỗ trợ vuốt cảm ứng trên mobile (hiện đang trống, sẵn sàng nạp dữ liệu cuối kì).
 - **Tối ưu Mobile-First cao cấp**:
   - Hỗ trợ cử chỉ vuốt ngang (Swipe left/right) để chuyển câu và đánh giá thẻ.
   - Cụm nút điều khiển cố định ở đáy (Thumb-friendly sticky controls).
@@ -44,4 +42,4 @@ Chỉ cần tải file `index.html` về máy tính hoặc điện thoại và m
 
 ---
 
-*Chúc các bạn đạt kết quả thật cao trong kì thi Giữa Kì 1 môn Ngữ Văn 9! 🌿*
+*Chúc các bạn đạt kết quả thật cao trong kì thi Cuối Kì sắp tới! 🌿*
