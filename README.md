@@ -6,12 +6,13 @@
 
 ## 🌟 Điểm Nổi Bật
 
-- **Trọn bộ 5 bộ đề (121 câu hỏi/ý) ôn tập Cuối Kì 1 qua 3 môn trọng tâm**:
+- **Trọn bộ 7 bộ đề (171 câu hỏi/ý) ôn tập Cuối Kì 1 qua 4 môn trọng tâm**:
   - **Công Nghệ 9** *(30 câu trắc nghiệm)*: Mô đun *Lắp đặt mạng điện trong nhà* (thiết bị đóng cắt, bảo vệ, lấy điện; công tơ điện, ampe kìm, đồng hồ vạn năng; sơ đồ nguyên lí & lắp đặt; quy trình tính chi phí và thực hành lắp đặt).
   - **Khoa Học Tự Nhiên 9** *(43 câu: 30 trắc nghiệm + 9 Đúng/Sai + 4 Trả lời ngắn)*: Năng lượng tái tạo & hóa thạch, Động năng – Thế năng – Công – Công suất điện, Dòng điện cảm ứng, Dãy hoạt động hóa học kim loại, Quang học & Thấu kính.
   - **Lịch Sử & Địa Lí 9** *(48 câu/ý: 24 trắc nghiệm + 24 ý Đúng/Sai)*: Cách mạng Việt Nam 1920–1945, Liên Xô & Chiến tranh lạnh, Công nghiệp – Giao thông – Bưu chính viễn thông và vùng Trung du và miền núi Bắc Bộ.
-  - Hỗ trợ thêm/nhập/xuất bộ đề tự chọn bằng JSON (cùng khung chờ cho *Ngữ Văn 9* và *Tin Học 9*).
-- **30 Thẻ ghi nhớ Flashcards (Hệ thống Leitner 3 Hộp)**: 10 thẻ *Công Nghệ 9*, 10 thẻ *Khoa Học Tự Nhiên 9*, 10 thẻ *Lịch Sử & Địa Lí 9*; lật thẻ 3D, hỗ trợ vuốt cảm ứng trên mobile.
+  - **Ngữ Văn 9** *(50 câu: 44 trắc nghiệm + 6 Đúng/Sai bám sát Phụ lục 4 Sở GD&ĐT TP.HCM)*: Dấu hiệu nhận biết & đặc trưng 4 thể loại Đọc hiểu ngoài SGK ≤ 700 chữ (*Truyện truyền kì, Thơ song thất lục bát, Truyện thơ Nôm, Văn bản nghị luận văn học*) cùng cấu trúc đề 90 phút (5+5đ) và kĩ năng viết NLXH giải quyết vấn đề / NLVH phân tích tác phẩm.
+  - Hỗ trợ thêm/nhập/xuất bộ đề tự chọn bằng JSON (cùng khung chờ cho *Tin Học 9*).
+- **42 Thẻ ghi nhớ Flashcards (Hệ thống Leitner 3 Hộp)**: 10 thẻ *Công Nghệ 9*, 10 thẻ *Khoa Học Tự Nhiên 9*, 10 thẻ *Lịch Sử & Địa Lí 9*, 12 thẻ *Ngữ Văn 9*; lật thẻ 3D, hỗ trợ vuốt cảm ứng trên mobile.
 - **Tối ưu Mobile-First cao cấp**:
   - Hỗ trợ cử chỉ vuốt ngang (Swipe left/right) để chuyển câu và đánh giá thẻ.
   - Cụm nút điều khiển cố định ở đáy (Thumb-friendly sticky controls).

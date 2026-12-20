@@ -810,11 +810,11 @@
 
         <div class="filter-bar">
           <div class="filter-chips" id="subject-filter-chips">
-            <button class="chip active" data-sub="all" onclick="QuizManager.filterSubject('all')"><span>✨</span> <span>Tất cả môn</span><span class="chip-count">5</span></button>
+            <button class="chip active" data-sub="all" onclick="QuizManager.filterSubject('all')"><span>✨</span> <span>Tất cả môn</span><span class="chip-count">7</span></button>
             <button class="chip" data-sub="Công Nghệ 9" onclick="QuizManager.filterSubject('Công Nghệ 9')"><span>⚡</span> <span>Công Nghệ 9</span><span class="chip-count">1</span></button>
             <button class="chip" data-sub="Khoa Học Tự Nhiên 9" onclick="QuizManager.filterSubject('Khoa Học Tự Nhiên 9')"><span>🔬</span> <span>KHTN 9</span><span class="chip-count">2</span></button>
             <button class="chip" data-sub="Lịch Sử & Địa Lí 9" onclick="QuizManager.filterSubject('Lịch Sử & Địa Lí 9')"><span>🌏</span> <span>LS&ĐL 9</span><span class="chip-count">2</span></button>
-            <button class="chip" data-sub="Ngữ Văn 9" onclick="QuizManager.filterSubject('Ngữ Văn 9')"><span>📚</span> <span>Ngữ Văn 9</span><span class="chip-count">0</span></button>
+            <button class="chip" data-sub="Ngữ Văn 9" onclick="QuizManager.filterSubject('Ngữ Văn 9')"><span>📚</span> <span>Ngữ Văn 9</span><span class="chip-count">2</span></button>
             <button class="chip" data-sub="Tin Học 9" onclick="QuizManager.filterSubject('Tin Học 9')"><span>💻</span> <span>Tin Học 9</span><span class="chip-count">0</span></button>
           </div>
           <div style="min-width:220px;">
@@ -1069,6 +1069,8 @@
           <button class="chip lb-filter-chip" onclick="LeaderboardManager.filter('khtn-9-ck1-dung-sai-tra-loi-ngan')">3. KHTN 9 Đúng/Sai & Ngắn (13 câu)</button>
           <button class="chip lb-filter-chip" onclick="LeaderboardManager.filter('lsdl-9-ck1-trac-nghiem')">4. LS&ĐL 9 Trắc Nghiệm (24 câu)</button>
           <button class="chip lb-filter-chip" onclick="LeaderboardManager.filter('lsdl-9-ck1-dung-sai')">5. LS&ĐL 9 Đúng – Sai (24 ý)</button>
+          <button class="chip lb-filter-chip" onclick="LeaderboardManager.filter('van-9-ck1-dau-hieu-the-loai')">6. Văn 9 Dấu Hiệu Thể Loại (30 câu)</button>
+          <button class="chip lb-filter-chip" onclick="LeaderboardManager.filter('van-9-ck1-ky-nang-viet-va-cau-truc')">7. Văn 9 Viết & Cấu Trúc Đề (20 câu)</button>
         </div>
 
         <div id="leaderboard-podium" class="podium-grid"></div>
@@ -1082,11 +1084,11 @@
           <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:24px;">Lật thẻ bằng chạm hoặc phím Space. Đánh giá trí nhớ theo Leitner 3 hộp.</p>
 
           <div class="filter-chips" id="fc-subject-filter-chips" style="justify-content:center; margin-bottom:16px;">
-            <button class="chip active" data-sub="all" onclick="FlashcardManager.filterSubject('all')">Tất cả (30)</button>
+            <button class="chip active" data-sub="all" onclick="FlashcardManager.filterSubject('all')">Tất cả (42)</button>
             <button class="chip" data-sub="Công Nghệ 9" onclick="FlashcardManager.filterSubject('Công Nghệ 9')">Công Nghệ 9 (10)</button>
             <button class="chip" data-sub="Khoa Học Tự Nhiên 9" onclick="FlashcardManager.filterSubject('Khoa Học Tự Nhiên 9')">KHTN 9 (10)</button>
             <button class="chip" data-sub="Lịch Sử & Địa Lí 9" onclick="FlashcardManager.filterSubject('Lịch Sử & Địa Lí 9')">LS&ĐL 9 (10)</button>
-            <button class="chip" data-sub="Ngữ Văn 9" onclick="FlashcardManager.filterSubject('Ngữ Văn 9')">Ngữ Văn 9 (0)</button>
+            <button class="chip" data-sub="Ngữ Văn 9" onclick="FlashcardManager.filterSubject('Ngữ Văn 9')">Ngữ Văn 9 (12)</button>
             <button class="chip" data-sub="Tin Học 9" onclick="FlashcardManager.filterSubject('Tin Học 9')">Tin Học 9 (0)</button>
           </div>
 
@@ -1305,7 +1307,7 @@
   <script>
     "use strict";
 
-    /* 1. DỮ LIỆU BỘ ĐỀ ÔN TẬP CUỐI KÌ 1 (CÔNG NGHỆ 9, KHTN 9, LS&ĐL 9) */
+    /* 1. DỮ LIỆU BỘ ĐỀ ÔN TẬP CUỐI KÌ 1 (CÔNG NGHỆ 9, KHTN 9, LS&ĐL 9, NGỮ VĂN 9) */
     const DEFAULT_QUIZZES = [
   {
     "id": "cn-9-ck1-mang-dien",
@@ -3464,6 +3466,914 @@
         "explanation": "Sai. Hạ tầng viễn thông và internet tốc độ cao là động lực trực tiếp THÚC ĐẨY (không phải thu hẹp) sự mở rộng của thương mại điện tử, tài chính số và logistics thông minh."
       }
     ]
+  },
+  {
+    "id": "van-9-ck1-dau-hieu-the-loai",
+    "title": "Ngữ Văn 9 Cuối Kì 1 – Dấu Hiệu Nhận Biết & Đặc Trưng 4 Thể Loại Đọc Hiểu (30 Câu)",
+    "subject": "Ngữ Văn 9",
+    "difficulty": "Trung bình",
+    "timeLimitMinutes": 25,
+    "description": "30 câu trọng tâm giúp nhận diện nhanh các thể loại có thể ra trong Phần 1 Đọc hiểu (ngữ liệu ngoài SGK) theo cấu trúc Sở GD&ĐT TP.HCM: Truyện truyền kì (8 câu), Thơ song thất lục bát (8 câu), Truyện thơ Nôm (7 câu) và Văn bản nghị luận văn học (7 câu).",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "text": "Câu 1. Dấu hiệu nhận biết cốt lõi nhất của thể loại truyện truyền kì là gì?",
+        "options": [
+          "Kể hoàn toàn bằng văn vần lục bát về chuyện tình đôi lứa.",
+          "Kết hợp yếu tố kì ảo (hoang đường, siêu nhiên) đan xen với yếu tố hiện thực để phản ánh đời sống.",
+          "Ghi chép thuần túy các sự kiện lịch sử có thật, không có yếu tố hư cấu.",
+          "Trình bày hệ thống lí lẽ và bằng chứng nhằm bình giá một tác phẩm văn học."
+        ],
+        "correct": 1,
+        "hints": [
+          "Chữ \"truyền\" nghĩa là ghi chép lại, \"kì\" nghĩa là chuyện kì lạ, khác thường.",
+          "Tuy có phép thuật, ma quái, thần tiên nhưng cốt truyện vẫn gắn với hiện thực xã hội.",
+          "Đặc trưng cốt lõi là yếu tố kì ảo đan xen với hiện thực đời sống."
+        ],
+        "explanation": "Truyện truyền kì là thể loại văn xuôi tự sự trung đại nổi bật với sự kết hợp chặt chẽ giữa yếu tố kì ảo (thần tiên, ma quỷ, phép thuật) và yếu tố hiện thực để phản ánh cuộc sống và gửi gắm khát vọng con người."
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "text": "Câu 2. Không gian nghệ thuật đặc trưng trong truyện truyền kì thường được xây dựng như thế nào?",
+        "options": [
+          "Chỉ diễn ra trong không gian đô thị hiện đại, khép kín.",
+          "Chỉ diễn ra nơi cung đình phong kiến, hoàn toàn tách biệt với thiên nhiên.",
+          "Có sự hòa quyện, giao thoa giữa cõi trần thế với cõi tiên, cõi âm hoặc thủy phủ.",
+          "Chỉ gói gọn trong không gian trường học và gia đình."
+        ],
+        "correct": 2,
+        "hints": [
+          "Nhân vật người trần trong truyện truyền kì thường có thể đi vào một thế giới khác.",
+          "Ví dụ: Động tiên, long cung (thủy phủ), âm phủ bên cạnh làng quê, kinh thành.",
+          "Không gian là sự giao thoa giữa cõi trần và các cõi kì ảo (tiên, âm, thủy phủ)."
+        ],
+        "explanation": "Không gian trong truyện truyền kì có tính chất kì ảo, mở rộng biên giới từ cõi trần thực tại sang cõi tiên, âm phủ hay thủy phủ, tạo nên sự giao cảm giữa hai thế giới."
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "text": "Câu 3. Dấu hiệu nhận biết đặc trưng về thời gian trong nhiều truyện truyền kì là gì?",
+        "options": [
+          "Thời gian thực của con người đan xen với thời gian kì ảo (ví dụ: một ngày ở cõi tiên bằng nhiều năm dưới trần gian).",
+          "Thời gian luôn tuân theo trình tự tuyến tính từng phút, từng giờ như nhật kí.",
+          "Chỉ sử dụng thời gian hiện tại, tuyệt đối không nhắc đến triều đại quá khứ.",
+          "Không có bất kì mốc thời gian nào xuất hiện trong tác phẩm."
+        ],
+        "correct": 0,
+        "hints": [
+          "Khi nhân vật lạc vào động tiên hoặc thủy cung, thời gian trôi rất khác so với nhân gian.",
+          "Ngoài ra truyện truyền kì thường mở đầu bằng niên hiệu hoặc triều đại cụ thể.",
+          "Thời gian thực tế đan xen với thời gian kì ảo (khác biệt nhịp trôi)."
+        ],
+        "explanation": "Thời gian trong truyện truyền kì vừa mang dấu ấn lịch sử (niên hiệu, triều đại cụ thể) vừa mang màu sắc kì ảo (sự chênh lệch nhịp thời gian giữa cõi tiên/cõi âm và trần gian)."
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "text": "Câu 4. Hệ thống nhân vật trong truyện truyền kì thường có đặc điểm nhận diện nào sau đây?",
+        "options": [
+          "Chỉ có nhân vật động vật được nhân hóa như truyện ngụ ngôn.",
+          "Chỉ toàn các vị thần linh ở trên trời, không có con người.",
+          "Nhân vật con người trần thế có sự gặp gỡ, giao tiếp hoặc gắn bó với thần tiên, hồn ma, tinh linh.",
+          "Chỉ gồm nhà phê bình và độc giả trao đổi về tác phẩm."
+        ],
+        "correct": 2,
+        "hints": [
+          "Nhớ lại các nhân vật như Vũ Nương, Từ Thức, Ngô Tử Văn...",
+          "Họ đều là người trần nhưng tương tác trực tiếp với thần linh, tiên nữ hay hồn ma.",
+          "Đặc trưng là sự tương tác giữa con người với thế giới thần tiên, ma quái, tinh linh."
+        ],
+        "explanation": "Trong truyện truyền kì, bên cạnh nhân vật con người (nho sĩ, phụ nữ, dân thường...) luôn xuất hiện các nhân vật kì ảo như thần linh, tiên nữ, hồn ma, yêu quái cùng tương tác bình đẳng."
+      },
+      {
+        "id": 5,
+        "type": "single",
+        "text": "Câu 5. Trong truyện truyền kì, yếu tố kì ảo đóng vai trò chủ yếu nào đối với nội dung và nghệ thuật tác phẩm?",
+        "options": [
+          "Chỉ nhằm mục đích giải trí thuần túy, thoát li hoàn toàn khỏi đời sống xã hội.",
+          "Làm tăng sức hấp dẫn, đồng thời là phương thức để phê phán hiện thực và thể hiện khát vọng công lí, nhân đạo.",
+          "Thay thế hoàn toàn cốt truyện và làm mờ nhạt tính cách nhân vật.",
+          "Chứng minh rằng tác giả hoàn toàn tin vào mê tín dị đoan."
+        ],
+        "correct": 1,
+        "hints": [
+          "Yếu tố kì ảo không chỉ để tạo sự li kì mà còn mang ý nghĩa sâu xa.",
+          "Ví dụ: Vũ Nương được giải oan dưới thủy cung, Tử Văn thắng kiện ở Minh ti.",
+          "Nó giúp tăng sức hấp dẫn, phản ánh/phê phán hiện thực và gửi gắm ước mơ công lí."
+        ],
+        "explanation": "Yếu tố kì ảo trong truyện truyền kì vừa tạo sức hấp dẫn li kì vừa là \"tấm gương\" phản chiếu hiện thực xã hội, lên án cái xấu và thể hiện khát vọng công lí, tinh thần nhân đạo."
+      },
+      {
+        "id": 6,
+        "type": "single",
+        "text": "Câu 6. Dấu hiệu nào giúp phân biệt nhanh truyện truyền kì với truyện cổ tích thần kì?",
+        "options": [
+          "Truyện truyền kì là văn học viết có tác giả cụ thể, thường gắn địa danh/triều đại rõ ràng và có thể có lời bình cuối truyện.",
+          "Truyện truyền kì không hề có bất kì yếu tố kì ảo hay phép màu nào.",
+          "Truyện cổ tích thần kì luôn viết bằng văn xuôi chữ Hán, còn truyền kì là truyện truyền miệng.",
+          "Truyện truyền kì không có nhân vật người trần."
+        ],
+        "correct": 0,
+        "hints": [
+          "Truyện cổ tích là văn học dân gian (truyền miệng, khuyết danh, \"Ngày xửa ngày xưa...\").",
+          "Truyện truyền kì là sáng tác cá nhân bằng văn học viết (như Nguyễn Dữ với Truyền kì mạn lục).",
+          "Truyện truyền kì có tác giả, địa danh/triều đại xác định và thường kèm lời bình ở cuối."
+        ],
+        "explanation": "Khác với truyện cổ tích dân gian (khuyết danh, không gian – thời gian phiếm chỉ), truyện truyền kì là văn học viết có tác giả, gắn với địa danh/triều đại cụ thể và mang đậm dấu ấn tư tưởng cá nhân."
+      },
+      {
+        "id": 7,
+        "type": "single",
+        "text": "Câu 7. Nhiều truyện truyền kì trung đại kết thúc bằng phần \"Lời bình\" (như \"Lời bình của tác giả\"). Phần này có chức năng gì?",
+        "options": [
+          "Giới thiệu tiểu sử người dịch tác phẩm sang chữ Quốc ngữ.",
+          "Bày tỏ thái độ đánh giá, quan điểm đạo đức và rút ra bài học nhân sinh mà tác giả gửi gắm.",
+          "Kể tiếp một câu chuyện khác hoàn toàn không liên quan.",
+          "Chú thích nghĩa của tất cả các từ Hán Việt trong bài."
+        ],
+        "correct": 1,
+        "hints": [
+          "Sau khi kể hết câu chuyện kì lạ, tác giả trực tiếp lên tiếng trò chuyện với người đọc.",
+          "Phần lời bình nhấn mạnh cái thiện, phê phán thói hư tật xấu hoặc sự bất công.",
+          "Chức năng là nêu quan điểm đạo đức, thái độ đánh giá và bài học gửi gắm."
+        ],
+        "explanation": "Lời bình ở cuối truyện truyền kì là tiếng nói trực tiếp của tác giả nhằm bình luận về nhân vật, sự kiện, thể hiện quan điểm đạo đức và bài học nhân sinh sâu sắc."
+      },
+      {
+        "id": 8,
+        "type": "single",
+        "text": "Câu 8. Ngôn ngữ trong truyện truyền kì (hoặc bản dịch truyện truyền kì trung đại) thường có dấu hiệu nổi bật nào?",
+        "options": [
+          "Ngắn gọn, khô khan chỉ toàn số liệu thống kê khoa học.",
+          "Trang trọng, giàu điển tích, điển cố, từ Hán Việt và hình ảnh ước lệ.",
+          "Chỉ dùng tiếng lóng và khẩu ngữ đường phố hiện đại.",
+          "Hoàn toàn là các câu hỏi đáp ngắn gọn dưới 5 chữ."
+        ],
+        "correct": 1,
+        "hints": [
+          "Truyện truyền kì thuộc dòng văn học viết trung đại do tầng lớp trí thức nho sĩ sáng tác.",
+          "Văn phong thường chau chuốt, hàm súc và trang nhã.",
+          "Đặc trưng là ngôn ngữ trang trọng, nhiều điển tích, điển cố, từ Hán Việt."
+        ],
+        "explanation": "Vì là sáng tác của các nhà nho thời trung đại nên truyện truyền kì có ngôn ngữ trang trọng, trau chuốt, giàu điển tích, điển cố, từ Hán Việt và yếu tố biền ngẫu/ước lệ."
+      },
+      {
+        "id": 9,
+        "type": "single",
+        "text": "Câu 9. Dấu hiệu nhận biết hình thức dễ nhất khi nhìn vào một khổ thơ thuộc thể song thất lục bát là gì?",
+        "options": [
+          "Mỗi khổ gồm 4 câu đều có 7 chữ.",
+          "Mỗi khổ gồm 4 câu theo cấu trúc: 2 câu 7 chữ mở đầu, tiếp theo là 1 câu 6 chữ và 1 câu 8 chữ.",
+          "Cả bài thơ chỉ gồm các cặp câu 6 chữ và 8 chữ luân phiên nhau.",
+          "Bài thơ gồm đúng 8 câu, mỗi câu 5 chữ."
+        ],
+        "correct": 1,
+        "hints": [
+          "\"Song thất\" là hai câu bảy chữ; \"lục bát\" là một câu sáu và một câu tám chữ.",
+          "Thứ tự xuất hiện: 7 – 7 – 6 – 8.",
+          "Mỗi khổ 4 câu gồm cặp song thất (7–7) đứng trước cặp lục bát (6–8)."
+        ],
+        "explanation": "Thể thơ song thất lục bát (thể thơ dân tộc) có cấu tạo từng khổ 4 dòng: hai dòng 7 tiếng (song thất) đi trước một dòng 6 tiếng và một dòng 8 tiếng (lục bát)."
+      },
+      {
+        "id": 10,
+        "type": "single",
+        "text": "Câu 10. Quy luật hiệp vần ở cặp câu 7 chữ (câu 1 và câu 2) trong một khổ thơ song thất lục bát là gì?",
+        "options": [
+          "Chữ cuối câu 1 hiệp vần bằng với chữ cuối câu 2.",
+          "Chữ cuối câu 1 hiệp vần trắc với chữ thứ 5 (hoặc chữ thứ 3) của câu 2.",
+          "Chữ đầu câu 1 hiệp vần với chữ đầu câu 2.",
+          "Hai câu 7 chữ hoàn toàn không hiệp vần với nhau."
+        ],
+        "correct": 1,
+        "hints": [
+          "Trong cặp câu 7 chữ, tiếng cuối câu trên mang thanh trắc.",
+          "Tiếng này gieo vần lưng vào vị trí tiếng thứ 5 của câu thất dưới.",
+          "Chữ cuối câu 7 thứ nhất gieo vần trắc với chữ thứ 5 câu 7 thứ hai."
+        ],
+        "explanation": "Ở cặp song thất, chữ thứ 7 của dòng đầu thường mang thanh trắc và hiệp vần (vần lưng) với chữ thứ 5 (đôi khi chữ thứ 3) của dòng 7 thứ hai."
+      },
+      {
+        "id": 11,
+        "type": "single",
+        "text": "Câu 11. Quy luật hiệp vần nối giữa câu 7 chữ thứ hai sang cặp câu lục bát trong thơ song thất lục bát là gì?",
+        "options": [
+          "Chữ cuối câu 7 thứ hai gieo vần bằng với chữ cuối câu 6 và chữ thứ 6 câu 8.",
+          "Chữ cuối câu 7 thứ hai gieo vần trắc với chữ đầu câu 6.",
+          "Chữ cuối câu 7 thứ hai gieo vần với chữ cuối câu 8.",
+          "Câu 7 thứ hai và câu 6 không có sự liên kết vần."
+        ],
+        "correct": 0,
+        "hints": [
+          "Vần nối từ song thất xuống lục bát là vần bằng.",
+          "Chữ cuối câu thất 2 vần với chữ thứ 6 câu lục, rồi câu lục nối sang chữ thứ 6 câu bát.",
+          "Cả 3 vị trí (cuối câu thất 2, cuối câu 6, chữ thứ 6 câu 8) đều cùng một vần bằng."
+        ],
+        "explanation": "Chữ cuối (chữ thứ 7) của câu 7 thứ hai mang thanh bằng, hiệp vần với chữ thứ 6 của câu 6, và chữ thứ 6 của câu 6 tiếp tục hiệp vần với chữ thứ 6 của câu 8."
+      },
+      {
+        "id": 12,
+        "type": "single",
+        "text": "Câu 12. Cách ngắt nhịp phổ biến của cặp câu 7 chữ trong thể thơ song thất lục bát là nhịp nào?",
+        "options": [
+          "Nhịp 4/3 hoặc 2/2/3.",
+          "Nhịp lẻ 3/4 hoặc 3/2/2.",
+          "Nhịp 2/2/2.",
+          "Nhịp 4/4."
+        ],
+        "correct": 1,
+        "hints": [
+          "Thơ Đường luật 7 chữ thường ngắt nhịp 4/3 (chẵn trước, lẻ sau).",
+          "Ngược lại, cặp câu 7 chữ trong song thất lục bát thường ngắt nhịp 3 tiếng ở đầu câu.",
+          "Nhịp phổ biến là 3/4 hoặc 3/2/2."
+        ],
+        "explanation": "Khác với thơ Đường luật (thường 4/3), cặp song thất trong thể song thất lục bát ngắt nhịp lẻ 3/4 hoặc 3/2/2, tạo âm điệu day dứt, trĩu nặng."
+      },
+      {
+        "id": 13,
+        "type": "single",
+        "text": "Câu 13. Cặp câu lục bát (6–8) trong bài thơ song thất lục bát thường ngắt nhịp như thế nào?",
+        "options": [
+          "Nhịp chẵn 2/2/2 (hoặc 2/4, 4/2) và 4/4 (hoặc 2/2/2/2).",
+          "Nhịp lẻ 3/3 và 3/5.",
+          "Nhịp 1/5 và 1/7.",
+          "Không bao giờ ngắt nhịp."
+        ],
+        "correct": 0,
+        "hints": [
+          "Cặp câu 6–8 giữ nhịp điệu uyển chuyển, cân đối của thơ lục bát truyền thống.",
+          "Thường chia thành các nhịp 2 tiếng hoặc 4 tiếng.",
+          "Đó là nhịp chẵn 2/2/2 (câu 6) và 4/4 hoặc 2/2/2/2 (câu 8)."
+        ],
+        "explanation": "Cặp lục bát trong thơ song thất lục bát vẫn ngắt nhịp chẵn truyền thống (2/2/2, 2/4 ở câu 6 và 4/4, 2/2/2/2 ở câu 8), tạo độ ngân vang sau nhịp lẻ dồn nén của cặp song thất."
+      },
+      {
+        "id": 14,
+        "type": "single",
+        "text": "Câu 14. Dấu hiệu phân biệt nhanh thể thơ song thất lục bát với thơ thất ngôn bát cú Đường luật là gì?",
+        "options": [
+          "Song thất lục bát đan xen khổ 7–7–6–8 chữ, dùng cả vần trắc lẫn vần bằng, không gò bó niêm đối khắt khe như Đường luật (8 câu đều 7 chữ).",
+          "Thất ngôn bát cú Đường luật có 6 chữ và 8 chữ xen kẽ.",
+          "Song thất lục bát bắt buộc chỉ có đúng 8 dòng và chỉ gieo 1 vần bằng ở cuối bài.",
+          "Cả hai thể thơ có số tiếng từng dòng giống hệt nhau."
+        ],
+        "correct": 0,
+        "hints": [
+          "Đếm số tiếng ở từng dòng trong khổ thơ.",
+          "Thất ngôn bát cú luôn đủ 8 dòng, mỗi dòng đều 7 tiếng và có đối ở câu 3–4, 5–6.",
+          "Song thất lục bát luân phiên cặp 7–7 với cặp 6–8 và không bị gò bó niêm, đối nghiêm ngặt."
+        ],
+        "explanation": "Dấu hiệu nhận biết ngay lập tức là số tiếng trên dòng (7–7–6–8 luân phiên) và hệ thống vần lưng, vần trắc – bằng nối tiếp linh hoạt thay vì 8 câu 7 chữ tuân thủ niêm đối như thơ Đường luật."
+      },
+      {
+        "id": 15,
+        "type": "single",
+        "text": "Câu 15. Nhờ sự kết hợp giữa nhịp 3/4 của cặp thất và nhịp chẵn của cặp lục bát cùng hệ thống vần trắc – bằng đan xen, thể thơ song thất lục bát đặc biệt phù hợp để thể hiện âm hưởng và cảm xúc nào?",
+        "options": [
+          "Vui nhộn, hài hước, châm biếm nhẹ nhàng.",
+          "Khô khan, khách quan như văn bản hành chính.",
+          "Giàu nhạc tính, da diết, trầm lắng, thích hợp giãi bày nỗi sầu muộn, bi thương, nhớ nhung.",
+          "Nhanh, dứt khoát như khẩu hiệu tuyên truyền."
+        ],
+        "correct": 2,
+        "hints": [
+          "Nhớ đến các tác phẩm tiêu biểu như Chinh phụ ngâm, Cung oán ngâm khúc.",
+          "Vần trắc gợi cảm giác dồn nén, trắc trở; vần bằng tạo độ ngân dài lắng đọng.",
+          "Âm hưởng đặc trưng là da diết, bi thương, sầu muộn, giàu nhạc tính."
+        ],
+        "explanation": "Sự phối hợp giữa nhịp lẻ – nhịp chẵn và vần trắc – vần bằng tạo nên giọng điệu ai oán, da diết, giàu nhạc tính, rất phù hợp để biểu đạt tâm trạng sầu muộn, nhớ nhung."
+      },
+      {
+        "id": 16,
+        "type": "single",
+        "text": "Câu 16. Đoạn thơ mẫu sau thuộc thể thơ nào?\n\"Thuở trời đất nổi cơn gió bụi,\nKhách má hồng nhiều nỗi truân chuyên.\nXanh kia thăm thẳm từng trên,\nVì ai gây dựng cho nên nỗi này?\"",
+        "options": [
+          "Thơ lục bát.",
+          "Thơ song thất lục bát.",
+          "Thơ thất ngôn tứ tuyệt Đường luật.",
+          "Thơ tự do."
+        ],
+        "correct": 1,
+        "hints": [
+          "Đếm số tiếng từng dòng trong 4 câu thơ trên.",
+          "Dòng 1: 7 tiếng; dòng 2: 7 tiếng; dòng 3: 6 tiếng; dòng 4: 8 tiếng.",
+          "Cấu trúc 7–7–6–8 cùng vần bụi–nỗi (trắc), chuyên–trên–nên (bằng) là Song thất lục bát."
+        ],
+        "explanation": "Đoạn trích mở đầu Chinh phụ ngâm có cấu trúc 7–7–6–8 chữ và hiệp vần đúng quy luật (bụi – nỗi; chuyên – trên – nên), là mẫu mực của thể thơ song thất lục bát."
+      },
+      {
+        "id": 17,
+        "type": "single",
+        "text": "Câu 17. Dấu hiệu nhận biết cơ bản nhất của thể loại truyện thơ Nôm là gì?",
+        "options": [
+          "Tác phẩm tự sự viết bằng thể thơ lục bát (chủ yếu bằng chữ Nôm), có cốt truyện, nhân vật, lời kể và đối thoại.",
+          "Tác phẩm văn xuôi viết bằng chữ Hán kể chuyện thần tiên, ma quái.",
+          "Bài thơ ngắn 4 câu không có cốt truyện, chỉ tả cảnh thiên nhiên.",
+          "Văn bản nghị luận bàn về một đạo lí sống."
+        ],
+        "correct": 0,
+        "hints": [
+          "Tên gọi gồm hai vế: \"truyện\" (có cốt truyện, nhân vật) + \"thơ Nôm\" (viết bằng thơ tiếng Việt/chữ Nôm).",
+          "Thể thơ phổ biến nhất của truyện thơ Nôm là lục bát.",
+          "Là tác phẩm tự sự viết bằng thơ lục bát với đầy đủ cốt truyện và nhân vật."
+        ],
+        "explanation": "Truyện thơ Nôm là thể loại tự sự bằng văn vần (chủ yếu là thơ lục bát) viết bằng chữ Nôm, kết hợp giữa yếu tố tự sự (cốt truyện, sự kiện, nhân vật) và yếu tố trữ tình."
+      },
+      {
+        "id": 18,
+        "type": "single",
+        "text": "Câu 18. Trong văn học Việt Nam, truyện thơ Nôm thường được chia thành hai nhóm chính nào?",
+        "options": [
+          "Truyện thơ Nôm bình dân (khuyết danh) và truyện thơ Nôm bác học (có tác giả).",
+          "Truyện thơ Nôm hiện đại và truyện thơ Nôm phương Tây.",
+          "Truyện thơ Nôm khoa học viễn tưởng và truyện thơ Nôm trinh thám.",
+          "Truyện thơ Nôm hài hước và truyện thơ Nôm ngụ ngôn."
+        ],
+        "correct": 0,
+        "hints": [
+          "Một nhóm do tầng lớp trí thức/nho sĩ sáng tác (như Truyện Kiều, Lục Vân Tiên).",
+          "Một nhóm lưu truyền trong dân gian, không rõ tên tác giả (như Tống Trân – Cúc Hoa, Phạm Tải – Ngọc Hoa).",
+          "Gồm truyện thơ Nôm bình dân và truyện thơ Nôm bác học."
+        ],
+        "explanation": "Truyện thơ Nôm chia làm hai dòng: truyện thơ Nôm bình dân (khuyết danh, gần gũi lời ăn tiếng nói dân gian) và truyện thơ Nôm bác học (có tác giả tên tuổi, trau chuốt nghệ thuật)."
+      },
+      {
+        "id": 19,
+        "type": "single",
+        "text": "Câu 19. Mô hình cốt truyện kinh điển gồm 3 chặng của đa số truyện thơ Nôm là:",
+        "options": [
+          "Mở đầu bình dị – Kết thúc bỏ ngỏ – Không có biến cố.",
+          "Gặp gỡ (đính ước) – Tai biến (thử thách, chia li) – Đoàn tụ (hạnh phúc).",
+          "Luận điểm – Lí lẽ – Bằng chứng.",
+          "Xuất hiện nhân vật kì ảo – Hóa phép – Lời bình của tác giả."
+        ],
+        "correct": 1,
+        "hints": [
+          "Nhân vật tài tử giai nhân thường gặp nhau rồi bị thế lực xấu chia rẽ.",
+          "Sau khi vượt qua gian truân, họ thường được sum họp (có hậu).",
+          "Mô hình 3 chặng: Gặp gỡ – Tai biến (Thử thách) – Đoàn tụ."
+        ],
+        "explanation": "Đa số truyện thơ Nôm (đặc biệt là truyện thơ Nôm bình dân và bác học truyền thống) phát triển cốt truyện theo mô hình 3 chặng: Gặp gỡ → Tai biến (Thử thách) → Đoàn tụ."
+      },
+      {
+        "id": 20,
+        "type": "single",
+        "text": "Câu 20. Nhân vật trong truyện thơ Nôm thường có dấu hiệu xây dựng nào dễ nhận biết?",
+        "options": [
+          "Phân tuyến rõ ràng thành hai phe chính diện (tài sắc, đức hạnh, thủy chung) và phản diện (tàn ác, bất nhân).",
+          "Nhân vật không có tên riêng, không có lời thoại hay hành động.",
+          "Nhân vật hoàn toàn là máy móc hoặc người ngoài hành tinh.",
+          "Mọi nhân vật đều có tính cách giống hệt nhau, không có xung đột."
+        ],
+        "correct": 0,
+        "hints": [
+          "Ví dụ: Lục Vân Tiên – Kiều Nguyệt Nga đối lập với Trịnh Hâm, Bùi Kiệm.",
+          "Nhân vật chính diện thường được lí tưởng hóa về vẻ đẹp và phẩm chất đạo đức.",
+          "Dấu hiệu là sự phân tuyến rõ chính diện – phản diện gắn với lí tưởng hóa nhân vật."
+        ],
+        "explanation": "Truyện thơ Nôm thường phân tuyến nhân vật rõ nét theo quan niệm thiện – ác (chính diện tài đức, thủy chung đối lập phản diện gian xảo, tàn nhẫn)."
+      },
+      {
+        "id": 21,
+        "type": "single",
+        "text": "Câu 21. Biện pháp/bút pháp miêu tả nào sau đây là dấu hiệu nghệ thuật quen thuộc trong truyện thơ Nôm bác học (như Truyện Kiều) khi khắc họa vẻ đẹp nhân vật?",
+        "options": [
+          "Dùng hình ảnh ước lệ tượng trưng lấy chuẩn mực từ thiên nhiên (hoa, liễu, trăng, tuyết, mây...).",
+          "Miêu tả chi tiết các chỉ số sinh học và chiều cao cân nặng chính xác đến từng milimet.",
+          "Sử dụng sơ đồ lắp đặt và bảng số liệu thống kê.",
+          "Chỉ dùng các câu văn xuôi ngắn dưới 3 chữ."
+        ],
+        "correct": 0,
+        "hints": [
+          "Nhớ câu thơ: \"Làn thu thủy, nét xuân sơn / Hoa ghen thua thắm, liễu hờn kém xanh\".",
+          "Thiên nhiên được dùng làm thước đo vẻ đẹp con người.",
+          "Đó là bút pháp ước lệ tượng trưng."
+        ],
+        "explanation": "Nghệ thuật ước lệ tượng trưng (mượn vẻ đẹp kì vĩ, thanh tao của thiên nhiên như trăng, hoa, tuyết, ngọc, mây, nước để tả người) là nét đặc trưng nổi bật của truyện thơ Nôm bác học."
+      },
+      {
+        "id": 22,
+        "type": "single",
+        "text": "Câu 22. Trong đoạn trích truyện thơ Nôm, khi tác giả miêu tả cảnh vật thiên nhiên bên ngoài để gián tiếp phản ánh tâm trạng buồn bã hay hi vọng của nhân vật, đó là dấu hiệu của bút pháp nào?",
+        "options": [
+          "Bút pháp tả cảnh ngụ tình.",
+          "Bút pháp phóng sự điều tra.",
+          "Nghệ thuật thuyết minh khoa học.",
+          "Lập luận bác bỏ."
+        ],
+        "correct": 0,
+        "hints": [
+          "Câu thơ nổi tiếng: \"Người buồn cảnh có vui đâu bao giờ\".",
+          "Cảnh vật mang màu sắc tâm trạng của con người.",
+          "Đây là bút pháp tả cảnh ngụ tình."
+        ],
+        "explanation": "Tả cảnh ngụ tình là bút pháp miêu tả cảnh vật thiên nhiên để qua đó gửi gắm, bộc lộ tinh tế tâm trạng, nỗi niềm sâu kín của nhân vật."
+      },
+      {
+        "id": 23,
+        "type": "single",
+        "text": "Câu 23. Dấu hiệu nào giúp phân biệt một đoạn trích \"truyện thơ Nôm\" với một bài \"thơ lục bát trữ tình\" thuần túy?",
+        "options": [
+          "Truyện thơ Nôm có cốt truyện, chuỗi sự kiện, lời người kể chuyện và lời đối thoại/độc thoại của các nhân vật.",
+          "Truyện thơ Nôm không dùng thể thơ lục bát.",
+          "Thơ lục bát trữ tình luôn dài hàng nghìn câu và có đầy đủ nhân vật phản diện.",
+          "Truyện thơ Nôm không có bất kì sự kiện hay hành động nào của nhân vật."
+        ],
+        "correct": 0,
+        "hints": [
+          "Cả hai đều có thể dùng thể thơ lục bát.",
+          "Điểm khác nằm ở tính \"truyện\" (tự sự): có tình huống, sự kiện nối tiếp và nhân vật hành động.",
+          "Truyện thơ Nôm mang rõ yếu tố tự sự (cốt truyện, sự kiện, đối thoại nhân vật)."
+        ],
+        "explanation": "Dù cùng viết bằng thể thơ lục bát giàu chất trữ tình, truyện thơ Nôm khác thơ trữ tình thuần túy ở chỗ có cốt truyện hoàn chỉnh, chuỗi sự kiện, nhân vật và lời kể/đối thoại."
+      },
+      {
+        "id": 24,
+        "type": "single",
+        "text": "Câu 24. Dấu hiệu nhận biết chính xác nhất một văn bản thuộc loại \"văn bản nghị luận văn học\" là gì?",
+        "options": [
+          "Kể lại một câu chuyện có yếu tố kì ảo về thần tiên, ma quỷ.",
+          "Trình bày ý kiến bàn bạc, phân tích, đánh giá về giá trị nội dung và hình thức nghệ thuật của một tác phẩm/đoạn trích văn học.",
+          "Hướng dẫn quy trình kĩ thuật lắp đặt một thiết bị điện gia dụng.",
+          "Ghi chép ngắn gọn những tin tức thời sự hằng ngày."
+        ],
+        "correct": 1,
+        "hints": [
+          "Văn bản nghị luận nhằm thuyết phục người đọc về một quan điểm.",
+          "Chữ \"văn học\" chỉ đối tượng bàn luận: bài thơ, truyện ngắn, đoạn trích tác phẩm văn học.",
+          "Nội dung chủ yếu là phân tích, đánh giá chủ đề, nghệ thuật và vẻ đẹp tác phẩm văn học."
+        ],
+        "explanation": "Văn bản nghị luận văn học là văn bản nghị luận lấy tác phẩm văn học (hoặc hình tượng, chi tiết, tác giả văn học) làm đối tượng phân tích, lí giải, đánh giá và thuyết phục người đọc."
+      },
+      {
+        "id": 25,
+        "type": "single",
+        "text": "Câu 25. Trong một văn bản nghị luận văn học, mối quan hệ giữa \"luận đề\" và \"luận điểm\" được hiểu đúng như thế nào?",
+        "options": [
+          "Luận đề là vấn đề trung tâm bao trùm cả văn bản; các luận điểm là những ý kiến nhỏ hơn triển khai làm sáng tỏ từng khía cạnh của luận đề.",
+          "Luận điểm bao trùm cả bài, còn luận đề chỉ là một ví dụ nhỏ trong một câu.",
+          "Luận đề và luận điểm hoàn toàn tách rời, không liên quan đến nhau.",
+          "Mỗi văn bản nghị luận văn học chỉ có một câu duy nhất nên luận đề và luận điểm giống hệt nhau."
+        ],
+        "correct": 0,
+        "hints": [
+          "Mỗi bài nghị luận thường có 1 luận đề xuyên suốt (trả lời câu hỏi: bài viết bàn về vấn đề gì?).",
+          "Từ luận đề chia thành các luận điểm 1, luận điểm 2, luận điểm 3...",
+          "Luận đề là vấn đề trung tâm của cả bài; các luận điểm triển khai làm sáng tỏ luận đề."
+        ],
+        "explanation": "Luận đề là vấn đề cốt lõi xuyên suốt toàn bài, còn luận điểm là hệ thống các ý kiến chính được triển khai ở từng phần/đoạn nhằm chứng minh và làm sáng tỏ luận đề."
+      },
+      {
+        "id": 26,
+        "type": "single",
+        "text": "Câu 26. Khi đọc hiểu văn bản nghị luận văn học, làm thế nào để phân biệt chính xác \"lí lẽ\" và \"bằng chứng\"?",
+        "options": [
+          "Lí lẽ là những câu thơ trích trong tác phẩm; bằng chứng là nhận xét cá nhân của người viết.",
+          "Lí lẽ là những phân tích, lí giải, suy luận của người viết để làm rõ luận điểm; bằng chứng là câu thơ, câu văn, chi tiết, hình ảnh lấy từ tác phẩm.",
+          "Lí lẽ luôn đặt trong dấu ngoặc kép; bằng chứng không bao giờ trích dẫn tác phẩm.",
+          "Lí lẽ chỉ xuất hiện ở kết bài; bằng chứng chỉ xuất hiện ở mở bài."
+        ],
+        "correct": 1,
+        "hints": [
+          "Trích dẫn câu thơ, chi tiết truyện là đưa ra căn cứ xác thực từ tác phẩm.",
+          "Giải thích vì sao câu thơ ấy hay, chi tiết ấy có ý nghĩa gì là phần phân tích của người viết.",
+          "Lí lẽ là lập luận/lí giải; bằng chứng là dẫn chứng trích từ tác phẩm văn học."
+        ],
+        "explanation": "Trong nghị luận văn học, lí lẽ là phần lập luận, cắt nghĩa, phân tích của người viết; còn bằng chứng là các câu thơ, câu văn, chi tiết, hình ảnh, lời thoại cụ thể từ tác phẩm được dẫn ra để chứng minh."
+      },
+      {
+        "id": 27,
+        "type": "single",
+        "text": "Câu 27. Dấu hiệu hình thức dễ nhận biết nhất của \"bằng chứng trực tiếp\" trong một đoạn văn nghị luận văn học là gì?",
+        "options": [
+          "Các câu thơ, câu văn hoặc từ ngữ nguyên văn trích từ tác phẩm thường được đặt trong dấu ngoặc kép hoặc xuống dòng trích dẫn.",
+          "Các con số phần trăm về kinh tế xã hội.",
+          "Các từ ngữ cảm thán như \"ôi\", \"chao ôi\" đứng ở đầu bài.",
+          "Chỉ có các dấu chấm hỏi liên tiếp."
+        ],
+        "correct": 0,
+        "hints": [
+          "Khi dẫn nguyên văn lời thơ hay câu văn của tác giả, người viết dùng dấu câu nào?",
+          "Dấu ngoặc kép (\"...\") hoặc khối trích thơ lùi đầu dòng.",
+          "Trích dẫn nguyên văn câu thơ, chi tiết từ tác phẩm trong ngoặc kép/khối thơ."
+        ],
+        "explanation": "Bằng chứng trực tiếp trong văn bản nghị luận văn học dễ nhận biết qua các câu thơ, câu văn, từ ngữ trích nguyên văn từ tác phẩm (đặt trong dấu ngoặc kép hoặc tách dòng trích thơ)."
+      },
+      {
+        "id": 28,
+        "type": "single",
+        "text": "Câu 28. Dấu hiệu nhận biết \"câu chủ đề\" trong một đoạn văn nghị luận văn học là gì?",
+        "options": [
+          "Là câu nêu luận điểm (ý khái quát) của cả đoạn, thường nằm ở đầu đoạn (diễn dịch) hoặc cuối đoạn (quy nạp).",
+          "Là câu chỉ chứa tên riêng của nhân vật phụ.",
+          "Là câu dài nhất chứa nhiều dấu phẩy nhất trong đoạn văn.",
+          "Luôn nằm ở chính giữa đoạn văn và không bao giờ nêu ý khái quát."
+        ],
+        "correct": 0,
+        "hints": [
+          "Các câu còn lại trong đoạn đều xoay quanh việc giải thích, chứng minh cho câu này.",
+          "Nó thường đứng đầu đoạn (đoạn diễn dịch) hoặc đứng cuối đoạn (đoạn quy nạp).",
+          "Câu chủ đề nêu luận điểm khái quát của đoạn văn."
+        ],
+        "explanation": "Câu chủ đề chứa đựng luận điểm khái quát của cả đoạn văn nghị luận, thường đặt ở vị trí đầu đoạn (diễn dịch) hoặc cuối đoạn (quy nạp), được các câu khác triển khai làm rõ."
+      },
+      {
+        "id": 29,
+        "type": "single",
+        "text": "Câu 29. Dấu hiệu giúp phân biệt văn bản nghị luận văn học với chính tác phẩm văn học (truyện/thơ) là gì?",
+        "options": [
+          "Văn bản nghị luận văn học sử dụng hệ thống luận điểm, lí lẽ và dẫn chứng để phân tích, bình giá tác phẩm thay vì kể chuyện hay bộc lộ cảm xúc trực tiếp qua hình tượng.",
+          "Văn bản nghị luận văn học luôn viết bằng thơ 7 chữ.",
+          "Tác phẩm văn học luôn có bố cục Luận đề – Luận điểm – Lí lẽ.",
+          "Không có điểm khác biệt nào giữa hai loại văn bản này."
+        ],
+        "correct": 0,
+        "hints": [
+          "Tác phẩm văn học xây dựng hình tượng nghệ thuật (nhân vật, cốt truyện, vần nhịp thơ).",
+          "Văn bản nghị luận văn học đứng ở góc độ người đọc/nhà phê bình để đánh giá hình tượng đó.",
+          "Đặc trưng của nghị luận văn học là hệ thống luận điểm, lí lẽ và bằng chứng đánh giá thẩm mĩ."
+        ],
+        "explanation": "Tác phẩm văn học sáng tạo hình tượng nghệ thuật để phản ánh đời sống, còn văn bản nghị luận văn học dùng luận điểm, lí lẽ và dẫn chứng để phân tích, đánh giá giá trị nội dung – nghệ thuật của tác phẩm đó."
+      },
+      {
+        "id": 30,
+        "type": "single",
+        "text": "Câu 30. Khi gặp một ngữ liệu Đọc hiểu ngoài sách giáo khoa (dưới 700 chữ), trình tự quan sát nhanh nào giúp xác định đúng thể loại của văn bản?",
+        "options": [
+          "Đọc qua nhan đề và nguồn trích, quan sát hình thức (văn xuôi hay thơ, đếm số tiếng 7–7–6–8 hay 6–8), rồi kiểm tra dấu hiệu đặc trưng (yếu tố kì ảo, cốt truyện hay hệ thống luận điểm – lí lẽ).",
+          "Đếm tổng số chữ cái trong văn bản rồi đoán ngẫu nhiên.",
+          "Chỉ đọc duy nhất câu cuối cùng của đoạn trích và bỏ qua phần đầu.",
+          "Mặc định mọi văn bản ngoài SGK đều là thơ song thất lục bát."
+        ],
+        "correct": 0,
+        "hints": [
+          "Bước 1: nhìn hình thức (thơ hay văn xuôi) và nguồn trích (nếu có tên sách như Truyền kì..., Truyện...).",
+          "Nếu là thơ: đếm số tiếng (7–7–6–8 là song thất lục bát; 6–8 kể chuyện là truyện thơ Nôm).",
+          "Nếu là văn xuôi: có chuyện và yếu tố kì ảo → truyền kì; có luận điểm bàn về tác phẩm → nghị luận văn học."
+        ],
+        "explanation": "Quan sát kết hợp từ ngoài vào trong (nhan đề, nguồn trích → hình thức thơ/văn xuôi, số tiếng mỗi dòng → nội dung có cốt truyện kì ảo, tự sự hay lí lẽ đánh giá tác phẩm) giúp nhận diện chuẩn xác cả 4 thể loại."
+      }
+    ]
+  },
+  {
+    "id": "van-9-ck1-ky-nang-viet-va-cau-truc",
+    "title": "Ngữ Văn 9 Cuối Kì 1 – Cấu Trúc Đề Sở TP.HCM & Kĩ Năng Viết Nghị Luận (20 Câu)",
+    "subject": "Ngữ Văn 9",
+    "difficulty": "Khá",
+    "timeLimitMinutes": 20,
+    "description": "20 câu (14 trắc nghiệm + 6 Đúng/Sai) bám sát Phụ lục 4 Công văn 13086/SGDĐT-GDPT Sở TP.HCM: Thời gian 90 phút, cấu trúc 2 phần (5,0 + 5,0 điểm), ngữ liệu ngoài SGK ≤ 700 chữ và kĩ năng viết bài văn NLXH (giải quyết vấn đề) / NLVH (phân tích tác phẩm).",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "text": "Câu 1. Theo Phụ lục 4 hướng dẫn kiểm tra Cuối Học kì I môn Ngữ văn 9 của Sở GD&ĐT TP.HCM (năm học 2026 – 2027), thời gian làm bài và cấu trúc điểm hai phần là bao nhiêu?",
+        "options": [
+          "60 phút; Phần Đọc hiểu 4,0 điểm + Phần Viết 6,0 điểm.",
+          "90 phút; Phần 1 Đọc hiểu 5,0 điểm + Phần 2 Viết bài văn nghị luận 5,0 điểm.",
+          "120 phút; Phần Đọc hiểu 3,0 điểm + Phần Viết 7,0 điểm.",
+          "45 phút; chỉ kiểm tra trắc nghiệm Đọc hiểu 10,0 điểm."
+        ],
+        "correct": 1,
+        "hints": [
+          "Xem dòng thời gian làm bài ngay dưới tiêu đề văn bản hướng dẫn.",
+          "Hai phần có trọng số điểm bằng nhau.",
+          "Thời gian: 90 phút; Phần 1 Đọc hiểu (5,0 điểm) và Phần 2 Viết bài văn nghị luận (5,0 điểm)."
+        ],
+        "explanation": "Theo Phụ lục 4 Sở GD&ĐT TP.HCM, thời gian làm bài kiểm tra Cuối Học kì I là 90 phút, gồm Phần 1 Đọc hiểu (5,0 điểm) và Phần 2 Viết bài văn nghị luận (5,0 điểm)."
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "text": "Câu 2. Theo Phụ lục 4 Sở GD&ĐT TP.HCM, nguồn ngữ liệu và dung lượng của Phần 1 (Đọc hiểu) được quy định như thế nào?",
+        "options": [
+          "Lấy nguyên văn trong SGK Ngữ văn 9, dung lượng không giới hạn.",
+          "Ngữ liệu ngoài sách giáo khoa, toàn văn hoặc đoạn trích, dung lượng không quá 700 chữ.",
+          "Ngữ liệu ngoài sách giáo khoa, bắt buộc phải dài trên 1.200 chữ.",
+          "Chỉ sử dụng thơ đường luật trích từ SGK lớp 8."
+        ],
+        "correct": 1,
+        "hints": [
+          "Mục 1 Đọc hiểu nêu rõ: nguồn trích dẫn ngoài SGK.",
+          "Định dạng có thể là toàn văn hoặc đoạn trích.",
+          "Dung lượng tối đa của ngữ liệu Đọc hiểu là không quá 700 chữ."
+        ],
+        "explanation": "Phần 1 Đọc hiểu sử dụng ngữ liệu ngoài sách giáo khoa (toàn văn hoặc đoạn trích) với dung lượng không quá 700 chữ."
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "text": "Câu 3. Những loại văn bản nào có thể được chọn làm ngữ liệu Đọc hiểu trong đề Cuối Kì 1 Ngữ Văn 9 theo hướng dẫn của Sở TP.HCM?",
+        "options": [
+          "Chỉ ra thơ song thất lục bát.",
+          "Văn bản văn học (truyện truyền kì, thơ song thất lục bát, truyện thơ Nôm) hoặc văn bản nghị luận (văn học).",
+          "Văn bản thông tin giới thiệu di tích lịch sử và bản tin thể thao.",
+          "Kịch bản chèo và tuồng cổ."
+        ],
+        "correct": 1,
+        "hints": [
+          "Mục 1 liệt kê 2 nhóm lớn: văn bản văn học và văn bản nghị luận.",
+          "Trong văn bản văn học có 3 thể loại cụ thể của học kì 1.",
+          "Gồm truyện truyền kì, thơ song thất lục bát, truyện thơ Nôm và văn bản nghị luận văn học."
+        ],
+        "explanation": "Phụ lục 4 quy định 2 loại văn bản cho phần Đọc hiểu: văn bản văn học (truyện truyền kì, thơ song thất lục bát, truyện thơ Nôm) hoặc văn bản nghị luận (văn học)."
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "text": "Câu 4. Phần 2 (Viết bài văn nghị luận – 5,0 điểm) trong cấu trúc đề Ngữ Văn 9 Cuối Kì 1 Sở TP.HCM yêu cầu học sinh đáp ứng một trong hai dạng bài nào?",
+        "options": [
+          "Kể lại một trải nghiệm đáng nhớ hoặc thuyết minh về một danh lam thắng cảnh.",
+          "Viết bài văn nghị luận về một vấn đề cần giải quyết (trình bày giải pháp khả thi, thuyết phục) HOẶC viết văn bản nghị luận phân tích một tác phẩm văn học / đoạn trích.",
+          "Viết thư thăm hỏi bạn phương xa hoặc viết biên bản cuộc họp.",
+          "Tóm tắt văn bản thông tin hoặc viết đoạn văn biểu cảm."
+        ],
+        "correct": 1,
+        "hints": [
+          "Cả hai lựa chọn trong Phần 2 đều thuộc kiểu bài văn nghị luận.",
+          "Một dạng là nghị luận xã hội (giải quyết vấn đề), dạng còn lại là nghị luận văn học.",
+          "NLXH trình bày giải pháp khả thi thuyết phục HOẶC NLVH phân tích nội dung chủ đề, đặc sắc nghệ thuật và hiệu quả thẩm mĩ của tác phẩm/đoạn trích."
+        ],
+        "explanation": "Phần 2 (5,0 điểm) kiểm tra một trong hai yêu cầu: (1) Nghị luận về một vấn đề cần giải quyết có giải pháp khả thi, thuyết phục; hoặc (2) Nghị luận phân tích một tác phẩm/đoạn trích văn học."
+      },
+      {
+        "id": 5,
+        "type": "single",
+        "text": "Câu 5. Dấu hiệu nhận biết đề bài thuộc dạng \"Nghị luận về một vấn đề cần giải quyết\" là gì?",
+        "options": [
+          "Đề nêu một hiện tượng/vấn đề đáng quan tâm trong đời sống (môi trường, bạo lực học đường, nghiện mạng xã hội, áp lực học tập...) và yêu cầu bàn luận, đề xuất giải pháp khắc phục.",
+          "Đề trích một khổ thơ song thất lục bát và yêu cầu cảm nhận vẻ đẹp câu chữ.",
+          "Đề yêu cầu tóm tắt lại cốt truyện một truyện truyền kì.",
+          "Đề yêu cầu giải thích nghĩa của một số yếu tố Hán Việt."
+        ],
+        "correct": 0,
+        "hints": [
+          "Đây là dạng bài nghị luận xã hội đặc thù của Ngữ văn 9 GDPT 2018.",
+          "Đề thường xuất hiện các cụm từ như \"vấn đề cần giải quyết\", \"làm thế nào để...\", \"đề xuất giải pháp...\".",
+          "Nội dung xoay quanh một vấn đề thực tiễn cần tháo gỡ và yêu cầu đề xuất giải pháp."
+        ],
+        "explanation": "Dạng bài nghị luận về một vấn đề cần giải quyết dễ nhận biết khi đề đặt ra một thực trạng/vấn đề bức thiết trong đời sống hoặc lứa tuổi học sinh và đòi hỏi người viết đưa ra giải pháp khả thi."
+      },
+      {
+        "id": 6,
+        "type": "single",
+        "text": "Câu 6. Khi viết bài văn nghị luận về một vấn đề cần giải quyết, phần nào là trọng tâm quan trọng nhất cần đầu tư phân tích sâu sắc?",
+        "options": [
+          "Phần giới thiệu tên tuổi tác giả của ngữ liệu đọc hiểu.",
+          "Hệ thống các giải pháp khả thi, cụ thể và lí giải cơ sở để các giải pháp đó có sức thuyết phục.",
+          "Phần kể lể dài dòng câu chuyện cá nhân từ thời tiểu học.",
+          "Chỉ tập trung viết phần kết bài thật dài."
+        ],
+        "correct": 1,
+        "hints": [
+          "Đọc kĩ yêu cầu cần đạt ở mục 2: \"...trình bày được giải pháp khả thi và có sức thuyết phục\".",
+          "Thực trạng và nguyên nhân chỉ là bước đệm dẫn dắt.",
+          "Trọng tâm quyết định điểm số là hệ thống giải pháp cụ thể, khả thi và thuyết phục."
+        ],
+        "explanation": "Khác với bài nghị luận hiện tượng đời sống thông thường, kiểu bài nghị luận về một vấn đề cần giải quyết đặt trọng tâm lớn nhất ở việc đề xuất và chứng minh hệ thống giải pháp khả thi, thuyết phục."
+      },
+      {
+        "id": 7,
+        "type": "single",
+        "text": "Câu 7. Dấu hiệu của một \"giải pháp khả thi và có sức thuyết phục\" trong bài văn NLXH là gì?",
+        "options": [
+          "Chỉ hô hào khẩu hiệu chung chung như \"mỗi người hãy nâng cao ý thức\", không nói rõ cách làm.",
+          "Nêu rõ đối tượng thực hiện, cách thức tiến hành cụ thể, điều kiện thực hiện và minh chứng/cơ sở thực tế cho thấy giải pháp mang lại hiệu quả.",
+          "Đưa ra những giải pháp viễn tưởng không thể áp dụng vào đời sống thực tế.",
+          "Chỉ lặp đi lặp lại một ý duy nhất bằng nhiều từ ngữ khác nhau."
+        ],
+        "correct": 1,
+        "hints": [
+          "\"Khả thi\" nghĩa là có thể làm được trong thực tế; \"thuyết phục\" nghĩa là có lí lẽ và bằng chứng chứng minh hiệu quả.",
+          "Cần trả lời rõ: Ai làm? Làm như thế nào? Vì sao cách đó giải quyết được nguyên nhân gốc rễ?",
+          "Phải cụ thể người thực hiện, cách làm thực tế và kèm lí lẽ/bằng chứng minh họa."
+        ],
+        "explanation": "Giải pháp khả thi và thuyết phục phải đi thẳng vào nguyên nhân của vấn đề, nêu rõ chủ thể – hành động cụ thể – cách thức triển khai và có lí lẽ, bằng chứng thực tế chứng minh tính hiệu quả."
+      },
+      {
+        "id": 8,
+        "type": "single",
+        "text": "Câu 8. Cách sắp xếp hệ thống giải pháp nào dưới đây giúp thân bài nghị luận về một vấn đề cần giải quyết trở nên logic và chặt chẽ nhất?",
+        "options": [
+          "Trình bày lộn xộn bất kì ý nào nghĩ ra trước.",
+          "Phân tầng giải pháp theo các cấp độ chủ thể: từ nhận thức/hành động của cá nhân học sinh → sự phối hợp của gia đình, nhà trường → vai trò của cộng đồng, xã hội/cơ quan chức năng.",
+          "Chỉ viết về trách nhiệm của người khác, hoàn toàn bỏ qua trách nhiệm bản thân.",
+          "Viết thành một đoạn văn duy nhất không xuống dòng."
+        ],
+        "correct": 1,
+        "hints": [
+          "Mỗi vấn đề xã hội thường xuất phát từ cả ý thức cá nhân lẫn môi trường xung quanh.",
+          "Sắp xếp theo trình tự từ gần đến xa, từ nhỏ đến lớn giúp không bỏ sót ý và không trùng lặp.",
+          "Phân tầng: Cá nhân → Gia đình, Nhà trường → Cộng đồng, Xã hội."
+        ],
+        "explanation": "Phân tầng giải pháp theo chủ thể (Cá nhân → Gia đình/Nhà trường → Xã hội/Cơ quan quản lí) giúp bài viết mạch lạc, bao quát đa chiều và gắn trực tiếp với trách nhiệm của học sinh."
+      },
+      {
+        "id": 9,
+        "type": "single",
+        "text": "Câu 9. Việc nêu và trao đổi với \"ý kiến trái chiều\" trong bài văn nghị luận về một vấn đề cần giải quyết có tác dụng gì?",
+        "options": [
+          "Làm cho bài viết mâu thuẫn, không rõ quan điểm của người viết.",
+          "Giúp lập luận trở nên khách quan, toàn diện, dự phòng được rào cản khi thực hiện giải pháp và tăng sức thuyết phục.",
+          "Làm mất thời gian và khiến bài viết lạc đề.",
+          "Chỉ dùng để đủ số trang giấy quy định."
+        ],
+        "correct": 1,
+        "hints": [
+          "Ví dụ: Có ý kiến cho rằng việc thay đổi thói quen là khó thực hiện hoặc tốn chi phí.",
+          "Khi phản biện lại ý kiến đó bằng lí lẽ xác đáng, giải pháp của ta càng vững vàng hơn.",
+          "Tăng tính khách quan, đa chiều và sức thuyết phục cho lập luận."
+        ],
+        "explanation": "Trao đổi, phản biện lại ý kiến trái chiều một cách thấu tình đạt lí thể hiện tư duy phản biện sắc bén, giúp bài nghị luận toàn diện và thuyết phục hơn."
+      },
+      {
+        "id": 10,
+        "type": "single",
+        "text": "Câu 10. Theo Phụ lục 4 Sở GD&ĐT TP.HCM, khi viết bài văn nghị luận phân tích một tác phẩm văn học / đoạn trích, người viết phải làm rõ ba nội dung cốt lõi nào?",
+        "options": [
+          "Tiểu sử nhà xuất bản, giá bìa sách và số trang in.",
+          "Nội dung chủ đề, những nét đặc sắc về hình thức nghệ thuật của tác phẩm/đoạn trích và hiệu quả thẩm mĩ của nó.",
+          "Chỉ tóm tắt cốt truyện từ đầu đến cuối tác phẩm.",
+          "Kể lại cảm xúc cá nhân không cần dẫn chứng từ tác phẩm."
+        ],
+        "correct": 1,
+        "hints": [
+          "Xem lại gạch đầu dòng thứ 2 của mục \"2. Viết bài văn\" trong Phụ lục 4.",
+          "Chú ý 3 cụm từ: nội dung chủ đề, hình thức nghệ thuật, hiệu quả thẩm mĩ.",
+          "Phân tích nội dung chủ đề + nét đặc sắc về hình thức nghệ thuật + hiệu quả thẩm mĩ của nó."
+        ],
+        "explanation": "Phụ lục 4 nêu rõ yêu cầu của bài nghị luận phân tích tác phẩm/đoạn trích là: phân tích nội dung chủ đề, những nét đặc sắc về hình thức nghệ thuật và hiệu quả thẩm mĩ của chúng."
+      },
+      {
+        "id": 11,
+        "type": "single",
+        "text": "Câu 11. Để đạt điểm cao phần phân tích \"hình thức nghệ thuật và hiệu quả thẩm mĩ\" trong bài NLVH, học sinh cần tránh lỗi sai phổ biến nào sau đây?",
+        "options": [
+          "Chỉ liệt kê tên các biện pháp tu từ hoặc đặc điểm thể loại một cách khô khan mà không phân tích tác dụng gợi hình, gợi cảm, biểu đạt chủ đề của chúng.",
+          "Trích dẫn chính xác câu thơ, chi tiết tiêu biểu từ tác phẩm để phân tích.",
+          "Liên kết ý nghĩa của nghệ thuật với tư tưởng, thông điệp của đoạn trích.",
+          "Tổ chức thân bài thành các luận điểm rõ ràng."
+        ],
+        "correct": 0,
+        "hints": [
+          "\"Hiệu quả thẩm mĩ\" nghĩa là yếu tố nghệ thuật đó tạo ra vẻ đẹp gì và làm nổi bật cảm xúc/tư tưởng nào.",
+          "Nếu chỉ gọi tên \"tác giả dùng ẩn dụ, điệp ngữ\" rồi dừng lại thì chưa đạt yêu cầu.",
+          "Cần tránh việc liệt kê nghệ thuật suông mà thiếu phân tích tác dụng, hiệu quả thẩm mĩ."
+        ],
+        "explanation": "Lỗi phổ biến nhất là gọi tên biện pháp nghệ thuật nhưng không phân tích \"hiệu quả thẩm mĩ\" (nó gợi lên hình ảnh gì, cảm xúc gì, góp phần thể hiện chủ đề ra sao)."
+      },
+      {
+        "id": 12,
+        "type": "single",
+        "text": "Câu 12. Nếu đề bài NLVH yêu cầu phân tích một đoạn trích \"truyện truyền kì\", em cần đặc biệt chú ý khai thác nét đặc sắc nghệ thuật nào của thể loại này?",
+        "options": [
+          "Vần lưng của cặp câu thất và nhịp chẵn của cặp câu lục bát.",
+          "Nghệ thuật xây dựng cốt truyện, tình huống, nhân vật và đặc biệt là vai trò/hiệu quả của yếu tố kì ảo đan xen hiện thực.",
+          "Cách chia khổ thơ 7–7–6–8.",
+          "Hệ thống luận điểm và câu chủ đề."
+        ],
+        "correct": 1,
+        "hints": [
+          "Phân tích tác phẩm phải bám vào đặc trưng thể loại của chính tác phẩm đó.",
+          "Truyện truyền kì thuộc loại tự sự với nét riêng là yếu tố kì ảo.",
+          "Cần xoáy sâu vào tình huống, nhân vật và tác dụng của yếu tố kì ảo gắn với hiện thực."
+        ],
+        "explanation": "Khi phân tích truyện truyền kì, bên cạnh cốt truyện, tình huống và nhân vật, yếu tố kì ảo (cách xuất hiện, vai trò phản ánh hiện thực và giá trị nhân đạo) là điểm nhấn nghệ thuật không thể bỏ qua."
+      },
+      {
+        "id": 13,
+        "type": "single",
+        "text": "Câu 13. Nếu đề bài NLVH yêu cầu phân tích một đoạn trích \"thơ song thất lục bát\", các yếu tố hình thức nghệ thuật đặc thù nào cần được phân tích gắn với hiệu quả thẩm mĩ?",
+        "options": [
+          "Số lượng từ Hán Việt trong đoạn trích hành chính.",
+          "Cấu trúc 7–7–6–8, cách gieo vần trắc – bằng, ngắt nhịp lẻ – chẵn, thanh điệu, hình ảnh ước lệ và các biện pháp tu từ trong mạch cảm xúc trữ tình.",
+          "Các chi tiết kì ảo về âm phủ và thủy cung.",
+          "Lời bình của tác giả ở cuối truyện."
+        ],
+        "correct": 1,
+        "hints": [
+          "Thơ song thất lục bát rất mạnh về nhạc điệu và khả năng diễn tả tâm trạng.",
+          "Phân tích âm điệu vần – nhịp – thanh điệu kết hợp hình ảnh, từ ngữ, tu từ.",
+          "Đó là vần, nhịp, thanh điệu, thể thơ 7–7–6–8 cùng hình ảnh và biện pháp tu từ."
+        ],
+        "explanation": "Với thơ song thất lục bát, hiệu quả thẩm mĩ gắn liền với nhạc tính (cấu trúc 7–7–6–8, vần trắc – bằng, nhịp 3/4 – 4/4, thanh điệu) hòa quyện cùng hình ảnh ước lệ và biện pháp tu từ."
+      },
+      {
+        "id": 14,
+        "type": "single",
+        "text": "Câu 14. Mục \"* Lưu ý\" trong Phụ lục 4 nhấn mạnh: \"Đề kiểm tra có thể được xây dựng theo định hướng tích hợp giữa đánh giá năng lực đọc hiểu và năng lực viết\". Thí sinh nên lưu ý điều gì khi làm dạng đề tích hợp này?",
+        "options": [
+          "Phần 2 (Viết) có thể khai thác vấn đề, thông điệp hoặc chính ngữ liệu ở Phần 1 (Đọc hiểu), nên cần nắm chắc nội dung văn bản Đọc hiểu và phân biệt rõ yêu cầu riêng của từng phần để không lặp ý máy móc.",
+          "Chỉ cần làm Phần 1 Đọc hiểu rồi chép nguyên văn lại vào Phần 2 Viết.",
+          "Hai phần chắc chắn nói về hai môn học hoàn toàn khác nhau như Văn và Toán.",
+          "Có thể bỏ qua Phần 1 để làm thẳng Phần 2 trước vì Phần 1 không tính điểm."
+        ],
+        "correct": 0,
+        "hints": [
+          "\"Tích hợp\" nghĩa là tạo sự kết nối về chủ đề hoặc ngữ liệu giữa Đọc hiểu và Viết.",
+          "Ví dụ: Đọc hiểu một văn bản văn học rồi viết bài NLVH phân tích đoạn trích đó, hoặc từ vấn đề trong ngữ liệu viết bài NLXH giải quyết vấn đề.",
+          "Cần hiểu sâu ngữ liệu Phần 1 để vận dụng hợp lí, đồng thời đảm bảo đúng dung lượng và cấu trúc bài văn ở Phần 2."
+        ],
+        "explanation": "Định hướng tích hợp giúp đề thi thống nhất về mạch chủ đề/ngữ liệu giữa Đọc hiểu và Viết. Thí sinh cần khai thác tốt thông tin từ Phần 1 làm điểm tựa nhưng phải triển khai đúng kiểu bài nghị luận hoàn chỉnh ở Phần 2."
+      },
+      {
+        "id": 15,
+        "type": "boolean",
+        "text": "[Đúng/Sai – Cấu trúc đề TP.HCM] Phần Đọc hiểu (5,0 điểm) trong đề kiểm tra Cuối Học kì I Ngữ Văn 9 của Sở GD&ĐT TP.HCM luôn lấy nguyên văn các văn bản trong sách giáo khoa.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "hints": [
+          "Xem lại dòng đầu tiên mục \"1. Đọc hiểu\" trong Phụ lục 4.",
+          "\"Nguồn trích dẫn: ngữ liệu ngoài sách giáo khoa\".",
+          "Do đó khẳng định luôn lấy trong SGK là Sai."
+        ],
+        "explanation": "Sai. Phụ lục 4 quy định rõ nguồn trích dẫn của Phần Đọc hiểu là ngữ liệu ngoài sách giáo khoa nhằm đánh giá thực chất năng lực đọc hiểu theo thể loại."
+      },
+      {
+        "id": 16,
+        "type": "boolean",
+        "text": "[Đúng/Sai – Kĩ năng viết NLXH] Trong bài văn nghị luận về một vấn đề cần giải quyết, chỉ cần viết thật dài phần thực trạng và hậu quả, còn phần giải pháp chỉ cần gạch đầu dòng sơ sài 2–3 ý ngắn là đạt yêu cầu.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "hints": [
+          "Yêu cầu cần đạt nhấn mạnh: \"trình bày được giải pháp khả thi và có sức thuyết phục\".",
+          "Nếu giải pháp sơ sài, bài viết sẽ mất trọng tâm và không đáp ứng yêu cầu kiểu bài.",
+          "Nhận định này là Sai."
+        ],
+        "explanation": "Sai. Trọng tâm của bài văn nghị luận về một vấn đề cần giải quyết chính là hệ thống giải pháp cụ thể, khả thi và có lí lẽ/dẫn chứng thuyết phục; thực trạng và hậu quả chỉ nên trình bày cô đọng."
+      },
+      {
+        "id": 17,
+        "type": "boolean",
+        "text": "[Đúng/Sai – Kĩ năng viết NLVH] Trong bài văn nghị luận phân tích tác phẩm/đoạn trích văn học, nếu chỉ tóm tắt cốt truyện hoặc diễn xuôi câu thơ mà không phân tích hình thức nghệ thuật và hiệu quả thẩm mĩ thì bài viết chưa đạt yêu cầu cần đạt.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Xem yêu cầu cần đạt ở mục 2 Phụ lục 4.",
+          "Bài phân tích bắt buộc có cả nội dung chủ đề, đặc sắc hình thức nghệ thuật và hiệu quả thẩm mĩ.",
+          "Chỉ diễn xuôi/tóm tắt là chưa đạt → Đúng."
+        ],
+        "explanation": "Đúng. Diễn xuôi hoặc kể lại cốt truyện chỉ dừng ở mức nhận biết bề mặt, không đáp ứng yêu cầu phân tích nội dung chủ đề gắn với đặc sắc nghệ thuật và hiệu quả thẩm mĩ."
+      },
+      {
+        "id": 18,
+        "type": "boolean",
+        "text": "[Đúng/Sai – Phân tích Truyện thơ Nôm] Khi viết bài nghị luận phân tích đoạn trích truyện thơ Nôm, cần chú ý kết hợp phân tích cốt truyện, nhân vật (hành động, lời nói, nội tâm) cùng vẻ đẹp ngôn ngữ thơ lục bát và các bút pháp như ước lệ, tả cảnh ngụ tình.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Truyện thơ Nôm vừa có tính tự sự vừa có tính trữ tình.",
+          "Phân tích phải bao quát cả yếu tố \"truyện\" lẫn yếu tố \"thơ\".",
+          "Nhận định này hoàn toàn Đúng."
+        ],
+        "explanation": "Đúng. Đặc trưng song hành tự sự và trữ tình của truyện thơ Nôm đòi hỏi người viết vừa phân tích nhân vật, sự kiện vừa khám phá vẻ đẹp ngôn ngữ lục bát, bút pháp ước lệ hay tả cảnh ngụ tình."
+      },
+      {
+        "id": 19,
+        "type": "boolean",
+        "text": "[Đúng/Sai – Dung lượng Đọc hiểu] Theo Phụ lục 4 Sở GD&ĐT TP.HCM, dung lượng của ngữ liệu Đọc hiểu được phép lên tới 1.500 chữ.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "hints": [
+          "Kiểm tra dòng cuối của mục \"1. Đọc hiểu\" trong ảnh.",
+          "\"Dung lượng: không quá 700 chữ.\"",
+          "Mức 1.500 chữ vượt quá quy định → Sai."
+        ],
+        "explanation": "Sai. Phụ lục 4 quy định dung lượng ngữ liệu Đọc hiểu (toàn văn hoặc đoạn trích) là không quá 700 chữ."
+      },
+      {
+        "id": 20,
+        "type": "boolean",
+        "text": "[Đúng/Sai – Dẫn chứng NLVH] Bằng chứng trong bài văn nghị luận văn học cần trích dẫn chính xác từ tác phẩm/đoạn trích và gắn liền với lí lẽ phân tích cụ thể để làm sáng tỏ luận điểm.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "hints": [
+          "Nghị luận văn học đòi hỏi sự kết hợp chặt chẽ giữa luận điểm, lí lẽ và bằng chứng.",
+          "Trích sai câu thơ hoặc trích xong không phân tích đều làm giảm sức thuyết phục.",
+          "Nhận định này Đúng."
+        ],
+        "explanation": "Đúng. Trích dẫn bằng chứng chính xác (câu thơ, chi tiết, lời thoại) kết hợp với lí lẽ phân tích thấu đáo là nền tảng để chứng minh luận điểm trong bài nghị luận văn học."
+      }
+    ]
   }
 ];
 
@@ -3707,6 +4617,102 @@
     "front": "Diện tích 2024, Đông Bắc vs Tây Bắc",
     "back": "Diện tích đến 2024 khoảng 92,5 nghìn km². Đông Bắc (5 tỉnh theo đề cương) nhiều núi thấp, trung bình và cao nguyên đá vôi; Tây Bắc có núi cao, đồ sộ và bị chia cắt mạnh.",
     "subject": "Lịch Sử & Địa Lí 9"
+  },
+  {
+    "id": 31,
+    "box": 1,
+    "cat": "Cấu trúc đề Sở TP.HCM",
+    "front": "Cấu trúc đề Cuối Kì 1 Ngữ Văn 9 (Phụ lục 4 TP.HCM)",
+    "back": "Thời gian 90 phút. Phần 1 Đọc hiểu (5,0đ): ngữ liệu ngoài SGK ≤ 700 chữ (Truyện truyền kì, Thơ STLB, Truyện thơ Nôm hoặc Nghị luận văn học). Phần 2 Viết (5,0đ): NLXH giải quyết vấn đề HOẶC NLVH phân tích tác phẩm/đoạn trích.",
+    "subject": "Ngữ Văn 9"
+  },
+  {
+    "id": 32,
+    "box": 1,
+    "cat": "Truyện truyền kì",
+    "front": "Dấu hiệu nhận biết Truyện truyền kì",
+    "back": "Văn xuôi tự sự trung đại có tác giả cụ thể; yếu tố kì ảo (thần tiên, ma quái, cõi âm, thủy phủ, thời gian khác biệt) đan xen hiện thực đời sống; ngôn ngữ trang trọng nhiều điển tích; thường có lời bình cuối truyện.",
+    "subject": "Ngữ Văn 9"
+  },
+  {
+    "id": 33,
+    "box": 1,
+    "cat": "Truyện truyền kì",
+    "front": "Vai trò yếu tố kì ảo & Lời bình trong Truyện truyền kì",
+    "back": "Yếu tố kì ảo tạo sức hấp dẫn, đồng thời phê phán hiện thực xã hội bất công và gửi gắm khát vọng công lí, nhân đạo. Lời bình cuối truyện trực tiếp thể hiện quan điểm đạo đức và bài học của tác giả.",
+    "subject": "Ngữ Văn 9"
+  },
+  {
+    "id": 34,
+    "box": 1,
+    "cat": "Thơ song thất lục bát",
+    "front": "Dấu hiệu nhận biết Thơ song thất lục bát",
+    "back": "Mỗi khổ gồm 4 dòng theo cấu trúc số tiếng 7 – 7 – 6 – 8 (hai câu thất mở đầu, tiếp theo là một câu lục và một câu bát). Phân biệt ngay với thơ Đường luật (8 câu đều 7 chữ) và lục bát thuần (6–8).",
+    "subject": "Ngữ Văn 9"
+  },
+  {
+    "id": 35,
+    "box": 1,
+    "cat": "Thơ song thất lục bát",
+    "front": "Vần, nhịp & hiệu quả thẩm mĩ Thơ song thất lục bát",
+    "back": "Vần: cuối câu thất 1 vần trắc với tiếng 5 câu thất 2; cuối câu thất 2 vần bằng với cuối câu 6 và tiếng 6 câu 8. Nhịp: câu 7 ngắt 3/4 hoặc 3/2/2; câu 6–8 ngắt nhịp chẵn 2/2/2 – 4/4. Âm hưởng da diết, sầu muộn, giàu nhạc tính.",
+    "subject": "Ngữ Văn 9"
+  },
+  {
+    "id": 36,
+    "box": 1,
+    "cat": "Truyện thơ Nôm",
+    "front": "Dấu hiệu nhận biết Truyện thơ Nôm",
+    "back": "Tác phẩm tự sự viết bằng thơ lục bát (chữ Nôm), có cốt truyện, chuỗi sự kiện, lời kể và đối thoại nhân vật. Chia 2 dòng: bình dân (khuyết danh) và bác học (có tác giả).",
+    "subject": "Ngữ Văn 9"
+  },
+  {
+    "id": 37,
+    "box": 1,
+    "cat": "Truyện thơ Nôm",
+    "front": "Mô hình cốt truyện & Bút pháp Truyện thơ Nôm",
+    "back": "Cốt truyện 3 chặng: Gặp gỡ – Tai biến (Thử thách) – Đoàn tụ. Nhân vật phân tuyến chính diện – phản diện; nổi bật bút pháp ước lệ tượng trưng (mượn hoa, trăng, tuyết tả người) và tả cảnh ngụ tình.",
+    "subject": "Ngữ Văn 9"
+  },
+  {
+    "id": 38,
+    "box": 1,
+    "cat": "Văn bản nghị luận văn học",
+    "front": "Dấu hiệu nhận biết Văn bản nghị luận văn học",
+    "back": "Văn bản dùng hệ thống luận điểm, lí lẽ và bằng chứng (trích dẫn câu thơ, chi tiết trong ngoặc kép) để phân tích, bình giá nội dung và nghệ thuật một tác phẩm/đoạn trích văn học.",
+    "subject": "Ngữ Văn 9"
+  },
+  {
+    "id": 39,
+    "box": 1,
+    "cat": "Văn bản nghị luận văn học",
+    "front": "Luận đề – Luận điểm – Lí lẽ – Bằng chứng",
+    "back": "Luận đề là vấn đề trung tâm bao trùm cả bài; Luận điểm là các ý chính triển khai luận đề (thường nằm ở câu chủ đề đầu/cuối đoạn); Lí lẽ là phần lập luận giải thích; Bằng chứng là câu thơ, chi tiết trích trực tiếp từ tác phẩm.",
+    "subject": "Ngữ Văn 9"
+  },
+  {
+    "id": 40,
+    "box": 1,
+    "cat": "Kĩ năng viết NLXH",
+    "front": "Trọng tâm & Bố cục bài NLXH giải quyết vấn đề",
+    "back": "Mở bài: nêu vấn đề. Thân bài: giải thích ngắn + thực trạng/nguyên nhân cô đọng → TRỌNG TÂM: hệ thống giải pháp phân tầng (Cá nhân → Gia đình/Nhà trường → Xã hội) + trao đổi ý kiến trái chiều. Kết bài: khẳng định & thông điệp.",
+    "subject": "Ngữ Văn 9"
+  },
+  {
+    "id": 41,
+    "box": 1,
+    "cat": "Kĩ năng viết NLXH",
+    "front": "Tiêu chí của giải pháp \"khả thi & có sức thuyết phục\"",
+    "back": "Tránh khẩu hiệu chung chung; phải chỉ rõ chủ thể thực hiện, cách làm cụ thể, điều kiện áp dụng thực tế và kèm lí lẽ/bằng chứng chứng minh giải pháp đánh trúng nguyên nhân gốc rễ của vấn đề.",
+    "subject": "Ngữ Văn 9"
+  },
+  {
+    "id": 42,
+    "box": 1,
+    "cat": "Kĩ năng viết NLVH",
+    "front": "3 trụ cột bài NLVH phân tích tác phẩm / đoạn trích",
+    "back": "Theo Phụ lục 4 TP.HCM: (1) Phân tích nội dung chủ đề; (2) Chỉ ra nét đặc sắc về hình thức nghệ thuật bám sát thể loại; (3) Phân tích hiệu quả thẩm mĩ của nghệ thuật ấy (tránh tóm tắt hay liệt kê suông).",
+    "subject": "Ngữ Văn 9"
   }
 ];
 
@@ -4023,9 +5029,9 @@
         id: 'Ngữ Văn 9',
         name: 'Ngữ Văn 9',
         icon: '📚',
-        badge: 'Ôn Tập Cuối Kì',
-        tagline: 'Đọc hiểu văn bản • Tiếng Việt • Nghị luận xã hội & Nghị luận văn học',
-        desc: 'Chưa có bộ đề ôn tập cuối kì. Bạn có thể thêm bộ đề mới để bắt đầu ôn tập.'
+        badge: 'Cuối Kì 1 • 50 Câu',
+        tagline: 'Cấu trúc Sở TP.HCM • Dấu hiệu nhận biết 4 thể loại & Kĩ năng viết NLXH / NLVH',
+        desc: '2 bộ đề (50 câu) bám sát Phụ lục 4 Sở GD&ĐT TP.HCM (90 phút): Dấu hiệu nhận biết & đặc trưng Truyện truyền kì, Thơ song thất lục bát, Truyện thơ Nôm, Văn bản nghị luận văn học; Cấu trúc đề và kĩ năng viết bài văn nghị luận (NLXH giải quyết vấn đề & NLVH phân tích tác phẩm).'
       },
       {
         id: 'Tin Học 9',
@@ -4041,14 +5047,14 @@
       quizzes: [], currentSubject: 'all', searchQuery: '',
       init() {
         const ver = Storage.get('app_data_version', null);
-        if (ver !== 'v10_cuoi_ki_1_cn_khtn_lsdl') {
+        if (ver !== 'v11_cuoi_ki_1_full_4_mon') {
           this.quizzes = DEFAULT_QUIZZES;
           Storage.set('quizzes', this.quizzes);
           Storage.set('flashcards', DEFAULT_FLASHCARDS);
           Storage.set('wrong_questions', []);
           Storage.set('flagged_questions', []);
           Storage.remove('pending_quiz_session');
-          Storage.set('app_data_version', 'v10_cuoi_ki_1_cn_khtn_lsdl');
+          Storage.set('app_data_version', 'v11_cuoi_ki_1_full_4_mon');
         } else {
           const saved = Storage.get('quizzes', null);
           this.quizzes = (saved && Array.isArray(saved) && saved.length > 0) ? saved : DEFAULT_QUIZZES;
@@ -4811,7 +5817,7 @@
       cards: [], currentIndex: 0, isFlipped: false, currentSubject: 'all', filteredCards: [],
       init() {
         const ver = Storage.get('app_data_version', null);
-        if (ver !== 'v10_cuoi_ki_1_cn_khtn_lsdl') {
+        if (ver !== 'v11_cuoi_ki_1_full_4_mon') {
           this.cards = DEFAULT_FLASHCARDS;
           Storage.set('flashcards', this.cards);
         } else {
